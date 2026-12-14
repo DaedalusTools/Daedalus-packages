@@ -1,0 +1,61 @@
+{
+  "id": "sensor",
+  "label": "Lifeform Sensor",
+  "authors": ["Ben Bryant (Mevious)", "TeamSpen210"],
+  "description": "A fizzler-style field which toggles an output whenever players cross through the field.\n\n* Players must leave on the opposite side to the one they entered in for it to toggle.\n* Alternatively, set a timer, and each time the player touches the field it will activate for the specified time.\n* This requires use of the Fizzler Output Relay.\n* Note that there are two circumstances when the field will **not properly detect movement** - when players move at exteme speeds via Faith Plate, or if they are able to pass through the side of the field. Avoid high-speed plates, and add walls above/below the field.\n* Inputs may be sent to disable the field. When disabled, the toggle state will persist, while timers will immediately cancel.",
+  "infoURL": "http://www.moddb.com/mods/portal-pro",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["sensor"],
+  "properties": [
+    {"id": "HazardType", "label": "Field type", "type": "choice", "default": "fizzler", "choices": ["fizzler"]},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true},
+    {"id": "HazardDistance0", "type": "integer", "default": 0},
+    {"id": "HazardDistance1", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan lifeform_sensor::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition lifeform_sensor::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan lifeform_sensor::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan lifeform_sensor::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan lifeform_sensor::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan lifeform_sensor::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan lifeform_sensor::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan lifeform_sensor::changed_pose(const editor::PoseChangeInput &in)",
+    "property_changed": "editor::EditPlan lifeform_sensor::property_changed(const editor::PropertyInput &in)",
+    "connection_changed": "editor::EditPlan lifeform_sensor::connection_changed(const editor::ConnectionInput &in)",
+    "terrain_queries": "editor::TerrainQueries lifeform_sensor::terrain_queries(const editor::RelatedInput &in)",
+    "validation_walk_queries": "editor::SurfaceWalkQueries lifeform_sensor::validation_walk_queries(const editor::RelatedInput &in)",
+    "validation_column_queries": "editor::ColumnRayQueries lifeform_sensor::validation_column_queries(const editor::ValidationInput &in)",
+    "validation": "editor::ValidationPlan lifeform_sensor::validation(const editor::ValidationInput &in)",
+    "occupancy_walk_queries": "editor::SurfaceWalkQueries lifeform_sensor::occupancy_walk_queries(const editor::OccupancyInput &in)",
+    "occupancy_column_queries": "editor::ColumnRayQueries lifeform_sensor::occupancy_column_queries(const editor::OccupancyInput &in)",
+    "export_field_spans": "editor::FieldSpans lifeform_sensor::export_field_spans(const editor::OccupancyInput &in)",
+    "occupancy": "editor::OccupancyPlan lifeform_sensor::occupancy(const editor::OccupancyInput &in)",
+    "grid_placement": "editor::GridPlan lifeform_sensor::grid_placement(const editor::ItemInput &in)",
+    "placement_occupancy": "editor::OccupancyPlan lifeform_sensor::placement_occupancy(const editor::ItemInput &in)",
+    "support_faces": "editor::SupportFaces lifeform_sensor::support_faces(const editor::OccupancyInput &in)",
+    "scene_walk_queries": "editor::SurfaceWalkQueries lifeform_sensor::scene_walk_queries(const editor::ModelInput &in)",
+    "scene_column_queries": "editor::ColumnRayQueries lifeform_sensor::scene_column_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan lifeform_sensor::scene(const editor::ModelInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries lifeform_sensor::profile_queries(const editor::ExportInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries lifeform_sensor::spatial_queries(const editor::ExportInput &in)",
+    "export_volume_queries": "editor::VolumeQueries lifeform_sensor::volume_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan lifeform_sensor::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void lifeform_sensor::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void lifeform_sensor::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan lifeform_sensor::features(const editor::ItemInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "sensor_icon", "file": "lifeform_sensor.png"}
+      ]
+    }
+  ]
+}

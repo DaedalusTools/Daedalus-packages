@@ -1,0 +1,64 @@
+{
+  "id": "piston",
+  "role": "items",
+  "dependencies": ["clean", "rail"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "pistonplatspeed", "label": "Piston speed (units per second)", "type": "number", "default": 150,
+     "minimum": 0}
+  ],
+  "scripts": ["editing.as", "definition.as", "presentation.as", "export.as"],
+  "resources": [
+    {
+      "instances": [
+        {"id": "common", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/common.vmf"},
+        {"id": "grate_low", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/grate_low.vmf"},
+        {"id": "grate_high", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/grate_high.vmf"},
+        {"id": "static_top", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_top_gls.vmf"},
+        {"id": "logic_manual", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/logic_manual.vmf"},
+        {"id": "logic_trig", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/logic_trig.vmf"},
+        {"id": "logic_both", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/logic_both.vmf"},
+        {"id": "fullstatic_0", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_0_glass.vmf"},
+        {"id": "dynamic_4", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_dynamic_glass.vmf"},
+        {"id": "fullstatic_1", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_1.vmf"},
+        {"id": "fullstatic_2", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_2.vmf"},
+        {"id": "fullstatic_3", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_3.vmf"},
+        {"id": "fullstatic_4", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/static_4.vmf"},
+        {"id": "static_1", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_static_1.vmf"},
+        {"id": "dynamic_1", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_dynamic_1.vmf"},
+        {"id": "static_2", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_static_2.vmf"},
+        {"id": "dynamic_2", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_dynamic_2.vmf"},
+        {"id": "static_3", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_static_3.vmf"},
+        {"id": "dynamic_3", "file": "packages/valve/geometry/resources/instances/clean/items/pist_plat/pist_dynamic_3.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "sound_brush_material", "file": "packages/core/resources/materials/BEE2/nodraw_nonsolid.vmt", "engine_path": "materials/BEE2/nodraw_nonsolid.vmt"},
+        {"id": "sound_brush_texture", "file": "packages/core/resources/materials/BEE2/nodraw_nonsolid.vtf", "engine_path": "materials/bee2/nodraw_nonsolid.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "black_editor_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/panel_piston_top_black.mdl", "engine_path": "models/props_map_editor/bee2/clean/panel_piston_top_black.mdl", "preview_selection": "piston:black_editor_selection"},
+        {"id": "black_editor_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/panel_piston_top_black.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/panel_piston_top_black.3ds"},
+        {"id": "white_editor_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/panel_piston_top_white.mdl", "engine_path": "models/props_map_editor/bee2/clean/panel_piston_top_white.mdl", "preview_selection": "piston:white_editor_selection"},
+        {"id": "white_editor_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/panel_piston_top_white.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/panel_piston_top_white.3ds"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "motion_script", "file": "packages/valve/clean_style/resources/scripts/vscripts/BEE2/piston/common.nut", "engine_path": "scripts/vscripts/bee2/piston/common.nut"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "sections", "file": "packages/valve/geometry/templates/piston_plat.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "platform.glass": {"group": "mechanical", "index": 1}
+  },
+  "items": ["platform/item.json", "extent/item.json"]
+}

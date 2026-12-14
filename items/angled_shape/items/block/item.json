@@ -1,0 +1,32 @@
+{
+  "id": "block",
+  "label": "Angled Block",
+  "authors": ["TeamSpen210"],
+  "description": "An angled surface that extends to both sides of a block. The 60 and 30 degree blocks are designed to be used together to form one continuous surface.  \nThey match the portal colour of the surface they are mounted on. \nSame-coloured blocks can intersect freely.  \n\n* Select the surface angle directly: 60, 45 or 30 degrees.\n* Set Invert Portalability to make it oppositely-coloured to the mounted surface.\n* Set Transfer Overlays to make antlines and signage transfer to the front of the block.  \n  This does not apply to 60 degree surfaces.",
+  "infoURL": "",
+  "variants": ["60", "45", "30"],
+  "properties": [
+    {"id": "Angle", "label": "Angle", "type": "choice", "default": "60", "choices": ["60", "45", "30"]},
+    {"id": "InvertPortalability", "label": "Invert portalability", "type": "boolean", "default": false},
+    {"id": "TransferOverlays", "label": "Transfer overlays", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition angled_shape::block_definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan angled_shape::block_property_menu(const editor::PropertyMenuInput &in)",
+    "export_plan": "editor::ExportPlan angled_shape::block_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void angled_shape::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests angled_shape::block_templates(const editor::ItemInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries angled_shape::block_tile_queries(const editor::ExportInput &in)",
+    "finish_overlay_queries": "editor::FinalTileEdits angled_shape::finish_overlay_queries(const editor::FinalTileInput &in)",
+    "export_surface": "editor::SurfaceFinish angled_shape::finish_surface(const editor::SurfaceFinishInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "block_30_icon", "file": "angled_30.png"},
+        {"id": "block_45_icon", "file": "angled_45.png"},
+        {"id": "block_60_icon", "file": "angled_60.png"}
+      ]
+    }
+  ]
+}

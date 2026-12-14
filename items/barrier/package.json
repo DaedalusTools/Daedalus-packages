@@ -1,0 +1,32 @@
+{
+  "id": "barrier",
+  "role": "items",
+  "dependencies": [],
+  "scripts": ["editing.as", "geometry.as", "definition.as", "occupancy.as", "presentation.as", "frames_grid.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_grate_surface_vmt", "file": "materials/models/props_map_editor/grate_surface.vmt"},
+        {"id": "prev_mats_mdl_grate_surface_vtf", "file": "materials/models/props_map_editor/grate_surface.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "frame_straight_60_model", "engine_path": "models/props_ingame/window_frame_system_60.mdl"},
+        {"id": "frame_straight_64_model", "engine_path": "models/props_ingame/window_frame_system_64.mdl"},
+        {"id": "frame_corner_model", "engine_path": "models/props_ingame/window_frame_system_corner_4.mdl"},
+        {"id": "frame_straight_24_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_24.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_24.mdl"},
+        {"id": "frame_straight_28_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_28.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_28.mdl"},
+        {"id": "frame_straight_32_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_32.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_32.mdl"},
+        {"id": "frame_straight_120_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_120.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_120.mdl"},
+        {"id": "frame_straight_128_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_128.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_128.mdl"},
+        {"id": "frame_straight_256_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/window_frame_system/straight_256.mdl", "engine_path": "models/bee2/props_clean/window_frame_system/straight_256.mdl"}
+      ]
+    }
+  ],
+  "palette": {
+    "pane.glass": {"group": "barriers", "index": 0},
+    "pane.grating": {"group": "barriers", "index": 1}
+  },
+  "items": ["pane/item.json", "extent/item.json"]
+}

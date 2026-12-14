@@ -1,0 +1,53 @@
+{
+  "id": "stairs",
+  "role": "items",
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "allowbrushstair", "label": "Allow Block Stairs", "type": "boolean", "default": true}
+  ],
+  "dependencies": ["panel"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_under_stairs_ghost_vmt", "file": "materials/models/props_map_editor/under_stairs_ghost.vmt"},
+        {"id": "prev_mats_mdl_under_stairs_ghost_vtf", "file": "materials/models/props_map_editor/under_stairs_ghost.vtf"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "static_instance", "file": "packages/valve/geometry/resources/instances/clean/items/stairs_static.vmf", "engine_path": "instances/BEE2/clean/items/stairs_static.vmf"},
+        {"id": "dynamic_instance", "file": "packages/valve/geometry/resources/instances/clean/items/stairs.vmf", "engine_path": "instances/BEE2/clean/items/stairs.vmf"},
+        {"id": "p1_dynamic", "file": "packages/styles/p1_style/resources/instances/p1/items/stairs.vmf", "engine_path": "instances/BEE2/p1/items/stairs.vmf"},
+        {"id": "p1_static", "file": "packages/styles/p1_style/resources/instances/p1/static_panel/stairs_piston.vmf", "engine_path": "instances/BEE2/p1/static_panel/stairs_piston.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "portal_edge", "file": "packages/valve/geometry/resources/materials/BEE2/clean/stair_edge_portal.vmt", "engine_path": "materials/BEE2/clean/stair_edge_portal.vmt"},
+        {"id": "p1_material_0", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/concrete_modular_floor001c.vmt", "engine_path": "materials/BEE2/p1/concrete_modular_floor001c.vmt"},
+        {"id": "p1_material_1", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/concrete_modular_floor001c.vtf", "engine_path": "materials/BEE2/p1/concrete_modular_floor001c.vtf"},
+        {"id": "p1_material_2", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/concrete_modular_floor001_height-ssbump.vtf", "engine_path": "materials/BEE2/p1/concrete_modular_floor001_height-ssbump.vtf"},
+        {"id": "p1_material_3", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metalwall048b_med.vmt", "engine_path": "materials/BEE2/p1/metalwall048b_med.vmt"},
+        {"id": "p1_material_4", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metalwall048b_med.vtf", "engine_path": "materials/BEE2/p1/metalwall048b_med.vtf"},
+        {"id": "p1_material_5", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metalwall048b_med_height-ssbump.vtf", "engine_path": "materials/BEE2/p1/metalwall048b_med_height-ssbump.vtf"},
+        {"id": "p1_material_6", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metal_lift001.vmt", "engine_path": "materials/BEE2/p1/metal_lift001.vmt"},
+        {"id": "p1_material_7", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metal_lift_cube.vtf", "engine_path": "materials/BEE2/p1/metal_lift_cube.vtf"},
+        {"id": "p1_material_8", "file": "packages/styles/p1_style/resources/materials/BEE2/p1/metal_lift_cube.hdr.vtf", "engine_path": "materials/BEE2/p1/metal_lift_cube.hdr.vtf"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "block", "file": "packages/valve/geometry/templates/stairs_block.vmf"},
+        {"id": "static_template", "file": "packages/valve/geometry/templates/stairs_static.vmf"},
+        {"id": "dynamic_template", "file": "packages/valve/geometry/templates/stairs.vmf"},
+        {"id": "wall_template", "file": "packages/valve/geometry/templates/stairs_squarebeams.vmf"},
+        {"id": "p1_block", "file": "packages/styles/p1_style/templates/stair_block.vmf"},
+        {"id": "p1_top", "file": "packages/styles/p1_style/templates/stair_top.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "stairs.standard": {"group": "mechanical", "index": 0}
+  },
+  "items": ["stairs/item.json"]
+}

@@ -1,0 +1,43 @@
+{
+  "id": "extent",
+  "label": "Piston extent",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A large glass platform mounted on a piston that can move in and out.\n\n* Players are killed and objects are destroyed if they block downward movement of the piston.\n* The Auto Drop option enables or disables player detection. If enabled the platform will only move when players stand on the lift.\n* If connections are attached, they must be all active first before the lift will function.\n* Cube Type allows using Portalable or non-Portalable surfaces on the top of the platform. Sphere and Franken should not be used.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Piston_Platform",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "scene_depends_on_camera": true,
+  "durable_fields": [
+    {"id": "ExtentSlot", "type": "integer", "default": 0, "minimum": 0, "maximum": 1}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition piston::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan piston::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan piston::extent_related_policy(const editor::ItemInput &in)",
+    "restored": "editor::EditPlan piston::extent_restored(const editor::RelatedInput &in)",
+    "connection_changed": "editor::EditPlan piston::extent_connection_changed(const editor::ConnectionInput &in)",
+    "changed_pose": "editor::EditPlan piston::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries piston::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan piston::movement(const editor::MovementInput &in)",
+    "movement_plane_queries": "editor::ColumnRayQueries piston::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "movement_planes": "editor::MovementPlanes piston::movement_planes(const editor::MovementPlanesInput &in)",
+    "grid_placement": "editor::GridPlan piston::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan piston::extent_occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan piston::extent_scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan piston::extent_export(const editor::ExportInput &in)",
+    "export_entities": "void piston::extent_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_black_white_unlit_vmt", "file": "materials/models/props_map_editor/black_white_unlit.vmt"},
+        {"id": "prev_mats_mdl_black_white_unlit_vtf", "file": "materials/models/props_map_editor/black_white_unlit.vtf"},
+        {"id": "prev_grip_sphere_handle_mdl", "file": "models/handles_map_editor/handle_grip_sphere.mdl", "preview_selection": "editor_contract:prev_sel_grip_sphere_handle_3ds"},
+        {"id": "prev_dest_arrow_mdl", "file": "models/props_map_editor/destination_arrow.mdl", "preview_selection": "piston.extent:prev_sel_dest_arrow_3ds"},
+        {"id": "prev_sel_dest_arrow_3ds", "file": "models/puzzlemaker/selection_destination_arrow.3ds"}
+      ]
+    }
+  ]
+}

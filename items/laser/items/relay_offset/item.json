@@ -1,0 +1,36 @@
+{
+  "id": "relay_offset",
+  "label": "Offset laser relay",
+  "authors": ["Carl Kenner", "Valve"],
+  "description": "Detects when a Discouragement Beam is fired through it.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Relay",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0, "minimum": 0}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition laser_receiver::relay_offset_definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan laser::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest laser::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan laser::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan laser::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
+    "handles": "editor::HandlePlan laser_receiver::handles(const editor::HandleInput &in)",
+    "scene": "editor::ScenePlan laser_receiver::scene(const editor::ItemInput &in)",
+    "export_templates": "editor::ResourceRequests laser_receiver::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan laser_receiver::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void laser_receiver::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void laser_receiver::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface_queries": "editor::SurfaceQueries laser_receiver::surface_queries(const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish laser_receiver::finish_surface(const editor::SurfaceFinishInput &in)",
+    "map_features": "editor::FeaturePlan laser_receiver::features(const editor::ItemInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_laserrelay_mdl", "file": "models/props_map_editor/laserrelay.mdl", "preview_selection": "laser.relay_offset:prev_sel_laserrelay_3ds"},
+        {"id": "prev_sel_laserrelay_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/laser_relay_offset.3ds"}
+      ]
+    }
+  ]
+}

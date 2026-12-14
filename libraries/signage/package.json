@@ -1,0 +1,14 @@
+{
+  "id": "signage",
+  "role": "library",
+  "resources": [
+    {
+      "materials": [
+        {"id": "legend", "file": "signage.vtf", "engine_path": "materials/BEE2/models/props_map_editor/signage/signage.vtf"},
+        {"id": "legend_material", "file": "packages/signage/resources/materials/BEE2/models/props_map_editor/signage/signage.vmt", "engine_path": "materials/BEE2/models/props_map_editor/signage/signage.vmt"},
+        {"id": "antline_legend", "file": "signage_antline.vtf", "engine_path": "materials/BEE2/models/props_map_editor/signage/signage_antline.vtf"},
+        {"id": "antline_material", "file": "packages/signage/resources/materials/BEE2/models/props_map_editor/signage/signage_antline.vmt", "engine_path": "materials/BEE2/models/props_map_editor/signage/signage_antline.vmt"}
+      ]
+    }
+  ]
+}

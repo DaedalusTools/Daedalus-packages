@@ -1,0 +1,16 @@
+{
+  "id": "editor_model_ghost",
+  "role": "library",
+  "scripts": [],
+  "resources": [
+    {
+      "materials": [
+        {"id": "ghost_items_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/ghost_items.vmt", "engine_path": "materials/BEE2/models/props_map_editor/ghost_items.vmt"},
+        {"id": "grid_material", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_grid.vmt", "engine_path": "materials/BEE2/models/props_map_editor/ghost_grid.vmt"},
+        {"id": "grid_texture", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_grid.vtf", "engine_path": "materials/BEE2/models/props_map_editor/ghost_grid.vtf"},
+        {"id": "gridb_material", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_gridb.vmt", "engine_path": "materials/BEE2/models/props_map_editor/ghost_gridb.vmt"},
+        {"id": "gridb_texture", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_gridb.vtf", "engine_path": "materials/BEE2/models/props_map_editor/ghost_gridb.vtf"}
+      ]
+    }
+  ]
+}

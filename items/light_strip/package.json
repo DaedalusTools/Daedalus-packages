@@ -1,0 +1,11 @@
+{
+  "id": "light_strip",
+  "role": "items",
+  "dependencies": [],
+  "palette": {
+    "strip.cool": {"group": "lighting", "index": 0},
+    "strip.warm": {"group": "lighting", "index": 1},
+    "strip.cold": {"group": "lighting", "index": 2}
+  },
+  "items": ["strip/item.json"]
+}

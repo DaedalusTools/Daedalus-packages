@@ -1,0 +1,24 @@
+versioninfo
+{
+	"editorversion" "400"
+	"editorbuild" "7552"
+	"mapversion" "1"
+	"formatversion" "100"
+	"prefab" "0"
+}
+world
+{
+	"id" "1"
+	"classname" "worldspawn"
+}
+entity
+{
+	"id" "2"
+	"classname" "info_coop_spawn"
+	"targetname" "@coop_spawn_blue"
+	"origin" "-352 96 352"
+	"angles" "0 0 0"
+	"ForceGunOnSpawn" "1"
+	"Enabled" "1"
+	"StartingTeam" "3"
+}

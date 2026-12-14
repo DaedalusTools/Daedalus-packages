@@ -1,0 +1,43 @@
+{
+  "id": "sentry",
+  "label": "Turret",
+  "authors": ["BEE2 contributors", "Valve"],
+  "description": "A stationary sentry that shoots players in its line of sight. Knock it over to disable it, or destroy it with a laser or Fizzler.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "scene_modes": 8,
+  "scene_depends_on_view": true,
+  "scene_depends_on_camera": false,
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan turret::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition turret::definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan turret::placed(const editor::PlacementInput &in)",
+    "grid_placement": "editor::GridPlan turret::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan turret::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan turret::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan turret::scene(const turret::SceneInput &in)",
+    "export_plan": "editor::ExportPlan turret::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void turret::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan turret::features(const editor::ItemInput &in)"
+  },
+  "properties": [
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "peti_import": {
+    "types": ["ITEM_TURRET"]
+  },
+  "scripts": ["definition.as", "presentation.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_sentry_mdl", "file": "models/props_map_editor/sentry.mdl", "preview_selection": "turret.sentry:prev_sel_sentry_3ds"},
+        {"id": "prev_sel_sentry_3ds", "file": "models/puzzlemaker/selection_sentry.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "turret.png"}
+      ]
+    }
+  ]
+}

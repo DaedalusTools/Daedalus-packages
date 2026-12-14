@@ -1,0 +1,34 @@
+{
+  "id": "emitter",
+  "label": "High Energy Pellet Emitter",
+  "authors": ["BenVlodgi", "Rantis", "Skotty", "TeamSpen210"],
+  "description": "High Energy Pellet Emitter ported from Portal 1. This periodically shoots energy spheres which ricochet off walls and activate catchers.\n\n* Direct them into catchers to activate them.\n* The timer property controls how long it will last until exploding.\n* If set to infinite, enabling the input will spawn the pellet; disabling it destroys the pellet.\n* The respawn checkbox does different things depending on the timer property.  \n    If the emitter is timed, when this is disabled the launcher will be permanently disabled once a catcher receives this pellet.  \n    If the emitter is infinite, this controls whether the pellet will be replaced if destroyed and the input is still active.\n* By default they will kill players like in Portal 1, but this can be turned off in the style/item properties window.",
+  "infoURL": "http://theportalwiki.com/wiki/High_Energy_Pellet",
+  "scene_modes": 8,
+  "variants": ["timer_00", "timer_01", "timer_02", "timer_03", "timer_04", "timer_05", "timer_06", "timer_07", "timer_08", "timer_09", "timer_10", "timer_11", "timer_12", "timer_13", "timer_14", "timer_15", "timer_16", "timer_17", "timer_18", "timer_19", "timer_20", "timer_21", "timer_22", "timer_23", "timer_24", "timer_25", "timer_26", "timer_27", "timer_28", "timer_29", "timer_30", "timer_31", "timer_32"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true},
+    {"id": "AutoRespawn", "label": "Auto respawn", "type": "boolean", "default": true},
+    {"id": "TimerDelay", "label": "Pellet lifetime", "type": "integer", "default": 0, "minimum": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan pellet_shared::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition pellet_emitter::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan pellet_emitter::occupancy(const editor::OccupancyInput &in)",
+    "export_plan": "editor::ExportPlan pellet_export::emitter_plan(const editor::ExportInput &in)",
+    "export_entities": "void pellet_export::emitter_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void pellet_export::emitter_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries pellet_panels::emitter_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits pellet_panels::finish_emitter_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan pellet_emitter::features(const editor::ItemInput &in)"
+  },
+  "scripts": ["definition.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "emitter_icon", "file": "pellet_launcher.png"}
+      ]
+    }
+  ]
+}

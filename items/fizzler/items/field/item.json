@@ -1,0 +1,76 @@
+{
+  "id": "field",
+  "label": "Fizzler",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A field that dissolves cubes and turrets, blocks portal shots, and removes a player's portals when crossed. The Discouragement Field variant kills players but lets objects pass through.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Emancipation_Grid",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["fizzler", "laserfield"],
+  "properties": [
+    {"id": "HazardType", "label": "Field type", "type": "choice", "default": "fizzler", "choices": ["fizzler", "laserfield"]},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true},
+    {"id": "HazardDistance0", "type": "integer", "default": 0},
+    {"id": "HazardDistance1", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan fizzler::property_menu(const editor::PropertyMenuInput &in)",
+    "relationship": "editor::RelationshipPlan fizzler::relationship(const editor::RelationshipInput &in)",
+    "definition": "editor::Definition fizzler::definition(const editor::ItemInput &in)",
+    "related_policy": "editor::RelatedPlan fizzler::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan fizzler::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan fizzler::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan fizzler::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan fizzler::changed_pose(const editor::PoseChangeInput &in)",
+    "property_changed": "editor::EditPlan fizzler::property_changed(const editor::PropertyInput &in)",
+    "connection_changed": "editor::EditPlan fizzler::connection_changed(const editor::ConnectionInput &in)",
+    "terrain_queries": "editor::TerrainQueries fizzler::terrain_queries(const editor::RelatedInput &in)",
+    "validation_walk_queries": "editor::SurfaceWalkQueries fizzler::validation_walk_queries(const editor::RelatedInput &in)",
+    "validation_column_queries": "editor::ColumnRayQueries fizzler::validation_column_queries(const editor::ValidationInput &in)",
+    "validation": "editor::ValidationPlan fizzler::validation(const editor::ValidationInput &in)",
+    "occupancy_walk_queries": "editor::SurfaceWalkQueries fizzler::occupancy_walk_queries(const editor::OccupancyInput &in)",
+    "occupancy_column_queries": "editor::ColumnRayQueries fizzler::occupancy_column_queries(const editor::OccupancyInput &in)",
+    "export_field_spans": "editor::FieldSpans fizzler::export_field_spans(const editor::OccupancyInput &in)",
+    "occupancy": "editor::OccupancyPlan fizzler::occupancy(const editor::OccupancyInput &in)",
+    "grid_placement": "editor::GridPlan fizzler::grid_placement(const editor::ItemInput &in)",
+    "placement_occupancy": "editor::OccupancyPlan fizzler::placement_occupancy(const editor::ItemInput &in)",
+    "support_faces": "editor::SupportFaces fizzler::support_faces(const editor::OccupancyInput &in)",
+    "scene_walk_queries": "editor::SurfaceWalkQueries fizzler::scene_walk_queries(const editor::ModelInput &in)",
+    "scene_column_queries": "editor::ColumnRayQueries fizzler::scene_column_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan fizzler::scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests fizzler::templates(const editor::ItemInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries fizzler::profile_queries(const editor::ExportInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries fizzler::spatial_queries(const editor::ExportInput &in)",
+    "export_volume_queries": "editor::VolumeQueries fizzler::volume_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan fizzler::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void fizzler::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void fizzler::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries fizzler::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits fizzler::finish_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan fizzler::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_BARRIER_HAZARD"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_fizzler_mdl", "file": "models/props_map_editor/fizzler.mdl", "preview_selection": "fizzler.field:prev_sel_fizzler_3ds"},
+        {"id": "prev_laserfield_mdl", "file": "models/props_map_editor/laserfield.mdl", "preview_selection": "fizzler.field:prev_sel_laserfield_3ds"},
+        {"id": "prev_sel_fizzler_3ds", "file": "packages/fr_fizzlers/resources/models/puzzlemaker/selection_bee2/clean/fr_compressed_smoke_field.3ds"},
+        {"id": "prev_sel_laserfield_3ds", "file": "packages/fr_fizzlers/resources/models/puzzlemaker/selection_bee2/clean/fr_compressed_smoke_field.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "fizzler_icon", "file": "fizzler.png"},
+        {"id": "deathfield_icon", "file": "deathfield.png"}
+      ]
+    }
+  ]
+}

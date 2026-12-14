@@ -1,0 +1,45 @@
+{
+  "id": "camera",
+  "label": "Screen Camera",
+  "authors": ["TeamSpen210"],
+  "description": "Cameras transmit video to Monitors. The target will not appear - this is the location the camera will point at.  \n\n* Inputs allow turning the camera on and off. If multiple are enabled, the screen will cycle through all cameras.\n* The camera cannot be knocked off the wall.",
+  "infoURL": "",
+  "partner_relationship": "camera.aim_target",
+  "variants": ["standard"],
+  "instance_paths": ["instances/BEE2/clean/items/screen/camera_base.vmf", "instances/BEE2/clean/items/screen/camera_yaw.vmf", "instances/BEE2/clean/items/screen/camera_pitch.vmf", "instances/BEE2/p1/items/screen/camera_base.vmf", "instances/BEE2/p1/items/screen/camera_yaw.vmf", "instances/BEE2/p1/items/screen/camera_pitch.vmf", "instances/BEE2/50s/items/screen/camera_base.vmf", "instances/BEE2/50s/items/screen/camera_yaw.vmf", "instances/BEE2/50s/items/screen/camera_pitch.vmf", "instances/BEE2/over/items/screen/camera_base.vmf", "instances/BEE2/over/items/screen/camera_yaw.vmf", "instances/BEE2/over/items/screen/camera_pitch.vmf"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan security_camera::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition security_camera::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan security_camera::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan security_camera::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan security_camera::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan security_camera::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan security_camera::removing(const editor::RelatedInput &in)",
+    "property_changed": "editor::EditPlan security_camera::property_changed(const editor::PropertyInput &in)",
+    "changed_pose": "editor::EditPlan security_camera::changed_pose(const editor::PoseChangeInput &in)",
+    "continuation": "editor::ContinuationPlan security_camera::continuation(const editor::RelatedInput &in)",
+    "grid_placement": "editor::GridPlan security_camera::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan security_camera::occupancy(const editor::ItemInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries security_camera::export_spatial_queries(const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests security_camera::export_templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan security_camera::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void security_camera::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void security_camera::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_glass_vmt", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/glass.vmt", "source_path": "materials/BEE2/models/props_map_editor/glass.vmt"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "camera_icon", "file": "camera_transmit.png"}
+      ]
+    }
+  ]
+}

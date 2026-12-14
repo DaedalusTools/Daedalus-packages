@@ -1,0 +1,15 @@
+{
+  "ErrorState": {
+    "ANIM_ICON_SHOW": 1,
+    "ANIM_ICON_IDLE": 2,
+    "ANIM_ICON_HIDE": 3
+  },
+  "ConnectionHeartSolid": {
+    "ANIM_ICON_SHOW": 2,
+    "ANIM_ICON_IDLE": 0,
+    "ANIM_ICON_HEART_BREAK": 1,
+    "ANIM_ICON_HIDE": 3,
+    "ANIM_ICON_HEART_SUCCESS": 4,
+    "ANIM_ICON_HEART_HAPPY_IDLE": 5
+  }
+}

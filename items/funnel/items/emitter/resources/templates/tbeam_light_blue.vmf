@@ -1,0 +1,61 @@
+versioninfo
+{
+	"editorversion" "400"
+	"editorbuild" "8973"
+	"mapversion" "1"
+	"formatversion" "100"
+	"prefab" "0"
+}
+visgroups
+{
+}
+viewsettings
+{
+	"bSnapToGrid" "1"
+	"bShowGrid" "1"
+	"bShowLogicalGrid" "0"
+	"nGridSpacing" "4"
+}
+world
+{
+	"id" "1"
+	"mapversion" "1"
+	"classname" "worldspawn"
+	"detailmaterial" "detail/detailsprites"
+	"detailvbsp" "detail.vbsp"
+	"maxblobcount" "250"
+	"maxpropscreenwidth" "-1"
+	"skyname" "sky_black_nofog"
+}
+entity
+{
+	"id" "2"
+	"classname" "func_instance_parms"
+	"parm1" "$light_targetname string light_b"
+	"parm2" "$light_spawnflags integer 0"
+	"origin" "0 0 0"
+}
+entity
+{
+	"id" "3"
+	"classname" "light"
+	"targetname" "$light_targetname"
+	"origin" "0 0 -56"
+	"_light" "50 120 250 50"
+	"_lightHDR" "-1 -1 -1 1"
+	"_lightscaleHDR" "2"
+	"_fifty_percent_distance" "48"
+	"_zero_percent_distance" "96"
+	"_hardfalloff" "1"
+	"_distance" "0"
+	"style" "0"
+	"spawnflags" "$light_spawnflags"
+}
+cameras
+{
+	"activecamera" "-1"
+}
+cordons
+{
+	"active" "0"
+}

@@ -1,0 +1,67 @@
+{
+  "id": "button",
+  "label": "Floor button",
+  "authors": ["Carl Kenner", "Valve"],
+  "description": "Big pressure buttons activated by players or cubes. Cube buttons are only activated by cubes, sphere buttons only by spheres.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Button",
+  "variants": ["weighted", "cube", "sphere"],
+  "properties": [
+    {"id": "ButtonType", "label": "Button type", "type": "choice", "default": "weighted", "choices": ["weighted", "cube", "sphere"]},
+    {"id": "TimerDelay", "label": "Timer delay", "type": "integer", "default": 0, "minimum": 0, "maximum": 30},
+    {"id": "TimerSound", "label": "Timer sound", "type": "boolean", "default": false}
+  ],
+  "resources": [
+    {
+      "icons": [
+        {"id": "weighted_icon", "file": "weighted.png"},
+        {"id": "cube_icon", "file": "cube.png"},
+        {"id": "sphere_icon", "file": "sphere.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "weighted_body", "file": "packages/valve/buttons/resources/instances/clean/items/button/btn_weighted.vmf"},
+        {"id": "cube_body", "file": "packages/valve/buttons/resources/instances/clean/items/button/btn_cube.vmf"},
+        {"id": "sphere_body", "file": "packages/valve/buttons/resources/instances/clean/items/button/btn_ball.vmf"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "weighted_base", "file": "packages/valve/buttons/templates/weighted_base.vmf"},
+        {"id": "cube_base", "file": "packages/valve/buttons/templates/cube_base.vmf"},
+        {"id": "sphere_base", "file": "packages/valve/buttons/templates/ball_base.vmf"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_buttonball_mdl", "file": "models/props_map_editor/buttonball.mdl", "preview_selection": "floor_button.button:prev_sel_buttonball_3ds"},
+        {"id": "prev_buttoncube_mdl", "file": "models/props_map_editor/buttoncube.mdl", "preview_selection": "floor_button.button:prev_sel_buttoncube_3ds"},
+        {"id": "prev_buttonweight_mdl", "file": "models/props_map_editor/buttonweight.mdl", "preview_selection": "floor_button.button:prev_sel_buttonweight_3ds"},
+        {"id": "prev_sel_buttonball_3ds", "file": "models/puzzlemaker/selection_buttonball.3ds"},
+        {"id": "prev_sel_buttoncube_3ds", "file": "models/puzzlemaker/selection_buttoncube.3ds"},
+        {"id": "prev_sel_buttonweight_3ds", "file": "packages/tuleby/portal_onoff/resources/models/puzzlemaker/selection_bee2/clean/pgun_button_blue.3ds"}
+      ]
+    }
+  ],
+  "scripts": ["definition.as", "lifecycle.as", "presentation.as", "export.as", "surface.as", "collision.as"],
+  "entrypoints": {
+    "definition": "editor::Definition floor_button::definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan floor_button::property_menu(const editor::PropertyMenuInput &in)",
+    "placed": "editor::EditPlan floor_button::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest floor_button::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan floor_button::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan floor_button::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan floor_button::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan floor_button::scene(const editor::ItemInput &in)",
+    "export_templates": "editor::ResourceRequests floor_button::templates(const editor::ItemInput &in)",
+    "export_probes": "editor::SurfaceProbes floor_button::surface_probes(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan floor_button::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void floor_button::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void floor_button::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish floor_button::finish_surface(const editor::SurfaceFinishInput &in)",
+    "map_features": "editor::FeaturePlan floor_button::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_BUTTON_FLOOR"]
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "id": "math",
+  "role": "library",
+  "dependencies": ["editor_contract"],
+  "exports": [
+    "double math::pi()",
+    "double math::radians_per_degree()",
+    "double math::degrees_per_radian()",
+    "editor::Vector math::rotate_local(const editor::Vector &in local, const editor::Vector &in forward, const editor::Vector &in normal)",
+    "editor::Vector math::rotate_local(const editor::Vector &in local, const editor::Pose &in pose)",
+    "double math::vector_length(const editor::Vector &in value)",
+    "double math::horizontal_length(const editor::Vector &in value)",
+    "int math::min(int first, int second)",
+    "double math::min(double first, double second)",
+    "float math::min(float first, float second)",
+    "double math::max(double first, double second)",
+    "float math::max(float first, float second)",
+    "editor::Vector math::absolute(const editor::Vector &in value)",
+    "editor::Vector math::minimum(const editor::Vector &in first, const editor::Vector &in second)",
+    "editor::Vector math::maximum(const editor::Vector &in first, const editor::Vector &in second)",
+    "double math::component(const editor::Vector &in value, int axis)",
+    "void math::set_component(editor::Vector &inout value, int axis, double coordinate)",
+    "editor::Vector math::frame_angles(const editor::Vector &in forward, const editor::Vector &in normal)"
+  ],
+  "scripts": ["vectors.as"]
+}

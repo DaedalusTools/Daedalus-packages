@@ -1,0 +1,72 @@
+{
+  "id": "panel",
+  "role": "items",
+  "dependencies": ["clean"],
+  "scripts": ["definition.as", "editing.as", "presentation.as", "geometry.as", "collision.as", "export.as", "final_tiles.as"],
+  "resources": [
+    {
+      "materials": [
+        {"id": "backpanels", "engine_path": "materials/ANIM_WP/FRAMEWORK/BACKPANELS_CHEAP.vmt"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_arm_64x64_vmt", "file": "materials/models/props_map_editor/arm_64x64.vmt"},
+        {"id": "prev_mats_mdl_arm_64x64_vtf", "file": "materials/models/props_map_editor/arm_64x64.vtf"},
+        {"id": "prev_mats_mdl_arm_64x64_panels_vmt", "file": "materials/models/props_map_editor/arm_64x64_panels.vmt"},
+        {"id": "prev_mats_mdl_arm_64x64_panels_vtf", "file": "materials/models/props_map_editor/arm_64x64_panels.vtf"},
+        {"id": "prev_mats_mdl_arm_floor_grate_vmt", "file": "materials/models/props_map_editor/arm_floor_grate.vmt"},
+        {"id": "prev_mats_mdl_arm_floor_grate_vtf", "file": "materials/models/props_map_editor/arm_floor_grate.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "piston_icon", "file": "arm_paneltop.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "instances_clean_items_panel_angled", "file": "packages/valve/geometry/resources/instances/clean/items/panel_angled.vmf", "engine_path": "instances/BEE2/clean/items/panel_angled.vmf"},
+        {"id": "instances_clean_items_panel_clear", "file": "packages/valve/geometry/resources/instances/clean/items/panel_clear.vmf", "engine_path": "instances/BEE2/clean/items/panel_clear.vmf"},
+        {"id": "instances_clean_items_panel_flip", "file": "packages/valve/geometry/resources/instances/clean/items/panel_flip.vmf", "engine_path": "instances/BEE2/clean/items/panel_flip.vmf"},
+        {"id": "instances_clean_static_panel_00_glass", "file": "packages/valve/geometry/resources/instances/clean/static_panel/00_glass.vmf", "engine_path": "instances/BEE2/clean/static_panel/00_glass.vmf"},
+        {"id": "instances_clean_static_panel_30_glass", "file": "packages/valve/geometry/resources/instances/clean/static_panel/30_glass.vmf", "engine_path": "instances/BEE2/clean/static_panel/30_glass.vmf"},
+        {"id": "instances_clean_static_panel_30_surf", "file": "packages/valve/geometry/resources/instances/clean/static_panel/30_surf.vmf", "engine_path": "instances/BEE2/clean/static_panel/30_surf.vmf"},
+        {"id": "instances_clean_static_panel_45_glass", "file": "packages/valve/geometry/resources/instances/clean/static_panel/45_glass.vmf", "engine_path": "instances/BEE2/clean/static_panel/45_glass.vmf"},
+        {"id": "instances_clean_static_panel_45_surf", "file": "packages/valve/geometry/resources/instances/clean/static_panel/45_surf.vmf", "engine_path": "instances/BEE2/clean/static_panel/45_surf.vmf"},
+        {"id": "instances_clean_static_panel_60_glass", "file": "packages/valve/geometry/resources/instances/clean/static_panel/60_glass.vmf", "engine_path": "instances/BEE2/clean/static_panel/60_glass.vmf"},
+        {"id": "instances_clean_static_panel_60_surf", "file": "packages/valve/geometry/resources/instances/clean/static_panel/60_surf.vmf", "engine_path": "instances/BEE2/clean/static_panel/60_surf.vmf"},
+        {"id": "instances_clean_static_panel_90_glass", "file": "packages/valve/geometry/resources/instances/clean/static_panel/90_glass.vmf", "engine_path": "instances/BEE2/clean/static_panel/90_glass.vmf"},
+        {"id": "instances_clean_static_panel_90_surf", "file": "packages/valve/geometry/resources/instances/clean/static_panel/90_surf.vmf", "engine_path": "instances/BEE2/clean/static_panel/90_surf.vmf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "panels_arm_2panel_hinge_mdl", "file": "packages/panels/resources/models/bee2/panels/arm_2panel_hinge.mdl", "engine_path": "models/bee2/panels/arm_2panel_hinge.mdl"},
+        {"id": "panels_clean_glass_panel_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/bee2_clean_glass_panel.mdl", "engine_path": "models/bee2/panels/bee2_clean_glass_panel.mdl"},
+        {"id": "panels_static_glass_30_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_glass_30.mdl", "engine_path": "models/bee2/panels/static_glass_30.mdl"},
+        {"id": "panels_static_glass_45_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_glass_45.mdl", "engine_path": "models/bee2/panels/static_glass_45.mdl"},
+        {"id": "panels_static_glass_60_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_glass_60.mdl", "engine_path": "models/bee2/panels/static_glass_60.mdl"},
+        {"id": "panels_static_glass_90_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_glass_90.mdl", "engine_path": "models/bee2/panels/static_glass_90.mdl"},
+        {"id": "panels_static_glass_flat_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_glass_flat.mdl", "engine_path": "models/bee2/panels/static_glass_flat.mdl"},
+        {"id": "panels_static_norm_30_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_norm_30.mdl", "engine_path": "models/bee2/panels/static_norm_30.mdl"},
+        {"id": "panels_static_norm_45_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_norm_45.mdl", "engine_path": "models/bee2/panels/static_norm_45.mdl"},
+        {"id": "panels_static_norm_60_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_norm_60.mdl", "engine_path": "models/bee2/panels/static_norm_60.mdl"},
+        {"id": "panels_static_norm_90_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_norm_90.mdl", "engine_path": "models/bee2/panels/static_norm_90.mdl"},
+        {"id": "panels_static_phys_arms_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_phys_arms.mdl", "engine_path": "models/bee2/panels/static_phys_arms.mdl"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "templates_angled_pan_90", "file": "packages/valve/geometry/templates/angled_pan_90.vmf"},
+        {"id": "templates_angled_pan_coll", "file": "packages/valve/geometry/templates/angled_pan_coll.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "clear.standard": {"group": "surfaces", "index": 0},
+    "angled.standard": {"group": "surfaces", "index": 1},
+    "flip.standard": {"group": "surfaces", "index": 2}
+  },
+  "items": ["angled/item.json", "clear/item.json", "flip/item.json"]
+}

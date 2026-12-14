@@ -1,0 +1,9 @@
+{
+  "id": "flip_flop",
+  "role": "items",
+  "dependencies": [],
+  "palette": {
+    "flip_flop.standard": {"group": "logic", "index": 0}
+  },
+  "items": ["flip_flop/item.json"]
+}

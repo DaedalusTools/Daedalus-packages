@@ -1,0 +1,6 @@
+{
+  "id": "point_light",
+  "role": "items",
+  "dependencies": [],
+  "items": ["light/item.json"]
+}

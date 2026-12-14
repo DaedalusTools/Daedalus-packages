@@ -1,0 +1,62 @@
+{
+  "id": "target",
+  "label": "Destruction Target",
+  "authors": ["TeamSpen210"],
+  "description": "A large wall-mounted target which activates outputs while being damaged. \nOnce destroyed, the output will activate for the specified time, while the target will be automatically replaced. \nIf the target is being continually damaged the output will stay on.\n* Turrets will automatically shoot the target, but they will prioritise the player.\n* If set to infinite, the target will be permanently destroyed.\n* It can be placed on the floor or ceiling, but turrets need to be quite close to reliably hit it.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "TimerDelay", "label": "Timer", "type": "integer", "default": 0, "minimum": 0, "maximum": 100000}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan destruction_target::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition destruction_target::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan destruction_target::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan destruction_target::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan destruction_target::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void destruction_target::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void destruction_target::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries destruction_target::export_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits destruction_target::finish_tile_queries(const editor::FinalTileInput &in)",
+    "grid_placement": "editor::GridPlan destruction_target::grid_placement(const editor::ItemInput &in)"
+  },
+  "scripts": ["definition.as", "occupancy.as", "case_collision.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "dest_target.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "logic", "file": "logic.vmf", "engine_path": "instances/BEE2/clean/items/dest_target/logic.vmf"},
+        {"id": "multi_case", "file": "packages/destruction_target/resources/instances/clean/items/dest_target/multi_case.vmf", "engine_path": "instances/BEE2/clean/items/dest_target/multi_case.vmf"},
+        {"id": "single_case", "file": "packages/destruction_target/resources/instances/clean/items/dest_target/single_case.vmf", "engine_path": "instances/BEE2/clean/items/dest_target/single_case.vmf"},
+        {"id": "singular", "file": "packages/destruction_target/resources/instances/clean/items/dest_target/singular.vmf", "engine_path": "instances/BEE2/clean/items/dest_target/singular.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "bullseye_vmt", "file": "packages/destruction_target/resources/materials/BEE2/models/props_clean/bullseye.vmt", "engine_path": "materials/BEE2/models/props_clean/bullseye.vmt"},
+        {"id": "bullseye_vtf", "file": "packages/destruction_target/resources/materials/BEE2/models/props_clean/bullseye.vtf", "engine_path": "materials/BEE2/models/props_clean/bullseye.vtf"},
+        {"id": "bullseye_normal_vtf", "file": "packages/destruction_target/resources/materials/BEE2/models/props_clean/bullseye_normal.vtf", "engine_path": "materials/BEE2/models/props_clean/bullseye_normal.vtf"},
+        {"id": "palette_texture", "file": "packages/destruction_target/resources/materials/models/props_map_editor/palette/BEE2/clean/dest_target.vtf", "engine_path": "materials/models/props_map_editor/palette/BEE2/clean/dest_target.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "bullseye_arm_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_arm.mdl", "engine_path": "models/bee2/props_clean/bullseye_arm.mdl"},
+        {"id": "bullseye_pan_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan.mdl"},
+        {"id": "bullseye_pan_gib1_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib1.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib1.mdl"},
+        {"id": "bullseye_pan_gib2_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib2.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib2.mdl"},
+        {"id": "bullseye_pan_gib3_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib3.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib3.mdl"},
+        {"id": "bullseye_pan_gib4_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib4.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib4.mdl"},
+        {"id": "bullseye_pan_gib5_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib5.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib5.mdl"},
+        {"id": "bullseye_pan_gib6_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib6.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib6.mdl"},
+        {"id": "bullseye_pan_gib7_mdl", "file": "packages/destruction_target/resources/models/bee2/props_clean/bullseye_pan_gib7.mdl", "engine_path": "models/bee2/props_clean/bullseye_pan_gib7.mdl"},
+        {"id": "editor_mdl", "file": "packages/destruction_target/resources/models/props_map_editor/bee2/clean/dest_target.mdl", "engine_path": "models/props_map_editor/bee2/clean/dest_target.mdl", "preview_selection": "destruction_target.target:selection_model"},
+        {"id": "selection_model", "file": "packages/destruction_target/resources/models/puzzlemaker/selection_bee2/clean/dest_target.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/dest_target.3ds"}
+      ]
+    }
+  ]
+}

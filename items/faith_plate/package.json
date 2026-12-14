@@ -1,0 +1,53 @@
+{
+  "id": "faith_plate",
+  "role": "items",
+  "dependencies": ["clean"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_faith_plate_vmt", "file": "materials/models/props_map_editor/faith_plate.vmt"},
+        {"id": "prev_mats_mdl_faith_plate_vtf", "file": "materials/models/props_map_editor/faith_plate.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "large_icon", "file": "faithplate_128.png"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "rusty_material", "file": "faith_plate_rusty.vmt", "engine_path": "materials/bee2/models/props_ingame/faith_plate_rusty.vmt"},
+        {"id": "rusty_glass_material", "file": "packages/styles/overgrown/resources/materials/BEE2/models/props_ingame/faith_plate_rusty_glass.vmt", "engine_path": "materials/bee2/models/props_ingame/faith_plate_rusty_glass.vmt"},
+        {"id": "rusty_error_material", "file": "faith_plate_rusty_error.vmt", "engine_path": "materials/bee2/models/props_ingame/faith_plate_rusty_error.vmt"},
+        {"id": "glass_shatter_texture", "file": "packages/styles/overgrown/resources/materials/BEE2/glass_shatter.vtf", "engine_path": "materials/bee2/glass_shatter.vtf"},
+        {"id": "signage_material", "file": "packages/valve/test_elements/resources/materials/BEE2/no_paint/signage_catapult1_world.vmt", "engine_path": "materials/bee2/no_paint/signage_catapult1_world.vmt"},
+        {"id": "signage_landing_material", "file": "packages/valve/test_elements/resources/materials/BEE2/no_paint/signage_catapult2_world.vmt", "engine_path": "materials/bee2/no_paint/signage_catapult2_world.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "large_editor_model", "file": "large_faith_plate.mdl", "engine_path": "models/props_map_editor/bee2/clean/large_faith_plate.mdl", "preview_selection": "faith_plate:large_selection", "companion_file": "packages/valve/test_elements/resources/models/props_map_editor/bee2/clean/large_faith_plate"},
+        {"id": "large_selection", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/large_faith_plate.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/large_faith_plate.3ds"},
+        {"id": "large_model", "file": "packages/valve/test_elements/resources/models/BEE2/props_ingame/faith_plate_128.mdl", "engine_path": "models/bee2/props_ingame/faith_plate_128.mdl"},
+        {"id": "small_model", "file": "packages/valve/test_elements/resources/models/BEE2/props_ingame/faith_plate_toggle.mdl", "engine_path": "models/bee2/props_ingame/faith_plate_toggle.mdl"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "small", "file": "small.vmf"},
+        {"id": "small_io", "file": "small_io.vmf"},
+        {"id": "large", "file": "large.vmf"},
+        {"id": "large_io", "file": "large_io.vmf"},
+        {"id": "small_surface", "file": "packages/valve/test_elements/templates/faith_plate.vmf"},
+        {"id": "large_trigger", "file": "packages/valve/test_elements/templates/faith_plate_large_trigger.vmf"},
+        {"id": "target_helper", "file": "faith_plate_target_helper.vmf"}
+      ]
+    }
+  ],
+  "scripts": ["trajectory.as", "editing.as", "definitions.as", "presentation.as", "export.as", "surfaces.as"],
+  "palette": {
+    "plate.small": {"group": "movement", "index": 1},
+    "plate.large": {"group": "movement", "index": 2}
+  },
+  "items": ["plate/item.json", "target/item.json", "large_plate/item.json"]
+}

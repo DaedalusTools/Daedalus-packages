@@ -1,0 +1,43 @@
+{
+  "id": "timer",
+  "label": "Neurotoxin Timer",
+  "authors": ["TeamSpen210"],
+  "description": "Displays the time for Neurotoxin, and allows setting the delay. \nInputs turn on and off the neurotoxin. \nNeurotoxin timers will only start when the player enters the map. \nOnce the exit door is reached, all Neurotoxin is disabled permanently.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "TimerDelay", "label": "Timer delay", "type": "integer", "default": 0, "minimum": 0, "maximum": 30},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": false}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "instance_paths": ["instances/BEE2/clean/items/neuro/timer.vmf"],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan neurotoxin::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition neurotoxin::definition(const editor::ItemInput &in)",
+    "enabled": "editor::BooleanResult neurotoxin::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan neurotoxin::set_enabled(const editor::EnablementInput &in)",
+    "map_features": "editor::FeaturePlan neurotoxin::map_features(const editor::ItemInput &in)",
+    "export_content_queries": "editor::ContentQueries neurotoxin::content_queries(const editor::ExportInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries neurotoxin::profile_queries(const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests neurotoxin::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan neurotoxin::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void neurotoxin::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void neurotoxin::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries neurotoxin::export_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits neurotoxin::finish_tile_queries(const editor::FinalTileInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_signage_underground_num_09_vtf", "file": "materials/signage/underground_num_09.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "timer_icon", "file": "neurotoxin_timer.png"}
+      ]
+    }
+  ]
+}

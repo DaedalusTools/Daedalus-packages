@@ -1,0 +1,19 @@
+{
+  "id": "floor_button",
+  "role": "items",
+  "dependencies": ["clean"],
+  "palette": {
+    "button.weighted": {"group": "buttons", "index": 1},
+    "button.cube": {"group": "buttons", "index": 2},
+    "button.sphere": {"group": "buttons", "index": 3}
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_buttons_vmt", "file": "materials/models/props_map_editor/buttons.vmt"},
+        {"id": "prev_mats_mdl_buttons_vtf", "file": "materials/models/props_map_editor/buttons.vtf"}
+      ]
+    }
+  ],
+  "items": ["button/item.json"]
+}

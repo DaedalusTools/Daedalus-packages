@@ -1,0 +1,48 @@
+{
+  "id": "emitter_offset",
+  "label": "Offset laser emitter",
+  "authors": ["Valve"],
+  "description": "A powerful laser beam.\n\n* It ignites turrets and kills the player after prolonged contact.\n* It can be redirected using redirection cubes, portals and Reflection Gel.\n* The Laser activates Relays and Catchers.\n* When offset to the side of a voxel, Cube Type can be used to select an alternate emitter which is closer to the ground for hitting laser cubes and relays.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Emitter",
+  "variants": ["standard", "west", "north", "east", "south"],
+  "scene_modes": 8,
+  "scene_depends_on_view": true,
+  "scene_depends_on_camera": false,
+  "picking_modes": 32,
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "EmitterOrientation", "label": "Emitter orientation", "type": "choice", "default": "default", "choices": ["default", "west", "north", "east", "south"]},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition laser::offset_definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan laser::property_menu(const editor::PropertyMenuInput &in)",
+    "placed": "editor::EditPlan laser::placed(const editor::PlacementInput &in)",
+    "connection_changed": "editor::EditPlan laser::connection_changed(const editor::ConnectionInput &in)",
+    "placement_trace": "editor::TraceRequest laser::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan laser::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan laser::occupancy(const editor::ItemInput &in)",
+    "subdivision_footprint": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
+    "handles": "editor::HandlePlan laser::handles(const editor::HandleInput &in)",
+    "scene_queries": "editor::SceneQueries laser::scene_queries(const editor::ScenePassInput &in)",
+    "scene": "editor::ScenePlan laser::offset_scene(const laser::SceneInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries laser::profile_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan laser::offset_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void laser::offset_export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void laser::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan laser::features(const editor::ItemInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_laseremit_mdl", "file": "models/props_map_editor/laseremit.mdl", "preview_selection": "laser.emitter_offset:prev_sel_laseremit_3ds"},
+        {"id": "prev_sel_clean_laseremit_off_east_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laseremit_off_east.3ds"},
+        {"id": "prev_sel_clean_laseremit_off_north_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laseremit_off_north.3ds"},
+        {"id": "prev_sel_clean_laseremit_off_south_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laseremit_off_south.3ds"},
+        {"id": "prev_sel_clean_laseremit_off_west_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laseremit_off_west.3ds"},
+        {"id": "prev_sel_laseremit_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/laser_emitter_offset.3ds"}
+      ]
+    }
+  ]
+}

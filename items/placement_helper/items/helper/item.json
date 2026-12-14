@@ -1,0 +1,24 @@
+{
+  "id": "helper",
+  "label": "Placement Helper",
+  "authors": ["BEE2 contributors", "Valve"],
+  "description": "An internal helper that controls automatic placement snapping.",
+  "infoURL": "",
+  "variants": [],
+  "instance_paths": ["instances/BEE2/logic/placement_helper.vmf"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0},
+    {"id": "StartEnabled", "label": "Starts enabled", "type": "boolean", "default": true},
+    {"id": "HelperRadius", "label": "Helper radius", "type": "number", "default": 64.0},
+    {"id": "UseHelperAngles", "label": "Use helper angles", "type": "boolean", "default": false},
+    {"id": "ForcePlacement", "label": "Force placement", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan placement_helper::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition placement_helper::definition(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_PLACEMENT_HELPER"]
+  },
+  "scripts": ["definition.as"]
+}

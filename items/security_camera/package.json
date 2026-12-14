@@ -1,0 +1,85 @@
+{
+  "id": "security_camera",
+  "role": "items",
+  "dependencies": ["floor_button", "cube"],
+  "scripts": ["definition.as", "editing.as", "occupancy.as", "export.as"],
+  "resources": [
+    {
+      "instances": [
+        {"id": "monitor_clean", "file": "packages/monitors/resources/instances/clean/items/screen/monitor.vmf", "engine_path": "instances/BEE2/clean/items/screen/monitor.vmf"},
+        {"id": "monitor_los_detector", "file": "packages/monitors/resources/instances/logic/monitor_los_detector.vmf", "engine_path": "instances/BEE2/logic/monitor_los_detector.vmf"},
+        {"id": "camera_base_clean", "file": "packages/monitors/resources/instances/clean/items/screen/camera_base.vmf", "engine_path": "instances/BEE2/clean/items/screen/camera_base.vmf"},
+        {"id": "camera_yaw_clean", "file": "packages/monitors/resources/instances/clean/items/screen/camera_yaw.vmf", "engine_path": "instances/BEE2/clean/items/screen/camera_yaw.vmf"},
+        {"id": "camera_pitch_clean", "file": "packages/monitors/resources/instances/clean/items/screen/camera_pitch.vmf", "engine_path": "instances/BEE2/clean/items/screen/camera_pitch.vmf"},
+        {"id": "camera_base_p1", "file": "packages/monitors/resources/instances/p1/items/screen/camera_base.vmf", "engine_path": "instances/BEE2/p1/items/screen/camera_base.vmf"},
+        {"id": "camera_yaw_p1", "file": "packages/monitors/resources/instances/p1/items/screen/camera_yaw.vmf", "engine_path": "instances/BEE2/p1/items/screen/camera_yaw.vmf"},
+        {"id": "camera_pitch_p1", "file": "packages/monitors/resources/instances/p1/items/screen/camera_pitch.vmf", "engine_path": "instances/BEE2/p1/items/screen/camera_pitch.vmf"},
+        {"id": "camera_base_1950s", "file": "packages/monitors/resources/instances/50s/items/screen/camera_base.vmf", "engine_path": "instances/BEE2/50s/items/screen/camera_base.vmf"},
+        {"id": "camera_yaw_1950s", "file": "packages/monitors/resources/instances/50s/items/screen/camera_yaw.vmf", "engine_path": "instances/BEE2/50s/items/screen/camera_yaw.vmf"},
+        {"id": "camera_pitch_1950s", "file": "packages/monitors/resources/instances/50s/items/screen/camera_pitch.vmf", "engine_path": "instances/BEE2/50s/items/screen/camera_pitch.vmf"},
+        {"id": "camera_base_overgrown", "file": "packages/monitors/resources/instances/over/items/screen/camera_base.vmf", "engine_path": "instances/BEE2/over/items/screen/camera_base.vmf"},
+        {"id": "camera_yaw_overgrown", "file": "packages/monitors/resources/instances/over/items/screen/camera_yaw.vmf", "engine_path": "instances/BEE2/over/items/screen/camera_yaw.vmf"},
+        {"id": "camera_pitch_overgrown", "file": "packages/monitors/resources/instances/over/items/screen/camera_pitch.vmf", "engine_path": "instances/BEE2/over/items/screen/camera_pitch.vmf"},
+        {"id": "monitor_p1", "file": "packages/monitors/resources/instances/p1/items/screen/monitor.vmf", "engine_path": "instances/BEE2/p1/items/screen/monitor.vmf"},
+        {"id": "monitor_overgrown", "file": "packages/monitors/resources/instances/over/items/screen/monitor.vmf", "engine_path": "instances/BEE2/over/items/screen/monitor.vmf"},
+        {"id": "monitor_broken_overgrown", "file": "packages/monitors/resources/instances/over/items/screen/monitor_broken.vmf", "engine_path": "instances/BEE2/over/items/screen/monitor_broken.vmf"},
+        {"id": "monitor_break_clean", "file": "packages/monitors/resources/instances/clean/items/screen/monitor_break.vmf", "engine_path": "instances/BEE2/clean/items/screen/monitor_break.vmf"},
+        {"id": "monitor_laser", "file": "packages/monitors/resources/instances/clean/items/screen/monitor_laser.vmf", "engine_path": "instances/BEE2/clean/items/screen/monitor_laser.vmf"},
+        {"id": "monitor_retro", "file": "packages/monitors/resources/instances/50s/items/screen/monitor.vmf", "engine_path": "instances/BEE2/50s/items/screen/monitor.vmf"},
+        {"id": "monitor_break_p1", "file": "p1_items_screen_monitor_break.vmf", "engine_path": "instances/BEE2/p1/items/screen/monitor_break.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "monitor_palette", "file": "packages/monitors/resources/materials/models/props_map_editor/palette/clean/BEE2/monitor.vtf", "engine_path": "materials/models/props_map_editor/palette/clean/BEE2/monitor.vtf"},
+        {"id": "camera_palette", "file": "packages/monitors/resources/materials/models/props_map_editor/palette/clean/BEE2/camera_transmit.vtf", "engine_path": "materials/models/props_map_editor/palette/clean/BEE2/camera_transmit.vtf"},
+        {"id": "camera_material", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/camera.vmt", "engine_path": "materials/BEE2/models/props_underground/camera.vmt"},
+        {"id": "camera_texture", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/camera.vtf", "engine_path": "materials/BEE2/models/props_underground/camera.vtf"},
+        {"id": "monitor_resource_80", "file": "packages/monitors/resources/materials/BEE2/models/props_ingame/monitor_glass.vmt", "engine_path": "materials/BEE2/models/props_ingame/monitor_glass.vmt"},
+        {"id": "monitor_resource_81", "file": "packages/monitors/resources/materials/BEE2/models/props_overgrown/glados_screen_dirty.vmt", "engine_path": "materials/BEE2/models/props_overgrown/glados_screen_dirty.vmt"},
+        {"id": "monitor_resource_82", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/tv_film_noise.vtf", "engine_path": "materials/BEE2/models/props_underground/tv_film_noise.vtf"},
+        {"id": "monitor_resource_83", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/tv_screen_detail.vtf", "engine_path": "materials/BEE2/models/props_underground/tv_screen_detail.vtf"},
+        {"id": "monitor_resource_84", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/tv_screen_off.vmt", "engine_path": "materials/BEE2/models/props_underground/tv_screen_off.vmt"},
+        {"id": "monitor_resource_85", "file": "packages/monitors/resources/materials/BEE2/models/props_underground/tv_screen_on.vmt", "engine_path": "materials/BEE2/models/props_underground/tv_screen_on.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "monitor_editor_model", "file": "packages/monitors/resources/models/props_map_editor/bee2/clean/monitor.mdl", "engine_path": "models/props_map_editor/bee2/clean/monitor.mdl", "preview_selection": "security_camera:monitor_selection"},
+        {"id": "monitor_selection", "file": "packages/monitors/resources/models/puzzlemaker/selection_bee2/clean/monitor.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/monitor.3ds"},
+        {"id": "camera_editor_model", "file": "packages/monitors/resources/models/props_map_editor/bee2/clean/monitor_camera.mdl", "engine_path": "models/props_map_editor/bee2/clean/monitor_camera.mdl", "preview_selection": "security_camera:camera_selection"},
+        {"id": "camera_selection", "file": "packages/monitors/resources/models/puzzlemaker/selection_bee2/clean/monitor_camera.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/monitor_camera.3ds"},
+        {"id": "cam_base_clean_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_base_clean.mdl", "engine_path": "models/bee2/cam_parts/cam_base_clean.mdl"},
+        {"id": "cam_base_p1_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_base_p1.mdl", "engine_path": "models/bee2/cam_parts/cam_base_p1.mdl"},
+        {"id": "cam_lens_clean_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_lens_clean.mdl", "engine_path": "models/bee2/cam_parts/cam_lens_clean.mdl"},
+        {"id": "cam_lens_p1_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_lens_p1.mdl", "engine_path": "models/bee2/cam_parts/cam_lens_p1.mdl"},
+        {"id": "cam_lens_retro_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_lens_retro.mdl", "engine_path": "models/bee2/cam_parts/cam_lens_retro.mdl"},
+        {"id": "cam_shaft_clean_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_shaft_clean.mdl", "engine_path": "models/bee2/cam_parts/cam_shaft_clean.mdl"},
+        {"id": "cam_mount_p1_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_mount_p1.mdl", "engine_path": "models/bee2/cam_parts/cam_mount_p1.mdl"},
+        {"id": "cam_mount_retro_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_mount_retro.mdl", "engine_path": "models/bee2/cam_parts/cam_mount_retro.mdl"},
+        {"id": "cam_truss_retro_model", "file": "packages/monitors/resources/models/BEE2/cam_parts/cam_truss_retro.mdl", "engine_path": "models/bee2/cam_parts/cam_truss_retro.mdl"},
+        {"id": "monitor_resource_66", "file": "packages/monitors/resources/models/BEE2/props_ingame/monitor_glass.mdl", "engine_path": "models/BEE2/props_ingame/monitor_glass.mdl"},
+        {"id": "monitor_resource_69", "file": "packages/monitors/resources/models/BEE2/props_overgrown/glados_screen_curve.mdl", "engine_path": "models/BEE2/props_overgrown/glados_screen_curve.mdl"},
+        {"id": "monitor_resource_73", "file": "packages/monitors/resources/models/BEE2/props_underground/tv_screen.mdl", "engine_path": "models/BEE2/props_underground/tv_screen.mdl"},
+        {"id": "monitor_resource_77", "file": "packages/monitors/resources/models/BEE2/props_underground/tv_screen_frame.mdl", "engine_path": "models/BEE2/props_underground/tv_screen_frame.mdl"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "monitor_camera_script", "file": "mon_camera.nut", "engine_path": "scripts/vscripts/BEE2/mon_camera.nut"},
+        {"id": "monitor_spark_script", "file": "packages/monitors/resources/scripts/vscripts/BEE2/mon_las_spark.nut", "engine_path": "scripts/vscripts/BEE2/mon_las_spark.nut"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "camera_mounting_template", "file": "packages/monitors/templates/camera_slab.vmf"},
+        {"id": "monitor_cover_retro", "file": "packages/monitors/templates/cover_retro.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "camera.standard": {"group": "architecture", "index": 6},
+    "monitor.standard": {"group": "architecture", "index": 7}
+  },
+  "items": ["camera/item.json", "aim_target/item.json", "monitor/item.json"]
+}

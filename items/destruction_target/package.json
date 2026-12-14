@@ -1,0 +1,9 @@
+{
+  "id": "destruction_target",
+  "role": "items",
+  "dependencies": ["laser"],
+  "palette": {
+    "target.standard": {"group": "hazards", "index": 1}
+  },
+  "items": ["target/item.json"]
+}

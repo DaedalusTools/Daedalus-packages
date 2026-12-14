@@ -1,0 +1,31 @@
+{
+  "id": "extent",
+  "label": "Lifeform Sensor extent",
+  "authors": ["Ben Bryant (Mevious)", "TeamSpen210"],
+  "description": "A fizzler-style field which toggles an output whenever players cross through the field.\n\n* Players must leave on the opposite side to the one they entered in for it to toggle.\n* Alternatively, set a timer, and each time the player touches the field it will activate for the specified time.\n* This requires use of the Fizzler Output Relay.\n* Note that there are two circumstances when the field will **not properly detect movement** - when players move at exteme speeds via Faith Plate, or if they are able to pass through the side of the field. Avoid high-speed plates, and add walls above/below the field.\n* Inputs may be sent to disable the field. When disabled, the toggle state will persist, while timers will immediately cancel.",
+  "infoURL": "http://www.moddb.com/mods/portal-pro",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "scene_depends_on_view": true,
+  "durable_fields": [
+    {"id": "HazardSlot", "type": "integer", "default": 0, "minimum": 0, "maximum": 1}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition lifeform_sensor::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan lifeform_sensor::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan lifeform_sensor::extent_related_policy(const editor::ItemInput &in)",
+    "changed_pose": "editor::EditPlan lifeform_sensor::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "connection_changed": "editor::EditPlan lifeform_sensor::extent_connection_changed(const editor::ConnectionInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries lifeform_sensor::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan lifeform_sensor::movement(const editor::MovementInput &in)",
+    "movement_plane_queries": "editor::ColumnRayQueries lifeform_sensor::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "movement_planes": "editor::MovementPlanes lifeform_sensor::movement_planes(const editor::MovementPlanesInput &in)",
+    "occupancy": "editor::OccupancyPlan lifeform_sensor::extent_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan lifeform_sensor::extent_grid_placement(const editor::ItemInput &in)",
+    "scene_walk_queries": "editor::SurfaceWalkQueries lifeform_sensor::scene_walk_queries(const editor::ModelInput &in)",
+    "scene_column_queries": "editor::ColumnRayQueries lifeform_sensor::scene_column_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan lifeform_sensor::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan lifeform_sensor::extent_export(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities lifeform_sensor::extent_points(const editor::ExportInput &in)"
+  }
+}

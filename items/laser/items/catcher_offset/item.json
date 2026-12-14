@@ -1,0 +1,43 @@
+{
+  "id": "catcher_offset",
+  "label": "Offset laser catcher",
+  "authors": ["Valve"],
+  "description": "This sensor detects when a Discouragement Beam is pointed into it.\n\n* When offset to the side of a voxel, Cube Type can be used to select an alternate emitter which is closer to the ground for reciving lasers from cubes.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Laser_Catcher",
+  "variants": ["standard", "west", "north", "east", "south"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "CatcherOrientation", "label": "Catcher orientation", "type": "choice", "default": "default", "choices": ["default", "west", "north", "east", "south"]}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition laser_receiver::catcher_offset_definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan laser_receiver::property_menu(const editor::PropertyMenuInput &in)",
+    "placed": "editor::EditPlan laser::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest laser::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan laser::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan laser::occupancy(const editor::ItemInput &in)",
+    "subdivision_footprint": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
+    "handles": "editor::HandlePlan laser_receiver::handles(const editor::HandleInput &in)",
+    "scene": "editor::ScenePlan laser_receiver::scene(const editor::ItemInput &in)",
+    "export_templates": "editor::ResourceRequests laser_receiver::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan laser_receiver::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void laser_receiver::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void laser_receiver::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface_queries": "editor::SurfaceQueries laser_receiver::surface_queries(const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish laser_receiver::finish_surface(const editor::SurfaceFinishInput &in)",
+    "map_features": "editor::FeaturePlan laser_receiver::features(const editor::ItemInput &in)"
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_laserrecw_mdl", "file": "models/props_map_editor/laserrecw.mdl", "preview_selection": "laser.catcher_offset:prev_sel_laserrecw_3ds"},
+        {"id": "prev_sel_clean_laserrec_off_east_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laserrec_off_east.3ds"},
+        {"id": "prev_sel_clean_laserrec_off_north_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laserrec_off_north.3ds"},
+        {"id": "prev_sel_clean_laserrec_off_south_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laserrec_off_south.3ds"},
+        {"id": "prev_sel_clean_laserrec_off_west_3ds", "file": "packages/valve/dis_beams/resources/models/puzzlemaker/selection_bee2/clean/laserrec_off_west.3ds"},
+        {"id": "prev_sel_laserrecw_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/laser_catcher_offset.3ds"}
+      ]
+    }
+  ]
+}

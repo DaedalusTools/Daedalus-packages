@@ -1,0 +1,25 @@
+{
+  "id": "infinite",
+  "label": "Infinite High Energy Pellet",
+  "authors": ["TeamSpen210"],
+  "description": "A standalone infinite-lifetime High Energy Pellet. This won't explode on its own, but if it gets destroyed by other means, it will never respawn.",
+  "infoURL": "http://theportalwiki.com/wiki/High_Energy_Pellet",
+  "scene_modes": 8,
+  "variants": ["standard"],
+  "properties": [],
+  "entrypoints": {
+    "definition": "editor::Definition pellet_infinite::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan pellet_infinite::occupancy(const editor::OccupancyInput &in)",
+    "export_plan": "editor::ExportPlan pellet_export::infinite_plan(const editor::ExportInput &in)",
+    "export_entities": "void pellet_export::infinite_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan pellet_infinite::features(const editor::ItemInput &in)"
+  },
+  "scripts": ["definition.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "infinite_icon", "file": "inf_pellet.light.png"}
+      ]
+    }
+  ]
+}

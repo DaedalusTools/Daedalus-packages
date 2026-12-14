@@ -1,0 +1,63 @@
+{
+  "id": "light_tile",
+  "label": "Light Tile",
+  "authors": ["Konclan", "TeamSpen210"],
+  "description": "Small square lights. Colors include neutral, warm, and cold.\n\n### Light Color:\n\n* **Neutral** - Neutral white light\n\n* **Warm** - Warm-toned light\n\n* **Cold** - Cool-toned light\n\n### Light Position:\n\n* **Automatic** - Randomly place on an available position\n* **Far left**\n* **Middle left**\n* **Middle right**\n* **Far right**",
+  "infoURL": "",
+  "variants": ["neutral", "warm", "cold"],
+  "properties": [
+    {"id": "LightColor", "label": "Light color", "type": "choice", "default": "neutral", "choices": ["neutral", "warm", "cold"]},
+    {"id": "LightPosition", "label": "Light position", "type": "choice", "default": "random", "choices": ["random", "-48", "-16", "16", "48"]}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition light_tile::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan light_tile::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan light_tile::occupancy(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan light_tile::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void light_tile::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries light_tile::export_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits light_tile::finish_tile_queries(const editor::FinalTileInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_light_strip_color_vmt", "file": "packages/valve/geometry/resources/materials/BEE2/models/props_map_editor/light_strip_color.vmt", "source_path": "materials/BEE2/models/props_map_editor/light_strip_color.vmt"},
+        {"id": "prev_mats_mdl_light_strip_color_vtf", "file": "packages/valve/geometry/resources/materials/BEE2/models/props_map_editor/light_strip_color.vtf", "source_path": "materials/BEE2/models/props_map_editor/light_strip_color.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "cool_icon", "file": "light_tile_cool.png"},
+        {"id": "warm_icon", "file": "light_tile_warm.png"},
+        {"id": "cold_icon", "file": "light_tile_cold.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "common", "file": "packages/light_tiles/resources/instances/50s/items/light_tile/common.vmf", "engine_path": "instances/BEE2/clean/items/light_tile/common.vmf"},
+        {"id": "cool", "file": "packages/light_tiles/resources/instances/clean/items/light_tile/cool.vmf", "engine_path": "instances/BEE2/clean/items/light_tile/cool.vmf"},
+        {"id": "warm", "file": "packages/light_tiles/resources/instances/clean/items/light_tile/warm.vmf", "engine_path": "instances/BEE2/clean/items/light_tile/warm.vmf"},
+        {"id": "cold", "file": "packages/light_tiles/resources/instances/clean/items/light_tile/cold.vmf", "engine_path": "instances/BEE2/clean/items/light_tile/cold.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "cover_glass_material", "file": "packages/light_tiles/resources/materials/BEE2/glass/glasstile_refract01.vmt", "engine_path": "materials/BEE2/glass/glasstile_refract01.vmt"},
+        {"id": "cover_glass_material_warm", "file": "packages/light_tiles/resources/materials/BEE2/glass/glasstile_refract01_warm.vmt", "engine_path": "materials/BEE2/glass/glasstile_refract01_warm.vmt"},
+        {"id": "cover_glass_material_neutral", "file": "packages/light_tiles/resources/materials/BEE2/glass/glasstile_refract01_neutral.vmt", "engine_path": "materials/BEE2/glass/glasstile_refract01_neutral.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "cover_model", "file": "packages/light_tiles/resources/models/bee2/props_clean/glass_lightcover_tile.mdl", "engine_path": "models/bee2/props_clean/glass_lightcover_tile.mdl"},
+        {"id": "cool_editor_model", "file": "packages/light_tiles/resources/models/props_map_editor/BEE2/clean/lights/light_tile_cool.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/light_tile_cool.mdl", "preview_selection": "light_tile.light_tile:cool_selection"},
+        {"id": "warm_editor_model", "file": "packages/light_tiles/resources/models/props_map_editor/BEE2/clean/lights/light_tile_warm.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/light_tile_warm.mdl", "preview_selection": "light_tile.light_tile:warm_selection"},
+        {"id": "cold_editor_model", "file": "packages/light_tiles/resources/models/props_map_editor/BEE2/clean/lights/light_tile_cold.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/light_tile_cold.mdl", "preview_selection": "light_tile.light_tile:cold_selection"},
+        {"id": "cool_selection", "file": "packages/light_tiles/resources/models/puzzlemaker/selection_bee2/clean/lights/light_tile_cool.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/light_tile_cool.3ds"},
+        {"id": "warm_selection", "file": "packages/light_tiles/resources/models/puzzlemaker/selection_bee2/clean/lights/light_tile_warm.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/light_tile_warm.3ds"},
+        {"id": "cold_selection", "file": "packages/light_tiles/resources/models/puzzlemaker/selection_bee2/clean/lights/light_tile_cold.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/light_tile_cold.3ds"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,55 @@
+{
+  "id": "stairs",
+  "label": "Stairs",
+  "authors": ["Valve"],
+  "description": "A 2x1 area of tiles that can rise on panel arms to form stairs.\nThe stair now uses the colour of the surface below it, so you may use any tile pattern.\nIf no connections are attached, the stair may be replaced with an armless solid version if set to do so in the BEE item options.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Stairs",
+  "variants": ["standard"],
+  "instance_paths": ["instances/BEE2/clean/items/stairs.vmf"],
+  "properties": [
+    {"id": "ConnectionCount", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartDeployed", "label": "Start deployed", "type": "boolean", "default": true},
+    {"id": "StartReversed", "type": "boolean", "default": false},
+    {"id": "AutoRespawn", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan stairs::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition stairs::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan stairs::occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan stairs::grid_placement(const editor::ItemInput &in)",
+    "connection_changed": "editor::EditPlan stairs::connection_changed(const editor::ConnectionInput &in)",
+    "scene": "editor::ScenePlan stairs::scene(const editor::ModelInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries stairs::profile_queries(const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests stairs::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan stairs::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void stairs::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void stairs::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish stairs::finish_surface(const editor::SurfaceFinishInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries stairs::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits stairs::finish_tiles(const editor::FinalTileInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_PANEL_STAIRS"]
+  },
+  "scripts": ["definition.as", "block.as", "tops.as", "dynamic.as", "portal1.as", "export.as"],
+  "resources": [
+    {
+      "sounds": [
+        {"id": "p1_platform_travel", "engine_path": "sound/plats/a2_laser_over_goo_platform_travel_lp_01.wav"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_arm4_ghost_stairs_up_mdl", "file": "models/props_map_editor/arm4_ghost_stairs_up.mdl", "preview_selection": "stairs.stairs:prev_sel_arm4_ghost_stairs_up_3ds"},
+        {"id": "prev_stairs_mdl", "file": "models/props_map_editor/stairs.mdl", "preview_selection": "stairs.stairs:prev_sel_stairs_3ds"},
+        {"id": "prev_sel_arm4_ghost_stairs_up_3ds", "file": "models/puzzlemaker/selection_arm4_ghost_stairs_up.3ds"},
+        {"id": "prev_sel_stairs_3ds", "file": "models/puzzlemaker/selection_stairs.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "stairs.png"}
+      ]
+    }
+  ]
+}

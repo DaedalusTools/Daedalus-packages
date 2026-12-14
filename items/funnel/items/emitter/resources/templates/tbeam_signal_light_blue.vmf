@@ -1,0 +1,28 @@
+world
+{
+	"id" "1"
+	"classname" "worldspawn"
+}
+entity
+{
+	"id" "2"
+	"classname" "func_instance_parms"
+	"parm1" "$light_spawnflags integer 0"
+	"origin" "0 0 0"
+}
+entity
+{
+	"id" "3"
+	"classname" "light"
+	"targetname" "light_b"
+	"origin" "0 0 -56"
+	"_light" "50 120 250 50"
+	"_lightHDR" "-1 -1 -1 1"
+	"_lightscaleHDR" "2"
+	"_fifty_percent_distance" "48"
+	"_zero_percent_distance" "96"
+	"_hardfalloff" "1"
+	"_distance" "0"
+	"style" "0"
+	"spawnflags" "$light_spawnflags"
+}

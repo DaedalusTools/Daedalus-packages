@@ -1,0 +1,105 @@
+{
+  "id": "fizzler",
+  "role": "items",
+  "dependencies": ["clean"],
+  "settings_namespace": "VALVE_FIZZLER",
+  "settings": [
+    {"id": "flinchback", "label": "Forgiving Laserfields", "type": "boolean", "default": true},
+    {"id": "blackentiles", "label": "Blacken Border Tiles", "type": "boolean", "default": false}
+  ],
+  "exports": [
+    "editor::RelationshipPlan fizzler::relationship(const editor::RelationshipInput &in)",
+    "editor::Definition fizzler::definition(const editor::ItemInput &in)",
+    "editor::Definition fizzler::extent_definition(const editor::ItemInput &in)",
+    "editor::FeaturePlan fizzler::features(const editor::ItemInput &in)",
+    "editor::RelatedPlan fizzler::related_policy(const editor::ItemInput &in)",
+    "editor::RelatedPlan fizzler::extent_related_policy(const editor::ItemInput &in)",
+    "editor::EditPlan fizzler::placed(const editor::PlacementInput &in)",
+    "editor::EditPlan fizzler::restored(const editor::RelatedInput &in)",
+    "editor::EditPlan fizzler::removing(const editor::RelatedInput &in)",
+    "editor::EditPlan fizzler::changed_pose(const editor::PoseChangeInput &in)",
+    "editor::EditPlan fizzler::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "editor::EditPlan fizzler::property_changed(const editor::PropertyInput &in)",
+    "editor::EditPlan fizzler::connection_changed(const editor::ConnectionInput &in)",
+    "editor::EditPlan fizzler::extent_connection_changed(const editor::ConnectionInput &in)",
+    "editor::TerrainQueries fizzler::terrain_queries(const editor::RelatedInput &in)",
+    "editor::SurfaceWalkQueries fizzler::validation_walk_queries(const editor::RelatedInput &in)",
+    "editor::ColumnRayQueries fizzler::validation_column_queries(const editor::ValidationInput &in)",
+    "editor::ValidationPlan fizzler::validation(const editor::ValidationInput &in)",
+    "editor::SurfaceWalkQueries fizzler::occupancy_walk_queries(const editor::OccupancyInput &in)",
+    "editor::ColumnRayQueries fizzler::occupancy_column_queries(const editor::OccupancyInput &in)",
+    "editor::FieldSpans fizzler::export_field_spans(const editor::OccupancyInput &in)",
+    "editor::OccupancyPlan fizzler::occupancy(const editor::OccupancyInput &in)",
+    "editor::OccupancyPlan fizzler::extent_occupancy(const editor::ItemInput &in)",
+    "editor::GridPlan fizzler::grid_placement(const editor::ItemInput &in)",
+    "editor::GridPlan fizzler::extent_grid_placement(const editor::ItemInput &in)",
+    "editor::OccupancyPlan fizzler::placement_occupancy(const editor::ItemInput &in)",
+    "editor::SupportFaces fizzler::support_faces(const editor::OccupancyInput &in)",
+    "editor::SurfaceWalkQueries fizzler::scene_walk_queries(const editor::ModelInput &in)",
+    "editor::ColumnRayQueries fizzler::scene_column_queries(const editor::ModelInput &in)",
+    "editor::ScenePlan fizzler::scene(const editor::ModelInput &in)",
+    "editor::SurfaceWalkQueries fizzler::movement_queries(const editor::MovementInput &in)",
+    "editor::EditPlan fizzler::movement(const editor::MovementInput &in)",
+    "editor::ColumnRayQueries fizzler::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "editor::MovementPlanes fizzler::movement_planes(const editor::MovementPlanesInput &in)",
+    "editor::ExportPlan fizzler::extent_export(const editor::ExportInput &in)",
+    "editor::PointEntities fizzler::extent_points(const editor::ExportInput &in)",
+    "editor::ResourceRequests fizzler::templates(const editor::ItemInput &in)",
+    "editor::ProfileOptionQueries fizzler::profile_queries(const editor::ExportInput &in)",
+    "editor::SpatialQueries fizzler::spatial_queries(const editor::ExportInput &in)",
+    "editor::VolumeQueries fizzler::volume_queries(const editor::ExportInput &in)",
+    "editor::ExportPlan fizzler::backing_surfaces(const editor::ExportInput &in)",
+    "editor::FinalTileQueries fizzler::tile_queries(const editor::ExportInput &in)",
+    "editor::FinalTileEdits fizzler::finish_tiles(const editor::FinalTileInput &in)"
+  ],
+  "scripts": ["definition.as", "geometry.as", "export.as", "surfaces.as", "editing.as", "occupancy.as", "presentation.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_hard_light_emitter_vmt", "file": "packages/barrier_variants/resources/materials/BEE2/models/props_map_editor/hard_light_emitter.vmt", "source_path": "materials/models/props_map_editor/hard_light_emitter.vmt"},
+        {"id": "prev_mats_mdl_hard_light_emitter_vtf", "file": "materials/models/props_map_editor/hard_light_emitter.vtf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "laser_field", "engine_path": "materials/effects/laserplane.vmt"},
+        {"id": "field", "engine_path": "materials/effects/fizzler.vmt"},
+        {"id": "field_left", "engine_path": "materials/effects/fizzler_l.vmt"},
+        {"id": "field_right", "engine_path": "materials/effects/fizzler_r.vmt"},
+        {"id": "field_center", "engine_path": "materials/effects/fizzler_center.vmt"},
+        {"id": "side_texture", "file": "packages/valve/hazards/resources/materials/BEE2/fizz/fizz_side.vtf", "engine_path": "materials/bee2/fizz/fizz_side.vtf"},
+        {"id": "blue_edge", "file": "side_color_06141A.vmt", "engine_path": "materials/bee2/fizz_sides/side_color_06141a.vmt"},
+        {"id": "red_edge", "file": "side_color_FF0000.vmt", "engine_path": "materials/bee2/fizz_sides/side_color_ff0000.vmt"},
+        {"id": "fizzler_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler.vmt", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler.vmt"},
+        {"id": "fizzler_material_texture", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler.vtf", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler.vtf"},
+        {"id": "fizzler_danger_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_danger.vmt", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_danger.vmt"},
+        {"id": "fizzler_danger_texture", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_danger.vtf", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_danger.vtf"},
+        {"id": "fizzler_dirty_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty.vmt", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty.vmt"},
+        {"id": "fizzler_dirty_texture", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty.vtf", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty.vtf"},
+        {"id": "fizzler_dirty_danger_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty_danger.vmt", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty_danger.vmt"},
+        {"id": "fizzler_dirty_danger_texture", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty_danger.vtf", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/fizzler_dirty_danger.vtf"},
+        {"id": "fizzler_effect_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_ingame/cust_fizz/effect.vmt", "engine_path": "materials/BEE2/models/props_ingame/cust_fizz/effect.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "fizzler_mdl", "file": "packages/valve/clean_style/resources/models/BEE2/props_ingame/cust_fizz.mdl", "engine_path": "models/bee2/props_ingame/cust_fizz.mdl"},
+        {"id": "fizzler_static_mdl", "file": "packages/valve/clean_style/resources/models/BEE2/props_ingame/cust_fizz_static.mdl", "engine_path": "models/bee2/props_ingame/cust_fizz_static.mdl"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "fizzler_model", "file": "packages/valve/hazards/resources/instances/clean/items/fizzler/fizzler_model.vmf"},
+        {"id": "fizzler_model_static", "file": "packages/valve/hazards/resources/instances/clean/items/fizzler/fizzler_model_static.vmf"},
+        {"id": "laserfield_model", "file": "packages/valve/hazards/resources/instances/clean/items/fizzler/laserfield_model.vmf"},
+        {"id": "laserfield_model_static", "file": "packages/valve/hazards/resources/instances/clean/items/fizzler/laserfield_model_static.vmf"},
+        {"id": "collision", "file": "packages/valve/hazards/templates/fizzler_coll.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "field.fizzler": {"group": "fizzlers", "index": 0},
+    "field.laserfield": {"group": "fizzlers", "index": 1}
+  },
+  "items": ["field/item.json", "extent/item.json"]
+}

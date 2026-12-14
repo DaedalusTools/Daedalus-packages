@@ -1,0 +1,7 @@
+{
+  "id": "timer",
+  "role": "library",
+  "exports": ["int step_delay(int, bool)", "bool is_valid_delay(int64)"],
+  "services": {"timer_step": "int step_delay(int, bool)"},
+  "scripts": ["delay.as"]
+}

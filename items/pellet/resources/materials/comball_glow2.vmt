@@ -1,0 +1,8 @@
+"UnlitGeneric"
+{
+	"$baseTexture" "Models/Effects/comball_glow2"
+	"$nocull" "1"	
+	"$additive" "1"
+	"$model" "1"
+	"$color2" "[ 10 10 10 ]"
+}

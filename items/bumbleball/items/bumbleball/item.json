@@ -1,0 +1,74 @@
+{
+  "id": "bumbleball",
+  "label": "Bumbleball",
+  "authors": ["Moth", "Skotty"],
+  "description": "Bumbleballs are large balls raised on spikes which hop around whenever players are not looking at them.\n\n* They are not affected by gels.\n* The ball will still hop around if players look at it through portals.\n* They activate regular and Ball buttons - while pressing buttons the Bumbleball is disabled.\n\nThe original can be downloaded at [ThinkingWithPortals](https://forums.thinking.withportals.com/downloads.php?view=detail&df_id=1377).",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube",
+  "partner_relationship": "CONNECTION_BOX_DROPPER",
+  "animation_cache_key": "cube",
+  "scene_modes": 8,
+  "scene_depends_on_view": true,
+  "properties": [],
+  "durable_fields": [{"id": "Enabled", "type": "boolean", "default": true}],
+  "variants": ["standard"],
+  "scripts": ["definition.as", "spawn.as", "cube_behavior.as"],
+  "entrypoints": {
+    "definition": "editor::Definition bumbleball::definition(const editor::ItemInput &in)",
+    "spawn_contribution": "editor::SpawnContribution bumbleball::spawn_contribution(const editor::SpawnInput &in)",
+    "spawn_entities": "void bumbleball::spawn_entities(EntityBuilder@, const editor::SpawnInput &in)",
+    "enabled": "editor::BooleanResult bumbleball::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan bumbleball::set_enabled(const editor::EnablementInput &in)",
+    "relationship": "editor::RelationshipPlan bumbleball::relationship(const editor::RelationshipInput &in)",
+    "export_plan": "editor::ExportPlan bumbleball::export_plan(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities bumbleball::export_points(const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan bumbleball::features(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan bumbleball::scene(const editor::ModelInput &in)",
+    "animation": "editor::AnimationPlan bumbleball::animation(const editor::AnimationInput &in)",
+    "animation_completed": "editor::BooleanResult bumbleball::animation_completed(const editor::AnimationCompletion &in)",
+    "handles": "editor::HandlePlan bumbleball::handles(const editor::HandleInput &in)",
+    "validation": "editor::ValidationPlan bumbleball::validate(const editor::ValidationInput &in)",
+    "placed": "editor::EditPlan bumbleball::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan bumbleball::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan bumbleball::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan bumbleball::changed_pose(const editor::PoseChangeInput &in)",
+    "placement_trace": "editor::TraceRequest bumbleball::placement_trace(const editor::TraceInput &in)",
+    "continuation": "editor::ContinuationPlan bumbleball::continuation(const editor::RelatedInput &in)",
+    "obstruction_queries": "editor::ProbePlan bumbleball::obstruction_queries(const editor::ProbeInput &in)",
+    "refresh": "editor::EditPlan bumbleball::refresh(const editor::RefreshInput &in)",
+    "occupancy": "editor::OccupancyPlan bumbleball::occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan bumbleball::grid_placement(const editor::ItemInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "icon.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "behavior", "file": "packages/bumbleball/resources/instances/clean/items/bumbleball.vmf", "engine_path": "instances/BEE2/clean/items/bumbleball.vmf"},
+        {"id": "button_filters", "file": "packages/bumbleball/resources/instances/logic/bumbleball_globals.vmf", "engine_path": "instances/BEE2/logic/bumbleball_globals.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "material_body_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/body.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/body.vmt"},
+        {"id": "material_body_vtf", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/body.vtf", "engine_path": "materials/BEE2/models/props_clean/bumbleball/body.vtf"},
+        {"id": "material_body_bounce_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/body_bounce.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/body_bounce.vmt"},
+        {"id": "material_body_normal_vtf", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/body_normal.vtf", "engine_path": "materials/BEE2/models/props_clean/bumbleball/body_normal.vtf"},
+        {"id": "material_body_speed_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/body_speed.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/body_speed.vmt"},
+        {"id": "material_light_bounce_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_bounce.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_bounce.vmt"},
+        {"id": "material_light_off_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_off.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_off.vmt"},
+        {"id": "material_light_off_vtf", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_off.vtf", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_off.vtf"},
+        {"id": "material_light_on_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_on.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_on.vmt"},
+        {"id": "material_light_on_vtf", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_on.vtf", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_on.vtf"},
+        {"id": "material_light_speed_vmt", "file": "packages/bumbleball/resources/materials/BEE2/models/props_clean/bumbleball/light_speed.vmt", "engine_path": "materials/BEE2/models/props_clean/bumbleball/light_speed.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "bumbleball_clean_mdl", "file": "packages/bumbleball/resources/models/BEE2/props_clean/bumbleball_clean.mdl", "engine_path": "models/BEE2/props_clean/bumbleball_clean.mdl"}
+      ]
+    }
+  ]
+}

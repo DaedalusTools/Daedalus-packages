@@ -1,0 +1,9 @@
+patch
+{
+    include "materials/models/props_map_editor/item_lighting_common.vmt"
+    insert
+    {
+        "$model" "1"
+        "$color" "[0.111932 0.122139 0.138432]"
+    }
+}

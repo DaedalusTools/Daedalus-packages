@@ -1,0 +1,137 @@
+{
+  "id": "pellet",
+  "role": "items",
+  "dependencies": ["wall_marker", "clean"],
+  "settings_namespace": "BEE_PELLET",
+  "settings": [
+    {
+      "id": "pelletspeed",
+      "label": "Pellet speed",
+      "type": "choice",
+      "default": "300",
+      "choices": ["200", "250", "300", "350", "400", "450", "500"]
+    },
+    {
+      "id": "pelletgrating",
+      "label": "Ignore gratings",
+      "type": "boolean",
+      "default": true
+    },
+    {
+      "id": "pelletnocollide",
+      "label": "Ignore players",
+      "type": "boolean",
+      "default": false
+    },
+    {
+      "id": "refreshtime",
+      "label": "Portal refresh time",
+      "type": "integer",
+      "default": 6,
+      "minimum": 3,
+      "maximum": 30
+    }
+  ],
+  "scripts": [
+    "definition.as",
+    "export.as",
+    "panels.as"
+  ],
+  "resources": [
+    {
+      "data": [
+        {"id": "editor_model_assets", "file": "editor_model_assets.json"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "catcher_common", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/catcher_common.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/catcher_common.vmf"},
+        {"id": "catcher_hole", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/catcher_hole.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/catcher_hole.vmf"},
+        {"id": "catcher_permanent", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/catcher_perm.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/catcher_perm.vmf"},
+        {"id": "catcher_timed", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/catcher_timed.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/catcher_timed.vmf"},
+        {"id": "emitter_common", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/emitter_common.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/emitter_common.vmf"},
+        {"id": "emitter_infinite", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/emitter_inf.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/emitter_inf.vmf"},
+        {"id": "emitter_timed", "file": "packages/bee1/pellets/resources/instances/clean/items/BEE/hep/emitter_norm.vmf", "engine_path": "instances/BEE2/clean/items/BEE/hep/emitter_norm.vmf"},
+        {"id": "infinite_pellet", "file": "packages/bee1/pellets/resources/instances/logic/BEE/hep_inf.vmf", "engine_path": "instances/BEE2/logic/BEE/hep_inf.vmf"},
+        {"id": "no_collide_helper", "file": "packages/bee1/pellets/resources/instances/logic/BEE/hep_no_collide.vmf", "engine_path": "instances/BEE2/logic/BEE/hep_no_collide.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "runtime_lightning_material", "file": "lgtning.vmt", "engine_path": "materials/sprites/lgtning.vmt"},
+        {"id": "runtime_lightning_texture", "file": "lgtning.vtf", "engine_path": "materials/sprites/lgtning.vtf"},
+        {"id": "runtime_combine_ball_glow_one_material", "file": "comball_glow1.vmt", "engine_path": "materials/models/effects/comball_glow1.vmt"},
+        {"id": "runtime_combine_ball_glow_one_texture", "file": "comball_glow1.vtf", "engine_path": "materials/models/effects/comball_glow1.vtf"},
+        {"id": "runtime_combine_ball_glow_two_material", "file": "comball_glow2.vmt", "engine_path": "materials/models/effects/comball_glow2.vmt"},
+        {"id": "runtime_combine_ball_glow_two_texture", "file": "comball_glow2.vtf", "engine_path": "materials/models/effects/comball_glow2.vtf"},
+        {"id": "runtime_combine_ball_sphere_material", "file": "packages/bee1/pellets/resources/materials/models/effects/comball_sphere.vmt", "engine_path": "materials/models/effects/comball_sphere.vmt"},
+        {"id": "runtime_combine_ball_sphere_texture", "file": "comball_sphere.vtf", "engine_path": "materials/models/effects/comball_sphere.vtf"},
+        {"id": "runtime_combine_ball_tape_material", "file": "packages/bee1/pellets/resources/materials/models/effects/comball_tape.vmt", "engine_path": "materials/models/effects/comball_tape.vmt"},
+        {"id": "runtime_combine_ball_tape_texture", "file": "comball_tape.vtf", "engine_path": "materials/models/effects/comball_tape.vtf"},
+        {"id": "runtime_clean_launcher_material", "file": "packages/bee1/pellets/resources/materials/models/props/c_ball_launcher_clean.vmt", "engine_path": "materials/models/props/c_ball_launcher_clean.vmt"},
+        {"id": "runtime_clean_catcher_material", "file": "packages/bee1/pellets/resources/materials/models/props/ball_catcher_clean.vmt", "engine_path": "materials/models/props/ball_catcher_clean.vmt"},
+        {"id": "runtime_clean_launcher_texture", "file": "packages/bee1/pellets/resources/materials/models/props/combine_ball_launcher_clean.vtf", "engine_path": "materials/models/props/combine_ball_launcher_clean.vtf"},
+        {"id": "runtime_clean_catcher_texture", "file": "packages/bee1/pellets/resources/materials/models/props/combine_ball_catcher_clean.vtf", "engine_path": "materials/models/props/combine_ball_catcher_clean.vtf"},
+        {"id": "runtime_infinite_launcher_clean_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/launcher_inf_clean.vmt", "engine_path": "materials/BEE2/models/props_ingame/rex/launcher_inf_clean.vmt"},
+        {"id": "runtime_infinite_launcher_clean_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/launcher_inf_clean.vtf", "engine_path": "materials/BEE2/models/props_ingame/rex/launcher_inf_clean.vtf"},
+        {"id": "runtime_infinite_launcher_dirty_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/launcher_inf_dirty.vmt", "engine_path": "materials/BEE2/models/props_ingame/rex/launcher_inf_dirty.vmt"},
+        {"id": "runtime_infinite_launcher_dirty_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/launcher_inf_dirty.vtf", "engine_path": "materials/BEE2/models/props_ingame/rex/launcher_inf_dirty.vtf"},
+        {"id": "runtime_timed_catcher_clean_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/catcher_timed_clean.vmt", "engine_path": "materials/BEE2/models/props_ingame/rex/catcher_timed_clean.vmt"},
+        {"id": "runtime_timed_catcher_clean_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/catcher_timed_clean.vtf", "engine_path": "materials/BEE2/models/props_ingame/rex/catcher_timed_clean.vtf"},
+        {"id": "runtime_timed_catcher_dirty_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/catcher_timed_dirty.vmt", "engine_path": "materials/BEE2/models/props_ingame/rex/catcher_timed_dirty.vmt"},
+        {"id": "runtime_timed_catcher_dirty_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_ingame/rex/catcher_timed_dirty.vtf", "engine_path": "materials/BEE2/models/props_ingame/rex/catcher_timed_dirty.vtf"},
+        {"id": "editor_pellet_launcher_catcher_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_map_editor/pellet_launcher_catcher.vmt", "engine_path": "materials/BEE2/models/props_map_editor/pellet_launcher_catcher.vmt"},
+        {"id": "editor_pellet_launcher_catcher_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_map_editor/pellet_launcher_catcher.vtf", "engine_path": "materials/BEE2/models/props_map_editor/pellet_launcher_catcher.vtf"},
+        {"id": "editor_infinite_pellet_material", "file": "packages/bee1/pellets/resources/materials/BEE2/models/props_map_editor/eball_infinite_life.vmt", "engine_path": "materials/BEE2/models/props_map_editor/eball_infinite_life.vmt"},
+        {"id": "editor_infinite_pellet_texture", "file": "packages/bee1/pellets/resources/materials/effects/comball/comball.vtf", "engine_path": "materials/effects/comball/comball.vtf"},
+        {"id": "runtime_pellet_ring_material", "file": "packages/bee1/pellets/resources/materials/BEE2/p1/physring.vmt", "engine_path": "materials/BEE2/p1/physring.vmt"},
+        {"id": "runtime_pellet_ring_texture", "file": "packages/bee1/pellets/resources/materials/BEE2/p1/physring.vtf", "engine_path": "materials/BEE2/p1/physring.vtf"},
+        {"id": "catcher_palette_texture", "file": "packages/bee1/pellets/resources/materials/models/props_map_editor/palette/BEE/pellet_catcher.vtf", "engine_path": "materials/models/props_map_editor/palette/BEE/pellet_catcher.vtf"},
+        {"id": "emitter_palette_texture", "file": "packages/bee1/pellets/resources/materials/models/props_map_editor/palette/BEE/pellet_emitter.vtf", "engine_path": "materials/models/props_map_editor/palette/BEE/pellet_emitter.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "runtime_combine_ball_model", "file": "packages/bee1/pellets/resources/models/effects/combineball.mdl", "engine_path": "models/effects/combineball.mdl"},
+        {"id": "runtime_clean_launcher_model", "file": "packages/bee1/pellets/resources/models/props/clean/combine_ball_launcher.mdl", "engine_path": "models/props/clean/combine_ball_launcher.mdl", "companion_file": "models/props/combine_ball_launcher"},
+        {"id": "runtime_clean_catcher_model", "file": "packages/bee1/pellets/resources/models/props/clean/combine_ball_catcher.mdl", "engine_path": "models/props/clean/combine_ball_catcher.mdl", "companion_file": "models/props/combine_ball_catcher"},
+        {"id": "runtime_infinite_launcher_model", "file": "packages/bee1/pellets/resources/models/BEE2/props_ingame/pellet_launcher_inf.mdl", "engine_path": "models/BEE2/props_ingame/pellet_launcher_inf.mdl"},
+        {"id": "runtime_timed_catcher_model", "file": "packages/bee1/pellets/resources/models/BEE2/props_ingame/pellet_catcher_timed.mdl", "engine_path": "models/BEE2/props_ingame/pellet_catcher_timed.mdl"},
+        {"id": "clean_pellets_pellet_catcher_mdl", "file": "packages/bee1/pellets/resources/models/props_map_editor/bee2/clean/pellets/pellet_catcher.mdl", "engine_path": "models/props_map_editor/bee2/clean/pellets/pellet_catcher.mdl", "preview_selection": "pellet:sel_clean_pellets_pellet_catcher_3ds"},
+        {"id": "clean_pellets_pellet_catcher_timed_mdl", "file": "packages/bee1/pellets/resources/models/props_map_editor/bee2/clean/pellets/pellet_catcher_timed.mdl", "engine_path": "models/props_map_editor/bee2/clean/pellets/pellet_catcher_timed.mdl", "preview_selection": "pellet:sel_clean_pellets_pellet_catcher_timed_3ds"},
+        {"id": "clean_pellets_pellet_launcher_mdl", "file": "packages/bee1/pellets/resources/models/props_map_editor/bee2/clean/pellets/pellet_launcher.mdl", "engine_path": "models/props_map_editor/bee2/clean/pellets/pellet_launcher.mdl", "preview_selection": "pellet:sel_clean_pellets_pellet_launcher_3ds"},
+        {"id": "clean_pellets_pellet_launcher_inf_mdl", "file": "packages/bee1/pellets/resources/models/props_map_editor/bee2/clean/pellets/pellet_launcher_inf.mdl", "engine_path": "models/props_map_editor/bee2/clean/pellets/pellet_launcher_inf.mdl", "preview_selection": "pellet:sel_clean_pellets_pellet_launcher_inf_3ds"},
+        {"id": "sel_clean_pellets_pellet_catcher_3ds", "file": "packages/bee1/pellets/resources/models/puzzlemaker/selection_bee2/clean/pellets/pellet_catcher.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/pellets/pellet_catcher.3ds"},
+        {"id": "sel_clean_pellets_pellet_catcher_timed_3ds", "file": "packages/bee1/pellets/resources/models/puzzlemaker/selection_bee2/clean/pellets/pellet_catcher_timed.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/pellets/pellet_catcher_timed.3ds"},
+        {"id": "sel_clean_pellets_pellet_launcher_3ds", "file": "packages/bee1/pellets/resources/models/puzzlemaker/selection_bee2/clean/pellets/pellet_launcher.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/pellets/pellet_launcher.3ds"},
+        {"id": "sel_clean_pellets_pellet_launcher_inf_3ds", "file": "packages/bee1/pellets/resources/models/puzzlemaker/selection_bee2/clean/pellets/pellet_launcher_inf.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/pellets/pellet_launcher_inf.3ds"},
+        {"id": "sel_logic_pellet_inf_3ds", "file": "packages/bee1/pellets/resources/models/puzzlemaker/selection_bee2/logic/pellet_inf.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/pellet_inf.3ds"},
+        {"id": "logic_pellet_inf_mdl", "file": "packages/bee1/pellets/resources/models/props_map_editor/bee2/logic/pellet_inf.mdl", "engine_path": "models/props_map_editor/bee2/logic/pellet_inf.mdl", "preview_selection": "pellet:sel_logic_pellet_inf_3ds"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "pellet_catcher_sound_script", "file": "packages/bee1/pellets/resources/scripts/BEE2_snd/pellet_sounds.txt", "engine_path": "scripts/game_sounds_pellet.txt"},
+        {"id": "infinite_pellet_script", "file": "packages/bee1/pellets/resources/scripts/vscripts/BEE2/inf_pellet.nut", "engine_path": "scripts/vscripts/BEE2/inf_pellet.nut"},
+        {"id": "no_collide_script", "file": "packages/bee1/pellets/resources/scripts/vscripts/BEE2/pellet_no_collide.nut", "engine_path": "scripts/vscripts/BEE2/pellet_no_collide.nut"}
+      ]
+    },
+    {
+      "sounds": [
+        {"id": "pellet_catcher_sound_one", "file": "packages/bee1/pellets/resources/sound/BEE2/p1/alyx_stunner1.wav", "engine_path": "sound/BEE2/p1/alyx_stunner1.wav"},
+        {"id": "pellet_catcher_sound_two", "file": "packages/bee1/pellets/resources/sound/BEE2/p1/alyx_stunner2.wav", "engine_path": "sound/BEE2/p1/alyx_stunner2.wav"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "catcher_base", "file": "packages/bee1/pellets/templates/hep_catcher_base.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "emitter.timer_00": {"group": "pellets", "index": 0},
+    "catcher.timer_00": {"group": "pellets", "index": 1},
+    "infinite.standard": {"group": "pellets", "index": 2}
+  },
+  "items": ["emitter/item.json", "catcher/item.json", "infinite/item.json"]
+}

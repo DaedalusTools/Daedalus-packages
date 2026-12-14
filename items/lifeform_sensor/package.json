@@ -1,0 +1,50 @@
+{
+  "id": "lifeform_sensor",
+  "role": "items",
+  "dependencies": ["clean", "fizzler", "logic"],
+  "exports": [
+    "editor::Definition lifeform_sensor::definition(const editor::ItemInput &in)",
+    "editor::FeaturePlan lifeform_sensor::features(const editor::ItemInput &in)"
+  ],
+  "scripts": [
+    "fizzler_policy.as",
+    "field.as",
+    "export.as"
+  ],
+  "resources": [
+    {
+      "materials": [
+        {"id": "field_texture", "file": "packages/lifeform_sensor/resources/materials/BEE2/rex/lifeform_sensor.vtf", "engine_path": "materials/BEE2/rex/lifeform_sensor.vtf"},
+        {"id": "field_material", "file": "packages/lifeform_sensor/resources/materials/BEE2/rex/lifeform_sensor.vmt", "engine_path": "materials/BEE2/rex/lifeform_sensor.vmt"},
+        {"id": "sensor_preview_texture", "file": "packages/lifeform_sensor/resources/materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor.vtf", "engine_path": "materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor.vtf"},
+        {"id": "sensor_preview_material", "file": "packages/lifeform_sensor/resources/materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor.vmt", "engine_path": "materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor.vmt"},
+        {"id": "sensor_field_preview_material", "file": "packages/lifeform_sensor/resources/materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor_field.vmt", "engine_path": "materials/BEE2/models/props_map_editor/fizzler/lifeform_sensor_field.vmt"},
+        {"id": "sensor_palette", "file": "packages/lifeform_sensor/resources/materials/models/props_map_editor/palette/clean/lifeform_sensor.vtf", "engine_path": "materials/models/props_map_editor/palette/clean/lifeform_sensor.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "sensor_model", "file": "packages/lifeform_sensor/resources/models/puzzlemaker/selection_bee2/clean/lifeform_sensor.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lifeform_sensor.3ds"},
+        {"id": "sensor_mdl", "file": "packages/lifeform_sensor/resources/models/props_map_editor/bee2/clean/lifeform_sensor.mdl", "engine_path": "models/props_map_editor/bee2/clean/lifeform_sensor.mdl", "preview_selection": "lifeform_sensor:sensor_model"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "lifeform_sensor_script", "file": "packages/lifeform_sensor/resources/scripts/vscripts/BEE2/lifeform_sensor.nut", "engine_path": "scripts/vscripts/BEE2/lifeform_sensor.nut"},
+        {"id": "lifeform_sensor_sounds", "file": "rex_sounds.txt", "engine_path": "scripts/BEE_snd/rex_sounds.txt"}
+      ]
+    },
+    {
+      "sounds": [
+        {"id": "lifeform_sensor_bell", "file": "packages/lifeform_sensor/resources/sound/BEE2/p1/hl1_bell.wav", "engine_path": "sound/BEE2/p1/hl1_bell.wav"}
+      ]
+    }
+  ],
+  "palette": {
+    "sensor.sensor": {"group": "misc", "index": 3}
+  },
+  "items": [
+    "sensor/item.json",
+    "extent/item.json"
+  ]
+}

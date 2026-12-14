@@ -1,0 +1,82 @@
+{
+  "id": "emitter",
+  "label": "Excursion Funnel",
+  "authors": ["BEE2 contributors", "Valve", "Wii2"],
+  "description": "A reversible tractor beam that carries players, objects, and gel through the air. It can be redirected through portals.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Tractor_Beam",
+  "variants": ["standard"],
+  "scene_modes": 8,
+  "scene_uses_current_item": false,
+  "scene_depends_on_view": true,
+  "scene_depends_on_camera": false,
+  "picking_modes": 32,
+  "properties": [
+    {"id": "ConnectionCount", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "ConnectionCountPolarity", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true},
+    {"id": "StartReversed", "label": "Start reversed", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan funnel::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition funnel::definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan funnel::placed(const editor::PlacementInput &in)",
+    "grid_placement": "editor::GridPlan funnel::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan funnel::occupancy(const editor::ItemInput &in)",
+    "connection_changed": "editor::EditPlan funnel::connection_changed(const editor::ConnectionInput &in)",
+    "scene_queries": "editor::SceneQueries funnel::scene_queries(const editor::ScenePassInput &in)",
+    "scene": "editor::ScenePlan funnel::scene(const funnel::SceneInput &in)",
+    "signal_routing": "editor::SignalRoutingPlan funnel::routing(const editor::ItemInput &in)",
+    "export_templates": "editor::ResourceRequests funnel::templates(const editor::ItemInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries funnel::profile_queries(const editor::ExportInput &in)",
+    "export_probes": "editor::SurfaceProbes funnel::surface_probes(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan funnel::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void funnel::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void funnel::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish funnel::finish_surface(const editor::SurfaceFinishInput &in)",
+    "map_features": "editor::FeaturePlan funnel::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_TBEAM"]
+  },
+  "scripts": ["definition.as", "editing.as", "surfaces.as", "collision.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_tbeam_vmt", "file": "materials/models/props_map_editor/tbeam.vmt"},
+        {"id": "prev_mats_mdl_tbeam_vtf", "file": "materials/models/props_map_editor/tbeam.vtf"},
+        {"id": "prev_tbeam_mdl", "file": "models/props_map_editor/tbeam.mdl", "preview_selection": "funnel.emitter:prev_sel_tbeam_3ds"},
+        {"id": "prev_sel_tbeam_3ds", "file": "models/puzzlemaker/selection_tbeam.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "tbeam.png"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "reverse_material", "file": "packages/valve/test_elements/resources/materials/BEE2/models/props_clean/tractor_beam_emitter_reverse.vmt", "engine_path": "materials/bee2/models/props_clean/tractor_beam_emitter_reverse.vmt"},
+        {"id": "reverse_texture", "file": "packages/valve/test_elements/resources/materials/BEE2/models/props_clean/tractor_beam_emitter_reverse.vtf", "engine_path": "materials/bee2/models/props_clean/tractor_beam_emitter_reverse.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "beam_runtime_model", "engine_path": "models/props_ingame/tractor_beam_128.mdl"},
+        {"id": "reverse_model", "file": "packages/valve/test_elements/resources/models/BEE2/props_clean/tractor_beam_128_reverse.mdl", "engine_path": "models/bee2/props_clean/tractor_beam_128_reverse.mdl"},
+        {"id": "reverse_legacy_triangles", "file": "packages/valve/test_elements/resources/models/BEE2/props_clean/tractor_beam_128_reverse.vtx", "engine_path": "models/bee2/props_clean/tractor_beam_128_reverse.vtx"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "body", "file": "packages/valve/test_elements/resources/instances/clean/items/tbeam.vmf"},
+        {"id": "polarity", "file": "packages/valve/test_elements/resources/instances/clean/items/tbeam_pol.vmf"},
+        {"id": "blue_light", "file": "tbeam_light_blue.vmf"},
+        {"id": "orange_light", "file": "tbeam_light_orange.vmf"},
+        {"id": "blue_signal_light", "file": "tbeam_signal_light_blue.vmf"},
+        {"id": "orange_signal_light", "file": "tbeam_signal_light_orange.vmf"},
+        {"id": "disable_helpers", "file": "packages/valve/test_elements/resources/instances/logic/tbeam_disable_placement_helper.vmf"},
+        {"id": "frame", "file": "tbeam_frame.vmf"}
+      ]
+    }
+  ]
+}

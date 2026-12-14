@@ -1,0 +1,30 @@
+{
+  "id": "extent",
+  "label": "Track extent",
+  "authors": ["Valve"],
+  "description": "A platform that moves along a track. It can either move back and forth when enabled or change from one side to another when turned on or off.\n\n* The Auto Drop option enables or disables player detection. If enabled the platform will only move when players stand on the platform.\n* If connections are attached, they must be all active first before the platform will function.\n* Cube Type allows using Portalable or non-Portalable surfaces on the top of the platform. Sphere and Franken should not be used.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Track_Platform",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "durable_fields": [
+    {"id": "ExtentSlot", "type": "integer", "default": 0, "minimum": 0, "maximum": 3}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition rail::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan rail::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan rail::extent_related_policy(const editor::ItemInput &in)",
+    "restored": "editor::EditPlan rail::extent_restored(const editor::RelatedInput &in)",
+    "connection_changed": "editor::EditPlan rail::extent_connection_changed(const editor::ConnectionInput &in)",
+    "changed_pose": "editor::EditPlan rail::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries rail::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan rail::movement(const editor::MovementInput &in)",
+    "grid_placement": "editor::GridPlan rail::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan rail::extent_occupancy(const editor::ItemInput &in)",
+    "scene_queries": "editor::SceneQueries rail::scene_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan rail::extent_scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan rail::extent_export(const editor::ExportInput &in)",
+    "export_entities": "void rail::extent_entities(EntityBuilder@, const editor::ExportInput &in)"
+  }
+}

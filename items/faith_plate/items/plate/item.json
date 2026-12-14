@@ -1,0 +1,69 @@
+{
+  "id": "plate",
+  "label": "Faith plate",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A powerful catapult that throws things along a preset trajectory. It is also capable of throwing paint bombs.\n\n* Inputs allow enabling and disabling the catapult.\n* Set **Plate size** to **Large** to use the large triple variant, designed for 'reflecting' objects.\n  These have a much larger trigger area.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Faith_Plate",
+  "partner_relationship": "CONNECTION_CATAPULT_TARGET",
+  "variants": ["small", "large"],
+  "scene_modes": 12,
+  "properties": [
+    {"id": "CatapultSpeed", "type": "number", "default": 500, "minimum": 0},
+    {"id": "TargetName", "type": "string", "default": "target"},
+    {"id": "VerticalAlignment", "label": "Vertical alignment", "type": "boolean", "default": false},
+    {"id": "ConnectionCount", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true},
+    {"id": "PlateSize", "label": "Plate size", "type": "choice", "default": "small", "choices": ["small", "large"]}
+  ],
+  "durable_fields": [
+    {"id": "CatapultHeight", "type": "number", "default": 3, "minimum": -65536, "maximum": 65536}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan faith_plate::property_menu(const editor::PropertyMenuInput &in)",
+    "occupancy": "editor::OccupancyPlan faith_plate::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan faith_plate::occupancy(const editor::ItemInput &in)",
+    "definition": "editor::Definition faith_plate::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan faith_plate::relationship(const editor::RelationshipInput &in)",
+    "placed": "editor::EditPlan faith_plate::placed(const editor::PlacementInput &in)",
+    "removing": "editor::EditPlan faith_plate::removing(const editor::RelatedInput &in)",
+    "placement_trace": "editor::TraceRequest faith_plate::placement_trace(const editor::TraceInput &in)",
+    "property_trace": "editor::TraceRequest faith_plate::placement_trace(const editor::TraceInput &in)",
+    "continuation": "editor::ContinuationPlan faith_plate::continuation(const editor::RelatedInput &in)",
+    "property_changed": "editor::EditPlan faith_plate::property_changed(const editor::PropertyInput &in)",
+    "changed_pose": "editor::EditPlan faith_plate::changed_pose(const editor::PoseChangeInput &in)",
+    "control_point": "editor::ControlPoint faith_plate::control_point(const editor::RelatedInput &in)",
+    "control_presentation": "editor::ControlPresentation faith_plate::control_presentation(const editor::ItemInput &in)",
+    "drag_control": "editor::EditPlan faith_plate::drag_control(const editor::ControlInput &in)",
+    "finish_interaction": "editor::EditPlan faith_plate::finish_interaction(const editor::ControlInput &in)",
+    "obstruction_queries": "editor::ProbePlan faith_plate::obstruction_queries(const editor::ProbeInput &in)",
+    "refresh": "editor::EditPlan faith_plate::refresh(const editor::RefreshInput &in)",
+    "grid_placement": "editor::GridPlan faith_plate::grid_placement(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan faith_plate::scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests faith_plate::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan faith_plate::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void faith_plate::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void faith_plate::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries faith_plate::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits faith_plate::finish_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan faith_plate::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_CATAPULT"],
+    "properties": [
+      {"field": "StartReversed", "property": "PlateSize", "values": {"0": "small", "1": "large"}}
+    ]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_faithplate_mdl", "file": "models/props_map_editor/faithplate.mdl", "preview_selection": "faith_plate.plate:prev_sel_faithplate_3ds"},
+        {"id": "prev_sel_faithplate_3ds", "file": "models/puzzlemaker/selection_faithplate.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "faithplate.png"}
+      ]
+    }
+  ]
+}

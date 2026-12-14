@@ -1,0 +1,68 @@
+{
+  "id": "strip",
+  "label": "Light Strip",
+  "authors": ["BenVlodgi", "Lautaro", "Rantis", "TeamSpen210", "Valve"],
+  "description": "A glass-covered light that emits various colors of lighting. It may also be used to block portal placement or antline wiring.\n\n* The non-cool lights can be used to contrast or highlight areas.\n* Sphere-type is unused.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Strip",
+  "variants": ["cool", "warm", "cold", "hidden_cool"],
+  "instance_paths": ["instances/BEE2/clean/items/light_strip/common.vmf"],
+  "properties": [
+    {"id": "LightColor", "label": "Light color", "type": "choice", "default": "cool", "choices": ["cool", "warm", "cold", "hidden_cool"]}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition light_strip::definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan light_strip::placed(const editor::PlacementInput &in)",
+    "grid_placement": "editor::GridPlan light_strip::grid(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan light_strip::occupancy(const editor::OccupancyInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan light_strip::occupancy(const editor::OccupancyInput &in)",
+    "scene": "editor::ScenePlan light_strip::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan light_strip::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void light_strip::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries light_strip::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits light_strip::finish_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan light_strip::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_LIGHT_PANEL"]
+  },
+  "scripts": ["definition.as", "editing.as", "presentation.as", "export.as"],
+  "resources": [
+    {
+      "materials": [
+        {"id": "editor_material", "file": "packages/valve/geometry/resources/materials/BEE2/models/props_map_editor/light_strip_color.vmt", "engine_path": "materials/bee2/models/props_map_editor/light_strip_color.vmt"},
+        {"id": "editor_texture", "file": "packages/valve/geometry/resources/materials/BEE2/models/props_map_editor/light_strip_color.vtf", "engine_path": "materials/bee2/models/props_map_editor/light_strip_color.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "warm_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/lights/light_strip_warm.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/light_strip_warm.mdl", "preview_selection": "light_strip.strip:warm_selection"},
+        {"id": "cold_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/lights/light_strip_cold.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/light_strip_cold.mdl", "preview_selection": "light_strip.strip:cold_selection"},
+        {"id": "warm_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/lights/light_strip_warm.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/light_strip_warm.3ds"},
+        {"id": "cold_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/lights/light_strip_cold.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/light_strip_cold.3ds"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "body", "file": "packages/light_tiles/resources/instances/50s/items/light_tile/common.vmf"},
+        {"id": "cool", "file": "packages/valve/geometry/resources/instances/clean/items/light_strip/cool.vmf"},
+        {"id": "warm", "file": "packages/valve/geometry/resources/instances/clean/items/light_strip/warm.vmf"},
+        {"id": "cold", "file": "packages/valve/geometry/resources/instances/clean/items/light_strip/cold.vmf"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_light_strip_vmt", "file": "materials/models/props_map_editor/light_strip.vmt"},
+        {"id": "prev_mats_mdl_light_strip_vtf", "file": "materials/models/props_map_editor/light_strip.vtf"},
+        {"id": "prev_light_strip_mdl", "file": "models/props_map_editor/light_strip.mdl", "preview_selection": "light_strip.strip:prev_sel_light_strip_3ds"},
+        {"id": "prev_sel_light_strip_3ds", "file": "packages/light_tiles/resources/models/puzzlemaker/selection_bee2/clean/lights/light_tile_cold.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "cool_icon", "file": "light_strip_cool.png"},
+        {"id": "warm_icon", "file": "light_strip_warm.png"},
+        {"id": "cold_icon", "file": "light_strip_cold.png"}
+      ]
+    }
+  ]
+}

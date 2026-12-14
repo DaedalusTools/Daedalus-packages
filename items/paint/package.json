@@ -1,0 +1,70 @@
+{
+  "id": "paint",
+  "role": "items",
+  "dependencies": ["clean"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "blockplayergelbomb", "label": "Block Gel Bomb Nudging", "type": "boolean", "default": true}
+  ],
+  "scripts": ["definitions.as", "export.as", "surfaces.as", "editor.as", "editing.as", "presentation.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_paint_drop_water_vmt", "file": "materials/models/props_map_editor/paint_dropper_water.vmt"},
+        {"id": "prev_mats_mdl_paint_drop_water_vtf", "file": "materials/models/props_map_editor/paint_dropper_water.vtf"},
+        {"id": "prev_mats_mdl_paint_drop_blue_vmt", "file": "materials/models/props_map_editor/paint_dropper_blue.vmt"},
+        {"id": "prev_mats_mdl_paint_drop_blue_vtf", "file": "materials/models/props_map_editor/paint_dropper_blue.vtf"},
+        {"id": "prev_mats_mdl_paint_drop_orange_vmt", "file": "materials/models/props_map_editor/paint_dropper_orange.vmt"},
+        {"id": "prev_mats_mdl_paint_drop_orange_vtf", "file": "materials/models/props_map_editor/paint_dropper_orange.vtf"},
+        {"id": "prev_mats_mdl_paint_drop_white_vmt", "file": "materials/models/props_map_editor/paint_dropper_white.vmt"},
+        {"id": "prev_mats_mdl_paint_drop_white_vtf", "file": "materials/models/props_map_editor/paint_dropper_white.vtf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "reflection_material", "file": "packages/valve/test_elements/resources/materials/paintblobs/blob_surface_stick.vmt", "engine_path": "materials/paintblobs/blob_surface_stick.vmt"},
+        {"id": "reflection_texture", "file": "packages/valve/test_elements/resources/materials/paintblobs/blob_surface_grey.vtf", "engine_path": "materials/paintblobs/blob_surface_grey.vtf"},
+        {"id": "reflection_dropper_material", "file": "packages/valve/clean_style/resources/materials/models/props_map_editor/paint_dropper_grey.vmt", "engine_path": "materials/models/props_map_editor/paint_dropper_grey.vmt"},
+        {"id": "reflection_dropper_texture", "file": "packages/valve/clean_style/resources/materials/models/props_map_editor/paint_dropper_grey.vtf", "engine_path": "materials/models/props_map_editor/paint_dropper_grey.vtf"},
+        {"id": "reflection_nozzle_material", "file": "packages/valve/test_elements/resources/materials/BEE2/models/props_map_editor/paint_dropper_reflection.vmt", "engine_path": "materials/bee2/models/props_map_editor/paint_dropper_reflection.vmt"},
+        {"id": "reflection_nozzle_texture", "file": "packages/valve/test_elements/resources/materials/BEE2/models/props_map_editor/paint_dropper_reflection.vtf", "engine_path": "materials/bee2/models/props_map_editor/paint_dropper_reflection.vtf"},
+        {"id": "reflection_palette_texture", "file": "packages/valve/test_elements/resources/materials/models/props_map_editor/palette/paintsplat_reflection.vtf", "engine_path": "materials/models/props_map_editor/palette/paintsplat_reflection.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "reflection_dropper_model", "file": "packages/valve/test_elements/resources/models/props_map_editor/bee2/clean/paint_dropper_editor_grey.mdl", "engine_path": "models/props_map_editor/bee2/clean/paint_dropper_editor_grey.mdl", "preview_selection": "paint:reflection_dropper_selection"},
+        {"id": "reflection_splat_model", "file": "packages/valve/test_elements/resources/models/props_map_editor/bee2/clean/paint_splatter_grey.mdl", "engine_path": "models/props_map_editor/bee2/clean/paint_splatter_grey.mdl", "preview_selection": "paint:reflection_splat_selection"},
+        {"id": "reflection_dropper_selection", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds"},
+        {"id": "reflection_splat_selection", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds"},
+        {"id": "reflection_runtime_model", "file": "packages/valve/test_elements/resources/models/BEE2/props_ingame/dropper_grey_clean.mdl", "engine_path": "models/bee2/props_ingame/dropper_grey_clean.mdl"}
+      ]
+    },
+    {
+      "particles": [
+        {"id": "reflection_splats", "file": "packages/valve/test_elements/resources/particles/paint_splats_fx_reflect.pcf", "engine_path": "particles/paint_splats_fx_reflect.pcf"},
+        {"id": "reflection_bombs", "file": "packages/valve/test_elements/resources/particles/paint_bomb_fx_reflect.pcf", "engine_path": "particles/paint_bomb_fx_reflect.pcf"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "stream", "file": "packages/valve/test_elements/resources/instances/clean/items/gel/dropper.vmf"},
+        {"id": "bomb", "file": "packages/valve/test_elements/resources/instances/clean/items/gel/dropper_bomb.vmf"},
+        {"id": "model", "file": "packages/valve/test_elements/resources/instances/clean/items/gel/model.vmf"},
+        {"id": "model_reflect", "file": "packages/valve/test_elements/resources/instances/clean/items/gel/model_reflect.vmf"},
+        {"id": "splat", "file": "packages/valve/test_elements/resources/instances/logic/gel_splat.vmf"},
+        {"id": "splat_reflect", "file": "packages/valve/test_elements/resources/instances/logic/gel_splat_reflect.vmf"},
+        {"id": "bomb_trigger", "file": "packages/valve/test_elements/resources/instances/logic/gel_bomb_trig.vmf"},
+        {"id": "reflection_precache", "file": "packages/valve/test_elements/resources/instances/logic/reflection_precache.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "splat.bounce": {"group": "paint", "index": 0},
+    "splat.speed": {"group": "paint", "index": 1},
+    "splat.portal": {"group": "paint", "index": 2},
+    "splat.water": {"group": "paint", "index": 3},
+    "reflection.reflection": {"group": "paint", "index": 4}
+  },
+  "items": ["splat/item.json", "dropper/item.json", "reflection/item.json"]
+}

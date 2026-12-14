@@ -1,0 +1,8 @@
+{
+  "sprite_materials": [
+    {
+      "material": "bee2/models/props_map_editor/eball_infinite_life",
+      "regions": [[0.0, 0.0, 1.0, 1.0]]
+    }
+  ]
+}

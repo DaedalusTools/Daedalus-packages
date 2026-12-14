@@ -1,0 +1,31 @@
+{
+  "id": "set_reset_logic",
+  "label": "Logic Inputs / SR Latch Strip",
+  "authors": ["TeamSpen210"],
+  "description": "The Input A/B items converts inputs so they work simultaneously with two separate inputs, similar to funnels.\n\n* Place one or both in the map and wire them to a dual-input item.\n* Wire normal inputs into Input A/B to control those parts of the dual-input item.\n------\nThe SR Latch is a logic item which memorises its current state.\n\n* When Input A turns on it is 'set' to an enabled state.\n* When Input B turns on the latch is 'reset' to a disabled state.\n* If both inputs are on, the latch will prefer the most recently activated input.\n* The Start Enabled option controls whether it begins enabled or not.",
+  "infoURL": "",
+  "variants": ["input_a", "input_b", "latch"],
+  "properties": [
+    {"id": "InputRole", "label": "Input role", "type": "choice", "default": "A", "choices": ["A", "B", "LATCH"]},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan set_reset_logic::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition set_reset_logic::strip_definition(const editor::ItemInput &in)",
+    "signal_routing": "editor::SignalRoutingPlan set_reset_logic::signal_routing(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan set_reset_logic::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void set_reset_logic::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void set_reset_logic::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "input_a_icon", "file": "strip_input_a.png"},
+        {"id": "input_b_icon", "file": "strip_input_b.png"},
+        {"id": "latch_icon", "file": "strip_sr_latch.png"}
+      ]
+    }
+  ]
+}

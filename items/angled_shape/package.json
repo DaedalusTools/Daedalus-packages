@@ -1,0 +1,53 @@
+{
+  "id": "angled_shape",
+  "role": "items",
+  "dependencies": [],
+  "scripts": ["definition.as", "editing.as", "export.as"],
+  "resources": [
+    {
+      "materials": [
+        {"id": "block_30_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/angled_30.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/angled_30.vtf"},
+        {"id": "block_45_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/angled_45.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/angled_45.vtf"},
+        {"id": "block_60_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/angled_60.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/angled_60.vtf"},
+        {"id": "corner_30_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/Corner_30.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/corner_30.vtf"},
+        {"id": "corner_45_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/Corner_45.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/corner_45.vtf"},
+        {"id": "corner_60_palette", "file": "packages/blocks/resources/materials/models/props_map_editor/palette/logic/blocks/Corner_60.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/blocks/corner_60.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "block_30_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_30.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_30.mdl", "preview_selection": "angled_shape:block_30_selection"},
+        {"id": "block_45_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_45.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_45.mdl", "preview_selection": "angled_shape:block_45_selection"},
+        {"id": "block_60_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_60.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_60.mdl", "preview_selection": "angled_shape:block_60_selection"},
+        {"id": "corner_30_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_corner_30.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_corner_30.mdl", "preview_selection": "angled_shape:corner_30_selection"},
+        {"id": "corner_45_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_corner_45.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_corner_45.mdl", "preview_selection": "angled_shape:corner_45_selection"},
+        {"id": "corner_60_model", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/angled_corner_60.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/angled_corner_60.mdl", "preview_selection": "angled_shape:corner_60_selection"},
+        {"id": "block_30_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_30.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_30.3ds"},
+        {"id": "block_45_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_45.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_45.3ds"},
+        {"id": "block_60_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_60.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_60.3ds"},
+        {"id": "corner_30_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_30.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_30.3ds"},
+        {"id": "corner_45_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_45.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_45.3ds"},
+        {"id": "corner_60_selection", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_60.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/angled_corner_60.3ds"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "block_30_template", "file": "packages/blocks/templates/angled_30.vmf"},
+        {"id": "block_45_template", "file": "packages/blocks/templates/angled_45.vmf"},
+        {"id": "block_60_template", "file": "packages/blocks/templates/angled_60.vmf"},
+        {"id": "corner_30_template", "file": "packages/blocks/templates/angled_corner_30.vmf"},
+        {"id": "corner_45_template", "file": "packages/blocks/templates/angled_corner_45.vmf"},
+        {"id": "corner_60_template", "file": "packages/blocks/templates/angled_corner_60.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "block.60": {"group": "terrain", "index": 0},
+    "block.45": {"group": "terrain", "index": 1},
+    "block.30": {"group": "terrain", "index": 2},
+    "corner.60": {"group": "terrain", "index": 3},
+    "corner.45": {"group": "terrain", "index": 4},
+    "corner.30": {"group": "terrain", "index": 5}
+  },
+  "items": ["block/item.json", "corner/item.json"]
+}

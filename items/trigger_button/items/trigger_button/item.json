@@ -1,0 +1,61 @@
+{
+  "id": "trigger_button",
+  "label": "Trigger Button",
+  "authors": ["TeamSpen210"],
+  "description": "A button which has a larger trigger radius, to ensure it is always pressed by flung cubes.  \nCubes landing anywhere in the block will force-press the button.  \nOnly available in a Weighted version, as the other receptacles would not realistically allow inaccurate placement.  \nThe button is placed on a 3/4 block, so it can be recessed in the floor to produce a button inside a 1/4 recess.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "instance_paths": ["instances/BEE2/clean/items/button/btn_weighted_trigger.vmf"],
+  "scripts": ["definition.as", "lifecycle.as", "export.as"],
+  "entrypoints": {
+    "definition": "editor::Definition trigger_button::definition(const editor::ItemInput &in)",
+    "placement_trace": "editor::TraceRequest trigger_button::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan trigger_button::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan trigger_button::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan trigger_button::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan trigger_button::scene(const editor::ItemInput &in)",
+    "export_templates": "editor::ResourceRequests trigger_button::templates(const editor::ItemInput &in)",
+    "export_probes": "editor::SurfaceProbes trigger_button::surface_probes(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan trigger_button::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void trigger_button::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void trigger_button::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish trigger_button::finish_surface(const editor::SurfaceFinishInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "button_trigger.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "weighted_trigger_instance", "file": "packages/trigger_button/resources/instances/clean/items/button/btn_weighted_trigger.vmf", "engine_path": "instances/BEE2/clean/items/button/btn_weighted_trigger.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "palette_texture", "file": "packages/trigger_button/resources/materials/models/props_map_editor/palette/BEE2/clean/button_trigger.vtf", "engine_path": "materials/models/props_map_editor/palette/BEE2/clean/button_trigger.vtf"},
+        {"id": "trigger_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/trigger_multiple.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/trigger_multiple.vmt"},
+        {"id": "trigger_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/trigger_multiple.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/trigger_multiple.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "button_runtime_model", "engine_path": "models/props/portal_button.mdl"},
+        {"id": "editor_model", "file": "packages/trigger_button/resources/models/props_map_editor/bee2/clean/btn_floor_34.mdl", "engine_path": "models/props_map_editor/bee2/clean/btn_floor_34.mdl", "preview_selection": "trigger_button.trigger_button:selection_model"},
+        {"id": "selection_model", "file": "packages/trigger_button/resources/models/puzzlemaker/selection_bee2/clean/btn_floor_34.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/btn_floor_34.3ds"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "button_script", "file": "packages/trigger_button/resources/scripts/vscripts/BEE2/enlarge_portal_button.nut", "engine_path": "scripts/vscripts/BEE2/enlarge_portal_button.nut"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "weighted_base_template", "file": "packages/valve/buttons/templates/weighted_base.vmf"},
+        {"id": "pillar_template", "file": "packages/trigger_button/templates/pillar_clean.vmf"}
+      ]
+    }
+  ]
+}

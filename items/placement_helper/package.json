@@ -1,0 +1,6 @@
+{
+  "id": "placement_helper",
+  "role": "items",
+  "dependencies": [],
+  "items": ["helper/item.json"]
+}

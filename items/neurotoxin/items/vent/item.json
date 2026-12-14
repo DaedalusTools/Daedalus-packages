@@ -1,0 +1,41 @@
+{
+  "id": "vent",
+  "label": "Neurotoxin Vent",
+  "authors": ["TeamSpen210"],
+  "description": "Dumps Neurotoxin into the map. Must be present for Neurotoxin to kill players.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "instance_paths": ["instances/BEE2/clean/items/neuro/vent.vmf"],
+  "entrypoints": {
+    "definition": "editor::Definition neurotoxin::definition(const editor::ItemInput &in)",
+    "enabled": "editor::BooleanResult neurotoxin::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan neurotoxin::set_enabled(const editor::EnablementInput &in)",
+    "map_features": "editor::FeaturePlan neurotoxin::map_features(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan neurotoxin::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void neurotoxin::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_side_queries": "editor::FinalTileQueries neurotoxin::vent_overlay_queries(const editor::VolumeOverlayInput &in)",
+    "export_overlay_random_queries": "editor::FloatPairRandomRequests neurotoxin::vent_overlay_random_queries(const editor::VolumeOverlayInput &in)",
+    "finish_volume_overlays": "editor::VolumeOverlayPlan neurotoxin::vent_overlay(const editor::VolumeOverlayInput &in)"
+  },
+  "resources": [
+    {
+      "materials": [
+        {"id": "overlay", "engine_path": "materials/metal/neurotoxin_vent_overlay.vmt"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_hard_light_emitter_vmt", "file": "packages/barrier_variants/resources/materials/BEE2/models/props_map_editor/hard_light_emitter.vmt", "source_path": "materials/BEE2/models/props_map_editor/hard_light_emitter.vmt"},
+        {"id": "prev_mats_metal_neurotoxin_vent_vtf", "file": "packages/neurotoxin/resources/materials/models/props_map_editor/palette/clean/BEE2/neurotoxin_vent.vtf", "source_path": "materials/metal/neurotoxin_vent.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "vent_icon", "file": "neurotoxin_vent.png"}
+      ]
+    }
+  ]
+}

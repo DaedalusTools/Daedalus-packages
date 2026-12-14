@@ -1,0 +1,9 @@
+{
+  "id": "savepoint",
+  "role": "items",
+  "dependencies": ["cube_cleaner"],
+  "palette": {
+    "point.standard": {"group": "architecture", "index": 5}
+  },
+  "items": ["point/item.json"]
+}

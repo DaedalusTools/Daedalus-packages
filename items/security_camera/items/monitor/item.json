@@ -1,0 +1,35 @@
+{
+  "id": "monitor",
+  "label": "Monitor Screen",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "Monitors display the character set in Voice Lines. If there are Screen Cameras in the map, they will instead cycle through all active cameras, although some characters such as Wheatley may still occasionally interrupt the cycle.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "instance_paths": ["instances/BEE2/clean/items/screen/monitor.vmf", "instances/BEE2/p1/items/screen/monitor.vmf", "instances/BEE2/over/items/screen/monitor.vmf", "instances/BEE2/50s/items/screen/monitor.vmf"],
+  "properties": [
+    {"id": "StartReversed", "label": "Start reversed", "type": "boolean", "default": true},
+    {"id": "CoopMode", "label": "Cooperative", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan security_camera_monitor::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition security_camera_monitor::definition(const editor::ItemInput &in)",
+    "chamber_mode": "editor::EditPlan security_camera_monitor::chamber_mode(const editor::ChamberModeInput &in)",
+    "grid_placement": "editor::GridPlan security_camera_monitor::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan security_camera_monitor::occupancy(const editor::ItemInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries security_camera_monitor::spatial_queries(const editor::ExportInput &in)",
+    "export_terrain_queries": "editor::TerrainCellQueries security_camera_monitor::terrain_queries(const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests security_camera_monitor::templates(const editor::ItemInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries security_camera_monitor::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits security_camera_monitor::finish_tiles(const editor::FinalTileInput &in)",
+    "export_plan": "editor::ExportPlan security_camera_monitor::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void security_camera_monitor::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "editing.as", "occupancy.as", "export.as", "styles.as", "geometry.as", "retro.as", "covers.as", "finish.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "monitor_icon", "file": "monitor.png"}
+      ]
+    }
+  ]
+}

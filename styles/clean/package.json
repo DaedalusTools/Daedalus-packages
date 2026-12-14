@@ -1,0 +1,42 @@
+{
+  "id": "clean",
+  "role": "style",
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "useplacementhelpers", "label": "Automatic Portal Magnets", "type": "boolean", "default": true},
+    {"id": "extendgoobarrier", "label": "Extend Walls into Goo", "type": "boolean", "default": false}
+  ],
+  "resources": [
+    {
+      "data": [
+        {"id": "surface_recipes", "file": "surface_recipes.json"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "point_light", "file": "packages/valve/clean_style/resources/instances/clean/point_light.vmf", "engine_path": "instances/BEE2/clean/point_light.vmf"},
+        {"id": "indicator_panel", "file": "packages/valve/clean_style/resources/instances/clean/indicator_panel.vmf", "engine_path": "instances/BEE2/clean/indicator_panel.vmf"},
+        {"id": "indicator_timer_adv", "file": "packages/valve/clean_style/resources/instances/clean/indicator_timer_adv.vmf", "engine_path": "instances/BEE2/clean/indicator_timer_adv.vmf"},
+        {"id": "indicator_toggle", "file": "packages/core/resources/instances/logic/indicator_toggle.vmf", "engine_path": "instances/BEE2/logic/indicator_toggle.vmf"},
+        {"id": "placement_helper", "file": "packages/core/resources/instances/logic/placement_helper.vmf", "engine_path": "instances/BEE2/logic/placement_helper.vmf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "static_phys_glass_top_mdl", "file": "packages/valve/geometry/resources/models/BEE2/panels/static_phys_glass_top.mdl", "engine_path": "models/bee2/panels/static_phys_glass_top.mdl"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "black_tile_material", "file": "packages/valve/clean_style/resources/materials/BEE2/clean/black_1x1.vmt", "engine_path": "materials/bee2/clean/black_1x1.vmt"},
+        {"id": "black_ceiling_material", "file": "packages/valve/clean_style/resources/materials/BEE2/clean/black_ceil.vmt", "engine_path": "materials/bee2/clean/black_ceil.vmt"},
+        {"id": "tile_noise", "file": "packages/valve/clean_style/resources/materials/BEE2/tile_noise.vtf", "engine_path": "materials/bee2/tile_noise.vtf"},
+        {"id": "signage_arrow_world_material", "file": "packages/valve/test_elements/resources/materials/BEE2/no_paint/signage_arrow_world.vmt", "engine_path": "materials/BEE2/no_paint/signage_arrow_world.vmt"},
+        {"id": "nodraw_glass_material", "file": "packages/core/resources/materials/BEE2/nodraw_glass.vmt", "engine_path": "materials/BEE2/nodraw_glass.vmt"},
+        {"id": "nodraw_glass_texture", "file": "packages/core/resources/materials/BEE2/nodraw_glass.vtf", "engine_path": "materials/BEE2/nodraw_glass.vtf"}
+      ]
+    }
+  ],
+  "exports": ["string style_at(double, double, double)"],
+  "scripts": ["style.as"]
+}

@@ -1,0 +1,70 @@
+{
+  "id": "clear",
+  "label": "Clear Panel",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A glass-topped panel arm that can rise to angles of 30, 45, 60 and 90 degrees.\n\n* If set to Start Disabled without any inputs connected, this will transform into a flush glass surface.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass_Panel",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["standard"],
+  "properties": [
+    {"id": "AngledPanelType", "label": "Panel angle", "type": "choice", "default": "angle_45", "choices": ["angle_90", "angle_60", "angle_45", "angle_30"]},
+    {"id": "StartDeployed", "label": "Start deployed", "type": "boolean", "default": true},
+    {"id": "Portalable", "label": "Portalable", "type": "boolean", "default": true},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "AngledPanelAnimation", "label": "Panel animation", "type": "string", "default": "ramp_45_deg_open"}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan panel::property_menu(const editor::PropertyMenuInput &in)",
+    "removing": "editor::EditPlan panel::removal_edits(const editor::RelatedInput &in)",
+    "definition": "editor::Definition panel::clear_definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan panel::declared_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan panel::grid_placement(const editor::ItemInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan panel::surface_registration(const editor::ItemInput &in)",
+    "surface_probe_terrain_queries": "editor::TerrainCellQueries panel::surface_probe_terrain_queries(const editor::SurfaceProbeInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan panel::surface_probe(const editor::SurfaceProbeInput &in)",
+    "scene": "editor::ScenePlan panel::angled_scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests panel::panel_templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan panel::clear_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void panel::clear_export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void panel::panel_export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries panel::glass_backing_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits panel::panel_finish_glass_backing(const editor::FinalTileInput &in)"
+  },
+  "instance_paths": ["instances/BEE2/clean/items/panel_clear.vmf"],
+  "peti_import": {
+    "types": ["ITEM_PANEL_CLEAR"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_arm_undeployed_glass_vmt", "file": "materials/models/props_map_editor/arm_undeployed_glass.vmt"},
+        {"id": "prev_mats_mdl_arm_undeployed_glass_vtf", "file": "materials/models/props_map_editor/arm_undeployed_glass.vtf"},
+        {"id": "prev_mats_mdl_glass_blue_vmt", "file": "materials/models/props_map_editor/glass_blue.vmt"},
+        {"id": "prev_mats_mdl_glass_blue_vtf", "file": "materials/models/props_map_editor/glass_blue.vtf"},
+        {"id": "prev_airlock_ghost_30deg_mdl", "file": "models/props_map_editor/airlock_ghost_30deg.mdl", "preview_selection": "panel.clear:prev_sel_airlock_ghost_30deg_3ds"},
+        {"id": "prev_airlock_ghost_45deg_mdl", "file": "models/props_map_editor/airlock_ghost_45deg.mdl", "preview_selection": "panel.clear:prev_sel_airlock_ghost_45deg_3ds"},
+        {"id": "prev_airlock_ghost_60deg_mdl", "file": "models/props_map_editor/airlock_ghost_60deg.mdl", "preview_selection": "panel.clear:prev_sel_airlock_ghost_60deg_3ds"},
+        {"id": "prev_airlock_ghost_90deg_mdl", "file": "models/props_map_editor/airlock_ghost_90deg.mdl", "preview_selection": "panel.clear:prev_sel_airlock_ghost_90deg_3ds"},
+        {"id": "prev_arm4_gls_30deg_mdl", "file": "models/props_map_editor/arm4_gls_30deg.mdl", "preview_selection": "panel.clear:prev_sel_arm4_gls_30deg_3ds"},
+        {"id": "prev_arm4_gls_45deg_mdl", "file": "models/props_map_editor/arm4_gls_45deg.mdl", "preview_selection": "panel.clear:prev_sel_arm4_gls_45deg_3ds"},
+        {"id": "prev_arm4_gls_60deg_mdl", "file": "models/props_map_editor/arm4_gls_60deg.mdl", "preview_selection": "panel.clear:prev_sel_arm4_gls_60deg_3ds"},
+        {"id": "prev_arm4_gls_90deg_mdl", "file": "models/props_map_editor/arm4_gls_90deg.mdl", "preview_selection": "panel.clear:prev_sel_arm4_gls_90deg_3ds"},
+        {"id": "prev_sel_airlock_ghost_30deg_3ds", "file": "models/puzzlemaker/selection_airlock_ghost_30deg.3ds"},
+        {"id": "prev_sel_airlock_ghost_45deg_3ds", "file": "models/puzzlemaker/selection_airlock_ghost_45deg.3ds"},
+        {"id": "prev_sel_airlock_ghost_60deg_3ds", "file": "models/puzzlemaker/selection_airlock_ghost_60deg.3ds"},
+        {"id": "prev_sel_airlock_ghost_90deg_3ds", "file": "models/puzzlemaker/selection_airlock_ghost_90deg.3ds"},
+        {"id": "prev_sel_arm4_gls_30deg_3ds", "file": "models/puzzlemaker/selection_arm4_gls_30deg.3ds"},
+        {"id": "prev_sel_arm4_gls_45deg_3ds", "file": "models/puzzlemaker/selection_arm4_gls_45deg.3ds"},
+        {"id": "prev_sel_arm4_gls_60deg_3ds", "file": "models/puzzlemaker/selection_arm4_gls_60deg.3ds"},
+        {"id": "prev_sel_arm4_gls_90deg_3ds", "file": "models/puzzlemaker/selection_arm4_gls_90deg.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "glass_icon", "file": "airlock.png"}
+      ]
+    }
+  ]
+}

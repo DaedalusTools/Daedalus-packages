@@ -1,0 +1,38 @@
+{
+  "id": "point",
+  "label": "Save Point",
+  "authors": ["HMW"],
+  "description": "Saves the player's progress when they enter the marked voxel.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "entrypoints": {
+    "definition": "editor::Definition savepoint::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan savepoint::occupancy(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan savepoint::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void savepoint::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "save_point.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "prefab", "file": "packages/logic/resources/instances/logic/hmw/savepoint.vmf", "engine_path": "instances/BEE2/logic/hmw/savepoint.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "palette_texture", "file": "packages/logic/resources/materials/models/props_map_editor/palette/hmw/save_point.vtf", "engine_path": "materials/models/props_map_editor/palette/hmw/save_point.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "editor_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/hmw/savepoint.mdl", "engine_path": "models/props_map_editor/bee2/logic/hmw/savepoint.mdl", "preview_selection": "savepoint.point:selection_model"},
+        {"id": "selection_model", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/hmw/savepoint.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/hmw/savepoint.3ds"}
+      ]
+    }
+  ]
+}

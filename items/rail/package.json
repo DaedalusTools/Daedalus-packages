@@ -1,0 +1,54 @@
+{
+  "id": "rail",
+  "role": "items",
+  "dependencies": ["clean", "stairs"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "trackplatspeed", "label": "Track platform speed (units per second)", "type": "number",
+     "default": 100, "minimum": 0}
+  ],
+  "scripts": ["editing.as", "definition.as", "endpoints.as", "presentation.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_arm_motion_plat_vmt", "file": "materials/models/props_map_editor/arm_motionplatform.vmt"},
+        {"id": "prev_mats_mdl_arm_motion_plat_vtf", "file": "materials/models/props_map_editor/arm_motionplatform.vtf"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "bottom_grate", "file": "packages/valve/geometry/resources/instances/clean/items/track/bottom_grate.vmf"},
+        {"id": "bottom", "file": "packages/valve/geometry/resources/instances/clean/items/track/bottom.vmf"},
+        {"id": "middle", "file": "packages/valve/geometry/resources/instances/clean/items/track/middle.vmf"},
+        {"id": "top", "file": "top.vmf"},
+        {"id": "single", "file": "packages/valve/geometry/resources/instances/clean/items/track/single.vmf"},
+        {"id": "platform", "file": "packages/valve/geometry/resources/instances/clean/items/track/platform.vmf"},
+        {"id": "platform_oscillate", "file": "packages/valve/geometry/resources/instances/clean/items/track/platform_oscillate.vmf"},
+        {"id": "platform_static", "file": "packages/valve/geometry/resources/instances/clean/items/track/platform_static.vmf"},
+        {"id": "platform_glass", "file": "packages/valve/geometry/resources/instances/clean/items/track/platform_glass.vmf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "platform_runtime_model", "engine_path": "models/anim_wp/arm_interior_192/arm_interior_128.mdl"},
+        {"id": "black_editor_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/track_plat_panel_black.mdl", "engine_path": "models/props_map_editor/bee2/clean/track_plat_panel_black.mdl", "preview_selection": "rail:black_editor_selection"},
+        {"id": "black_editor_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/track_plat_panel_black.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/track_plat_panel_black.3ds"},
+        {"id": "white_editor_model", "file": "packages/valve/geometry/resources/models/props_map_editor/BEE2/clean/track_plat_panel_white.mdl", "engine_path": "models/props_map_editor/bee2/clean/track_plat_panel_white.mdl", "preview_selection": "rail:white_editor_selection"},
+        {"id": "white_editor_selection", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/track_plat_panel_white.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/track_plat_panel_white.3ds"},
+        {"id": "rail_88_model", "file": "packages/valve/geometry/resources/models/BEE2/props_clean/motionplatform_rail_88.mdl", "engine_path": "models/bee2/props_clean/motionplatform_rail_88.mdl"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "template_single", "file": "packages/valve/geometry/templates/track_single.vmf"},
+        {"id": "template_bottom", "file": "packages/valve/geometry/templates/track_bottom.vmf"},
+        {"id": "template_middle", "file": "packages/valve/geometry/templates/track_middle.vmf"},
+        {"id": "template_top", "file": "packages/valve/geometry/templates/track_top.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "platform.glass": {"group": "mechanical", "index": 2}
+  },
+  "items": ["platform/item.json", "extent/item.json"]
+}

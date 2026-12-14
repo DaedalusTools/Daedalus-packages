@@ -1,0 +1,81 @@
+{
+  "id": "platform",
+  "label": "Piston Platform",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A large glass platform mounted on a piston that can move in and out.\n\n* Players are killed and objects are destroyed if they block downward movement of the piston.\n* The Auto Drop option enables or disables player detection. If enabled the platform will only move when players stand on the lift.\n* If connections are attached, they must be all active first before the lift will function.\n* Platform Type allows using Portalable or non-Portalable surfaces on the top of the platform. Sphere and Franken should not be used.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Piston_Platform",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["glass", "black", "white"],
+  "properties": [
+    {"id": "PlatformType", "label": "Platform surface", "type": "choice", "default": "glass", "choices": ["glass", "black", "white"]},
+    {"id": "BottomLevel", "label": "Lower level", "type": "integer", "default": 1},
+    {"id": "TopLevel", "label": "Upper level", "type": "integer", "default": 3, "maximum": 4},
+    {"id": "StartUp", "label": "Start raised", "type": "boolean", "default": false},
+    {"id": "AutoDrop", "label": "Automatic movement", "type": "boolean", "default": true},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "AutoTrigger", "label": "Allow auto trigger", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "ExtentOffset0", "type": "integer", "default": 1},
+    {"id": "ExtentOffset1", "type": "integer", "default": 2}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan piston::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition piston::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan piston::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan piston::related_policy(const editor::ItemInput &in)",
+    "placement_walk_queries": "editor::SurfaceWalkQueries piston::placement_walks(const editor::PlacementInput &in)",
+    "placed": "editor::EditPlan piston::placed(const editor::PlacementInput &in)",
+    "removing": "editor::EditPlan piston::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan piston::changed_pose(const editor::PoseChangeInput &in)",
+    "property_changed": "editor::EditPlan piston::property_changed(const editor::PropertyInput &in)",
+    "connection_changed": "editor::EditPlan piston::connection_changed(const editor::ConnectionInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries piston::movement_queries(const editor::MovementInput &in)",
+    "validation": "editor::ValidationPlan piston::validation(const editor::ValidationInput &in)",
+    "occupancy": "editor::OccupancyPlan piston::occupancy(const editor::OccupancyInput &in)",
+    "grid_placement": "editor::GridPlan piston::grid_placement(const editor::ItemInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan piston::surface_registration(const editor::ItemInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan piston::surface_probe(const editor::SurfaceProbeInput &in)",
+    "scene": "editor::ScenePlan piston::scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests piston::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan piston::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void piston::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void piston::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan piston::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_PISTON_PLATFORM"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_pistonlift_vmt", "file": "materials/models/props_map_editor/pistonlift.vmt"},
+        {"id": "prev_mats_mdl_pistonlift_vtf", "file": "materials/models/props_map_editor/pistonlift.vtf"},
+        {"id": "prev_mats_mdl_straight_piston_vmt", "file": "materials/models/props_map_editor/straight_piston.vmt"},
+        {"id": "prev_mats_mdl_straight_piston_vtf", "file": "materials/models/props_map_editor/straight_piston.vtf"},
+        {"id": "prev_dest_target_outline_mdl", "file": "models/props_map_editor/destination_target_outline.mdl", "preview_selection": "piston.platform:prev_sel_dest_target_outline_3ds"},
+        {"id": "prev_piston_grate_mdl", "file": "models/props_map_editor/piston_lift_grate.mdl", "preview_selection": "piston.platform:prev_sel_piston_grate_3ds"},
+        {"id": "prev_piston_section01_mdl", "file": "models/props_map_editor/piston_lift_section01.mdl", "preview_selection": "piston.platform:prev_sel_piston_section01_3ds"},
+        {"id": "prev_piston_section02_mdl", "file": "models/props_map_editor/piston_lift_section02.mdl", "preview_selection": "piston.platform:prev_sel_piston_section02_3ds"},
+        {"id": "prev_piston_section03_mdl", "file": "models/props_map_editor/piston_lift_section03.mdl", "preview_selection": "piston.platform:prev_sel_piston_section03_3ds"},
+        {"id": "prev_piston_top_mdl", "file": "models/props_map_editor/piston_lift_top.mdl", "preview_selection": "piston.platform:prev_sel_piston_top_3ds"},
+        {"id": "prev_piston_tube_mdl", "file": "models/props_map_editor/piston_lift_tube.mdl", "preview_selection": "piston.platform:prev_sel_piston_tube_3ds"},
+        {"id": "prev_sel_dest_target_outline_3ds", "file": "models/puzzlemaker/selection_destination_target_outline.3ds"},
+        {"id": "prev_sel_piston_grate_3ds", "file": "models/puzzlemaker/selection_piston_lift_grate.3ds"},
+        {"id": "prev_sel_piston_section01_3ds", "file": "models/puzzlemaker/selection_piston_lift_section01.3ds"},
+        {"id": "prev_sel_piston_section02_3ds", "file": "models/puzzlemaker/selection_piston_lift_section02.3ds"},
+        {"id": "prev_sel_piston_section03_3ds", "file": "models/puzzlemaker/selection_piston_lift_section03.3ds"},
+        {"id": "prev_sel_piston_top_3ds", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/panel_piston_top_black.3ds"},
+        {"id": "prev_sel_piston_tube_3ds", "file": "models/puzzlemaker/selection_piston_lift_tube.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "arm_paneltop.png"}
+      ]
+    }
+  ]
+}

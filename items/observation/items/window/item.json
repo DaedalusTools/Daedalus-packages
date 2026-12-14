@@ -1,0 +1,39 @@
+{
+  "id": "window",
+  "label": "Observation Room",
+  "authors": ["Mesos", "Valve"],
+  "description": "A resizable observation room used as a light source.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Observation_Room",
+  "variants": ["standard"],
+  "partner_relationship": "CONNECTION_OBSERVATION_TO_EXTENT",
+  "scene_depends_on_view": true,
+  "scene_depends_on_camera": false,
+  "durable_fields": [
+    {"id": "ExtentOffset0", "type": "number", "default": 0},
+    {"id": "ExtentOffset1", "type": "number", "default": 0}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition observation::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan observation::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan observation::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan observation::placed(const editor::PlacementInput &in)",
+    "removing": "editor::EditPlan observation::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan observation::changed_pose(const editor::PoseChangeInput &in)",
+    "grid_placement": "editor::GridPlan observation::window_grid(const editor::ItemInput &in)",
+    "occupancy_terrain_queries": "editor::TerrainCellQueries observation::occupancy_terrain_queries(const editor::OccupancyInput &in)",
+    "occupancy": "editor::OccupancyPlan observation::room_occupancy(const editor::OccupancyInput &in)",
+    "embedded_regions": "editor::EmbeddedRegionsPlan observation::embedded_regions(const editor::OccupancyInput &in)",
+    "footprint": "editor::SurfaceFootprintPlan observation::footprint(const editor::OccupancyInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan observation::terrain_clearance(const editor::OccupancyInput &in)",
+    "scene_queries": "editor::SceneQueries observation::scene_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan observation::scene(const observation::PresentationInput &in)",
+    "scene_pick": "editor::ScenePlan observation::scene_pick(const observation::PresentationInput &in)",
+    "export_plan": "editor::ExportPlan observation::export_plan(const editor::ExportInput &in)",
+    "export_terrain_queries": "editor::TerrainCellQueries observation::export_terrain_queries(const editor::ExportInput &in)",
+    "export_entities": "void observation::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "properties": [],
+  "peti_import": {
+    "types": ["ITEM_OBSERVATION_ROOM"]
+  }
+}

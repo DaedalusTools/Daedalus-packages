@@ -1,0 +1,17 @@
+{
+  "id": "light",
+  "label": "Point Light",
+  "authors": ["BEE2 contributors", "Valve"],
+  "description": "A point light used by automatic chamber lighting.",
+  "infoURL": "",
+  "variants": [],
+  "instance_paths": ["instances/BEE2/clean/point_light.vmf"],
+  "properties": [],
+  "entrypoints": {
+    "definition": "editor::Definition point_light::definition(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_POINT_LIGHT"]
+  },
+  "scripts": ["definition.as"]
+}

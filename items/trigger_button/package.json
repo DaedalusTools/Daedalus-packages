@@ -1,0 +1,10 @@
+{
+  "id": "trigger_button",
+  "role": "items",
+  "dependencies": ["wall_marker", "floor_button"],
+  "scripts": [],
+  "palette": {
+    "trigger_button.standard": {"group": "buttons", "index": 6}
+  },
+  "items": ["trigger_button/item.json"]
+}

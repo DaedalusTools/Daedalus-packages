@@ -1,0 +1,84 @@
+{
+  "id": "laser",
+  "role": "items",
+  "dependencies": ["clean"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "laserbending", "label": "Laser Auto-Aim", "type": "boolean", "default": true},
+    {"id": "lasercollision", "label": "Laser Collision", "type": "boolean", "default": true}
+  ],
+  "scripts": [
+    "definitions.as",
+    "editor.as",
+    "presentation.as",
+    "export.as",
+    "receiver_definitions.as",
+    "receiver_editor.as",
+    "receiver_export.as",
+    "receiver_surface.as"
+  ],
+  "resources": [
+    {
+      "materials": [
+        {"id": "black_noportal_nofog", "engine_path": "materials/tools/toolsblack_noportal_nofog.vmt"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_laser_emitter_vmt", "file": "materials/models/props_map_editor/laser_emitter.vmt"},
+        {"id": "prev_mats_mdl_laser_emitter_vtf", "file": "materials/models/props_map_editor/laser_emitter.vtf"},
+        {"id": "prev_mats_mdl_laser_catcher_vmt", "file": "materials/models/props_map_editor/laser_catcher.vmt"},
+        {"id": "prev_mats_mdl_laser_catcher_vtf", "file": "materials/models/props_map_editor/laser_catcher.vtf"},
+        {"id": "prev_mats_mdl_laser_receptacle_vmt", "file": "materials/models/props_map_editor/laser_receptacle.vmt"},
+        {"id": "prev_mats_mdl_laser_receptacle_vtf", "file": "materials/models/props_map_editor/laser_receptacle.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "laser_emitter_icon", "file": "laser_emitter.png"},
+        {"id": "laser_catcher_icon", "file": "laser_catcher.png"},
+        {"id": "laser_relay_icon", "file": "laser_receptacle.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "emitter_center", "file": "emitter_center.vmf"},
+        {"id": "emitter_center_floor", "file": "emitter_center_floor.vmf"},
+        {"id": "emitter_offset", "file": "emitter_offset.vmf"},
+        {"id": "emitter_offset_floor", "file": "emitter_offset_floor.vmf"},
+        {"id": "laser_light", "file": "daedalus_light.vmf"},
+        {"id": "catcher_center", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/catcher_center.vmf"},
+        {"id": "catcher_offset", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/catcher_offset.vmf"},
+        {"id": "relay_center", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/relay_center.vmf"},
+        {"id": "relay_offset", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/relay_offset.vmf"},
+        {"id": "catcher_light", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/catcher_targpos.vmf"},
+        {"id": "catcher_seal", "file": "packages/valve/dis_beams/resources/instances/clean/items/laser/catcher_offset_seal.vmf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "catcher_west_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laserrec_off_west.mdl", "engine_path": "models/props_map_editor/bee2/clean/laserrec_off_west.mdl", "preview_selection": "laser.catcher_offset:prev_sel_clean_laserrec_off_west_3ds"},
+        {"id": "catcher_north_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laserrec_off_north.mdl", "engine_path": "models/props_map_editor/bee2/clean/laserrec_off_north.mdl", "preview_selection": "laser.catcher_offset:prev_sel_clean_laserrec_off_north_3ds"},
+        {"id": "catcher_east_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laserrec_off_east.mdl", "engine_path": "models/props_map_editor/bee2/clean/laserrec_off_east.mdl", "preview_selection": "laser.catcher_offset:prev_sel_clean_laserrec_off_east_3ds"},
+        {"id": "catcher_south_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laserrec_off_south.mdl", "engine_path": "models/props_map_editor/bee2/clean/laserrec_off_south.mdl", "preview_selection": "laser.catcher_offset:prev_sel_clean_laserrec_off_south_3ds"},
+        {"id": "offset_west_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laseremit_off_west.mdl", "engine_path": "models/props_map_editor/bee2/clean/laseremit_off_west.mdl", "preview_selection": "laser.emitter_offset:prev_sel_clean_laseremit_off_west_3ds"},
+        {"id": "offset_north_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laseremit_off_north.mdl", "engine_path": "models/props_map_editor/bee2/clean/laseremit_off_north.mdl", "preview_selection": "laser.emitter_offset:prev_sel_clean_laseremit_off_north_3ds"},
+        {"id": "offset_east_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laseremit_off_east.mdl", "engine_path": "models/props_map_editor/bee2/clean/laseremit_off_east.mdl", "preview_selection": "laser.emitter_offset:prev_sel_clean_laseremit_off_east_3ds"},
+        {"id": "offset_south_model", "file": "packages/valve/dis_beams/resources/models/props_map_editor/bee2/clean/laseremit_off_south.mdl", "engine_path": "models/props_map_editor/bee2/clean/laseremit_off_south.mdl", "preview_selection": "laser.emitter_offset:prev_sel_clean_laseremit_off_south_3ds"}
+      ]
+    }
+  ],
+  "palette": {
+    "emitter_center.standard": {"group": "lasers", "index": 0},
+    "catcher_center.standard": {"group": "lasers", "index": 1},
+    "relay_center.standard": {"group": "lasers", "index": 2}
+  },
+  "items": [
+    "emitter_center/item.json",
+    "emitter_offset/item.json",
+    "catcher_center/item.json",
+    "catcher_offset/item.json",
+    "relay_center/item.json",
+    "relay_offset/item.json"
+  ]
+}

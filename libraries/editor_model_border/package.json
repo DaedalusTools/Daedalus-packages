@@ -1,0 +1,13 @@
+{
+  "id": "editor_model_border",
+  "role": "library",
+  "scripts": [],
+  "resources": [
+    {
+      "materials": [
+        {"id": "border_material", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/border.vmt", "engine_path": "materials/BEE2/models/props_map_editor/border.vmt"},
+        {"id": "border_texture", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/border.vtf", "engine_path": "materials/BEE2/models/props_map_editor/border.vtf"}
+      ]
+    }
+  ]
+}

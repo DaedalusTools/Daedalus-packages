@@ -1,0 +1,14 @@
+{
+  "id": "funnel",
+  "role": "items",
+  "dependencies": ["clean"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "funnelspeed", "label": "Funnel speed (units per second)", "type": "choice", "default": "250",
+     "choices": ["150", "200", "250", "300", "350", "400"]}
+  ],
+  "palette": {
+    "emitter.standard": {"group": "movement", "index": 0}
+  },
+  "items": ["emitter/item.json"]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "toggle",
+  "label": "Indicator Toggle",
+  "authors": ["BEE2 contributors"],
+  "description": "An instance used to toggle connection indicators.",
+  "infoURL": "",
+  "variants": [],
+  "instance_paths": ["instances/BEE2/logic/indicator_toggle.vmf"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0},
+    {"id": "IndicatorName", "label": "Indicator target", "type": "string", "default": ""}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition indicators::toggle_definition(const editor::ItemInput &in)",
+    "instance_parameters": "editor::InstanceParameters indicators::toggle_parameters(const editor::Item &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_INDICATOR_TOGGLE"]
+  },
+  "scripts": ["definition.as", "parameters.as"]
+}

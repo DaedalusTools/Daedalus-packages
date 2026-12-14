@@ -1,0 +1,64 @@
+{
+  "id": "pane",
+  "label": "Barrier",
+  "authors": ["Valve"],
+  "description": "Thin walls made of glass or grating.\n\n* Glass only lets through Discouragement Beams.\n* Grating only blocks player movement, cubes and turrets(but not turret bullets).\n* If the 'Start Reversed' option is checked, the wall will be shifted to the inner pair of tiles instead of the outer pair.\n* This item accepts inputs to allow it to be connected to custom barrier items. It has no effect for others.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "variants": ["glass", "grating"],
+  "properties": [
+    {"id": "BarrierType", "label": "Barrier type", "type": "choice", "default": "glass", "choices": ["glass", "grating"]}
+  ],
+  "durable_fields": [
+    {"id": "ExtentOffset0", "type": "number", "default": 0},
+    {"id": "ExtentOffset1", "type": "number", "default": 0},
+    {"id": "ExtentOffset2", "type": "number", "default": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan barrier::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition barrier::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan barrier::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan barrier::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan barrier::placed(const editor::PlacementInput &in)",
+    "removing": "editor::EditPlan barrier::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan barrier::changed_pose(const editor::PoseChangeInput &in)",
+    "occupancy_terrain_queries": "editor::TerrainCellQueries barrier::occupancy_terrain_queries(const editor::OccupancyInput &in)",
+    "occupancy": "editor::OccupancyPlan barrier::occupancy(const editor::OccupancyInput &in)",
+    "grid_placement": "editor::GridPlan barrier::grid_placement(const editor::ItemInput &in)",
+    "footprint": "editor::SurfaceFootprintPlan barrier::footprint(const editor::OccupancyInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan barrier::surface_registration(const editor::ItemInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan barrier::surface_probe(const editor::SurfaceProbeInput &in)",
+    "scene_queries": "editor::SceneQueries barrier::scene_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan barrier::scene(const barrier::PresentationInput &in)",
+    "scene_pick": "editor::ScenePlan barrier::scene_pick(const barrier::PresentationInput &in)",
+    "export_terrain_queries": "editor::TerrainCellQueries barrier::export_terrain_queries(const editor::ExportInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries barrier::export_spatial_queries(const editor::ExportInput &in)",
+    "export_marker_queries": "editor::AuthoredMarkerQueries barrier::export_marker_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan barrier::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void barrier::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_BARRIER"]
+  },
+  "resources": [
+    {
+      "materials": [
+        {"id": "player_clip", "engine_path": "materials/TOOLS/TOOLSPLAYERCLIP.vmt"},
+        {"id": "glass", "engine_path": "materials/glass/glasswindow007a_less_shiny.vmt"},
+        {"id": "grating", "engine_path": "materials/metal/metalgrate018.vmt"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_glass_handle_mdl", "file": "models/handles_map_editor/glass_handle.mdl", "preview_selection": "barrier.pane:prev_sel_glass_handle_3ds"},
+        {"id": "prev_sel_glass_handle_3ds", "file": "models/puzzlemaker/selection_glass_handle.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "glass_icon", "file": "glass.png"},
+        {"id": "grating_icon", "file": "grating.png"}
+      ]
+    }
+  ]
+}

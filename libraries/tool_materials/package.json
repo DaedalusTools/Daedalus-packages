@@ -1,0 +1,13 @@
+{
+  "id": "tool_materials",
+  "role": "library",
+  "resources": [
+    {
+      "materials": [
+        {"id": "invisible", "engine_path": "materials/TOOLS/TOOLSINVISIBLE.vmt"},
+        {"id": "nodraw", "engine_path": "materials/TOOLS/TOOLSNODRAW.vmt"},
+        {"id": "trigger", "engine_path": "materials/TOOLS/TOOLSTRIGGER.vmt"}
+      ]
+    }
+  ]
+}

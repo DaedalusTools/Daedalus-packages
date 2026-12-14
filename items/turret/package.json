@@ -1,0 +1,27 @@
+{
+  "id": "turret",
+  "role": "items",
+  "dependencies": [],
+  "settings_namespace": "VALVE_HAZARDS",
+  "settings": [
+    {"id": "superturret", "label": "Turret super damage", "type": "boolean", "default": false},
+    {"id": "shootthroughportals", "label": "Turrets shoot through portals", "type": "boolean", "default": false}
+  ],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_turret_vmt", "file": "materials/models/props_map_editor/turret.vmt"},
+        {"id": "prev_mats_mdl_turret_vtf", "file": "materials/models/props_map_editor/turret.vtf"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "body", "file": "packages/valve/hazards/resources/instances/clean/items/turret.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "sentry.standard": {"group": "hazards", "index": 0}
+  },
+  "items": ["sentry/item.json"]
+}

@@ -1,0 +1,34 @@
+{
+  "id": "cube_cleaner",
+  "role": "items",
+  "dependencies": ["paint"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_border_vmt", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/border.vmt", "source_path": "materials/bee2/models/props_map_editor/border.vmt"},
+        {"id": "prev_mats_mdl_border_vtf", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/border.vtf", "source_path": "materials/BEE2/models/props_map_editor/border.vtf"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "cleaner_instance", "file": "packages/tspen/cube_cleaner/resources/instances/clean/items/tspen/cleaner.vmf", "engine_path": "instances/BEE2/clean/items/tspen/cleaner.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "water_material", "file": "packages/tspen/cube_cleaner/resources/materials/BEE2/water_clear_refract_flowing.vmt", "engine_path": "materials/BEE2/water_clear_refract_flowing.vmt"},
+        {"id": "palette_texture", "file": "packages/tspen/cube_cleaner/resources/materials/models/props_map_editor/palette/logic/tspen/cube_cleaner.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/tspen/cube_cleaner.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "cleaner_mdl", "file": "packages/tspen/cube_cleaner/resources/models/props_map_editor/bee2/clean/cube_cleaner.mdl", "engine_path": "models/props_map_editor/bee2/clean/cube_cleaner.mdl", "preview_selection": "cube_cleaner:selection_model"},
+        {"id": "selection_model", "file": "packages/tspen/cube_cleaner/resources/models/puzzlemaker/selection_bee2/clean/cube_cleaner.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/cube_cleaner.3ds"}
+      ]
+    }
+  ],
+  "palette": {
+    "cleaner.standard": {"group": "misc", "index": 6}
+  },
+  "items": ["cleaner/item.json"]
+}

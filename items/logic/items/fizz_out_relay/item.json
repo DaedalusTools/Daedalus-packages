@@ -1,0 +1,40 @@
+{
+  "id": "fizz_out_relay",
+  "label": "Fizzler Output Relay",
+  "authors": ["Ben Bryant (Mevious)", "TeamSpen210"],
+  "description": "A fizzler-style field which toggles an output whenever players cross through the field.\n\n* Players must leave on the opposite side to the one they entered in for it to toggle.\n* Alternatively, set a timer, and each time the player touches the field it will activate for the specified time.\n* This requires use of the Lifeform Sensor.\n* Note that there are two circumstances when the field will **not properly detect movement** - when players move at exteme speeds via Faith Plate, or if they are able to pass through the side of the field. Avoid high-speed plates, and add walls above/below the field.\n* Inputs may be sent to disable the field. When disabled, the toggle state will persist, while timers will immediately cancel.",
+  "infoURL": "http://www.moddb.com/mods/portal-pro",
+  "properties": [
+    {"id": "TimerDelay", "label": "Timer delay", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "IndicatorName", "label": "Indicator name", "type": "string", "default": ""},
+    {"id": "IsTimer", "label": "Is timer", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan fizz_out_relay::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition fizz_out_relay::definition(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan fizz_out_relay::grid_placement(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan fizz_out_relay::placed(const editor::PlacementInput &in)",
+    "occupancy": "editor::OccupancyPlan fizz_out_relay::occupancy(const editor::OccupancyInput &in)",
+    "scene": "editor::ScenePlan fizz_out_relay::scene(const editor::ModelInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries fizz_out_relay::spatial_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan fizz_out_relay::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void fizz_out_relay::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void fizz_out_relay::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["fizz_out_relay.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_antline_circle_aperture_vtf", "file": "materials/models/props_map_editor/antline_circle_aperture.vtf"},
+        {"id": "prev_mats_mdl_antline_circle_full_vtf", "file": "packages/styles/oldAp/vpk/1980s/materials/models/props_map_editor/antline_circle_aperture.vtf", "source_path": "materials/models/props_map_editor/antline_circle_full.vtf"},
+        {"id": "prev_mats_mdl_antline_circle_hollow_vtf", "file": "materials/models/props_map_editor/antline_circle_hollow.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "fizz_out_relay_icon", "file": "fizz_out_relay.png"}
+      ]
+    }
+  ]
+}

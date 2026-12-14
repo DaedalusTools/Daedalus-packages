@@ -1,0 +1,35 @@
+{
+  "id": "strip",
+  "label": "Logic Strip Gate",
+  "authors": ["BenVlodgi", "Konclan", "Rantis"],
+  "description": "Invisible items in strip form allowing more complex input combinations.\n\n* The AND only activates when all inputs are active.\n* The OR activates when any input is activated.\n* The NOT deactivates when any input activates.",
+  "infoURL": "",
+  "variants": ["and", "or", "not"],
+  "properties": [
+    {"id": "GateOperation", "label": "Logic operation", "type": "choice", "default": "AND", "choices": ["AND", "OR", "NOT"]},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition logic_gate::strip_definition(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan logic_gate::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void logic_gate::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void logic_gate::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_sel_logic_strip_and_3ds", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_and.3ds"},
+        {"id": "prev_sel_logic_strip_not_3ds", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_not.3ds"},
+        {"id": "prev_sel_logic_strip_or_3ds", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_or.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "strip_and_icon", "file": "strip_and.png"},
+        {"id": "strip_or_icon", "file": "strip_or.png"},
+        {"id": "strip_not_icon", "file": "strip_not.png"}
+      ]
+    }
+  ]
+}

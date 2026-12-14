@@ -1,0 +1,80 @@
+{
+  "id": "cube",
+  "role": "items",
+  "dependencies": ["clean", "turret"],
+  "settings_namespace": "VALVE_TEST_ELEM",
+  "settings": [
+    {"id": "cubefallstraightdown", "label": "Precise cube dropping", "type": "boolean", "default": true},
+    {"id": "lasercubehelper", "label": "Targeting reflection cubes (unsupported)", "type": "boolean", "default": false},
+    {"id": "wakelasercubes", "label": "Reflection cube wakeup timer (unsupported)", "type": "number", "default": 0.0, "minimum": 0, "maximum": 5},
+    {"id": "blockcubeghostpaircollision", "label": "Prevent fizzling cube self-collision (unsupported)", "type": "boolean", "default": false}
+  ],
+  "exports": [
+    "string cube_package::appearance_at(double, double, double)",
+    "editor::Item cube_package::fixed_variant(const editor::Item &in, const string &in)",
+    "editor::EditPlan cube_package::public_plan(const editor::EditPlan &in, const editor::Item &in)",
+    "editor::BooleanResult cube_package::enabled(const editor::ItemInput &in)",
+    "editor::EditPlan cube_package::set_enabled(const editor::EnablementInput &in)",
+    "editor::RelationshipPlan cube_package::relationship(const editor::RelationshipInput &in)",
+    "editor::EditPlan cube_package::placed(const editor::PlacementInput &in)",
+    "editor::EditPlan cube_package::restored(const editor::RelatedInput &in)",
+    "editor::EditPlan cube_package::removing(const editor::RelatedInput &in)",
+    "editor::EditPlan cube_package::changed_pose(const editor::PoseChangeInput &in)",
+    "editor::TraceRequest cube_package::placement_trace(const editor::TraceInput &in)",
+    "editor::ContinuationPlan cube_package::continuation(const editor::RelatedInput &in)",
+    "editor::ProbePlan cube_package::obstruction_queries(const editor::ProbeInput &in)",
+    "editor::EditPlan cube_package::refresh(const editor::RefreshInput &in)",
+    "editor::GridPlan cube_package::grid_placement(const editor::ItemInput &in)",
+    "editor::FeaturePlan cube_package::features(const editor::ItemInput &in)",
+    "editor::ScenePlan cube::scene(const editor::ModelInput &in)",
+    "editor::AnimationPlan cube::animation(const editor::AnimationInput &in)",
+    "editor::BooleanResult cube::animation_completed(const editor::AnimationCompletion &in)",
+    "editor::HandlePlan cube::handles(const editor::HandleInput &in)",
+    "editor::ValidationPlan cube::validate(const editor::ValidationInput &in)",
+    "editor::OccupancyPlan cube::occupancy(const editor::ItemInput &in)",
+    "editor::ExportPlan cube::export_plan(const editor::ExportInput &in)",
+    "editor::PointEntities cube::standalone_plan(const editor::ExportInput &in)"
+  ],
+  "scripts": ["coordination.as", "lifecycle.as", "occupancy.as", "definitions.as", "export.as", "public_editor.as"],
+  "resources": [
+    {
+      "models": [
+        {"id": "metal_box", "engine_path": "models/props/metal_box.mdl"},
+        {"id": "reflection_cube", "engine_path": "models/props/reflection_cube.mdl"},
+        {"id": "sphere", "engine_path": "models/props_gameplay/mp_ball.mdl"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_cube_vmt", "file": "materials/models/props_map_editor/cube.vmt"},
+        {"id": "prev_mats_mdl_cube_vtf", "file": "materials/models/props_map_editor/cube.vtf"},
+        {"id": "prev_mats_mdl_item_dropper_vmt", "file": "materials/models/props_map_editor/item_dropper.vmt"},
+        {"id": "prev_mats_mdl_item_dropper_vtf", "file": "materials/models/props_map_editor/item_dropper.vtf"},
+        {"id": "prev_cube_mdl", "file": "models/props_map_editor/cube.mdl", "preview_selection": "cube:prev_sel_cube_3ds"},
+        {"id": "prev_sel_cube_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/cube.3ds"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "black_fade", "file": "packages/valve/clean_style/resources/materials/BEE2/black_fade.vmt", "engine_path": "materials/bee2/black_fade.vmt"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "dropper", "file": "dropper.vmf"},
+        {"id": "shaft_short", "file": "packages/valve/test_elements/resources/instances/clean/items/cube/dropper_shaft_short.vmf"},
+        {"id": "shaft_long", "file": "packages/valve/test_elements/resources/instances/clean/items/cube/dropper_shaft_long.vmf"},
+        {"id": "cap", "file": "packages/valve/test_elements/templates/cube_dropper_cap.vmf"},
+        {"id": "remove_top", "file": "packages/valve/test_elements/templates/cube_dropper_rem_top.vmf"}
+      ]
+    }
+  ],
+  "palette": {
+    "cube.weighted": {"group": "cubes", "index": 0},
+    "cube.companion": {"group": "cubes", "index": 1},
+    "cube.reflection": {"group": "cubes", "index": 2},
+    "cube.franken": {"group": "cubes", "index": 3},
+    "cube.sphere": {"group": "cubes", "index": 4}
+  },
+  "items": ["cube/item.json", "dropper/item.json"]
+}

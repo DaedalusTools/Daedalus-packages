@@ -1,0 +1,76 @@
+{
+  "id": "logic",
+  "role": "items",
+  "dependencies": [],
+  "resources": [
+    {
+      "materials": [
+        {"id": "fizz_out_relay_palette", "file": "packages/fizzler_out_relay/resources/materials/models/props_map_editor/palette/logic/fizz_out_relay.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/fizz_out_relay.vtf"},
+        {"id": "strip_palette_and", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_and.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_and.vtf"},
+        {"id": "strip_palette_or", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_or.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_or.vtf"},
+        {"id": "strip_palette_not", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_not.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_not.vtf"},
+        {"id": "strip_palette_input_a", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_input_a.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_input_a.vtf"},
+        {"id": "strip_palette_input_b", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_input_b.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_input_b.vtf"},
+        {"id": "strip_palette_latch", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_sr_latch.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_sr_latch.vtf"},
+        {"id": "input_a_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/input_a.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/input_a.vmt"},
+        {"id": "input_a_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/input_a.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/input_a.vtf"},
+        {"id": "input_b_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/input_b.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/input_b.vmt"},
+        {"id": "input_b_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/input_b.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/input_b.vtf"},
+        {"id": "latch_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/sr_latch.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/sr_latch.vmt"},
+        {"id": "latch_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/sr_latch.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/sr_latch.vtf"},
+        {"id": "fizz_out_relay_aperture_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/indicator_aperture.vmt", "engine_path": "materials/BEE2/models/props_map_editor/indicator_aperture.vmt"},
+        {"id": "fizz_out_relay_full_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/indicator_full.vmt", "engine_path": "materials/BEE2/models/props_map_editor/indicator_full.vmt"},
+        {"id": "fizz_out_relay_hollow_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/indicator_hollow.vmt", "engine_path": "materials/BEE2/models/props_map_editor/indicator_hollow.vmt"},
+        {"id": "and_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/and.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/and.vmt"},
+        {"id": "and_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/and.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/and.vtf"},
+        {"id": "or_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/or.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/or.vmt"},
+        {"id": "or_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/or.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/or.vtf"},
+        {"id": "not_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/not.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/not.vmt"},
+        {"id": "not_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/not.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/not.vtf"},
+        {"id": "strip_palette_both", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_delayer_both.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_delayer_both.vtf"},
+        {"id": "strip_palette_rising", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_delayer_rising.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_delayer_rising.vtf"},
+        {"id": "strip_palette_falling", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/strip_delayer_falling.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/strip_delayer_falling.vtf"},
+        {"id": "both_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_both.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_both.vmt"},
+        {"id": "both_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_both.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_both.vtf"},
+        {"id": "rising_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_rising.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_rising.vmt"},
+        {"id": "rising_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_rising.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_rising.vtf"},
+        {"id": "falling_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_falling.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_falling.vmt"},
+        {"id": "falling_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/delayer_falling.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/delayer_falling.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "strip_and_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_and.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_and.mdl", "preview_selection": "logic.strip:prev_sel_logic_strip_and_3ds"},
+        {"id": "strip_or_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_or.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_or.mdl", "preview_selection": "logic.strip:prev_sel_logic_strip_or_3ds"},
+        {"id": "strip_not_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_not.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_not.mdl", "preview_selection": "logic.strip:prev_sel_logic_strip_not_3ds"},
+        {"id": "strip_input_a_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_input_a.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_input_a.mdl", "preview_selection": "logic:strip_input_a_selection"},
+        {"id": "strip_input_b_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_input_b.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_input_b.mdl", "preview_selection": "logic:strip_input_b_selection"},
+        {"id": "strip_latch_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_sr_latch.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_sr_latch.mdl", "preview_selection": "logic:strip_latch_selection"},
+        {"id": "strip_input_a_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_input_a.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_input_a.3ds"},
+        {"id": "strip_input_b_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_input_b.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_input_b.3ds"},
+        {"id": "strip_latch_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_sr_latch.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_sr_latch.3ds"},
+        {"id": "fizz_out_relay_model", "file": "packages/fizzler_out_relay/resources/models/puzzlemaker/selection_bee2/logic/fizzler_output_relay.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/fizzler_output_relay.3ds"},
+        {"id": "fizz_out_relay_mdl", "file": "packages/fizzler_out_relay/resources/models/props_map_editor/bee2/logic/fizzler_output_relay.mdl", "engine_path": "models/props_map_editor/bee2/logic/fizzler_output_relay.mdl", "preview_selection": "logic:fizz_out_relay_model"},
+        {"id": "strip_both_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_delayer_both.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_delayer_both.mdl", "preview_selection": "logic:strip_both_selection"},
+        {"id": "strip_rising_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_delayer_rising.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_delayer_rising.mdl", "preview_selection": "logic:strip_rising_selection"},
+        {"id": "strip_falling_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/strip_delayer_falling.mdl", "engine_path": "models/props_map_editor/bee2/logic/strip_delayer_falling.mdl", "preview_selection": "logic:strip_falling_selection"},
+        {"id": "strip_both_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_delayer_both.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_delayer_both.3ds"},
+        {"id": "strip_rising_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_delayer_rising.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_delayer_rising.3ds"},
+        {"id": "strip_falling_selection", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/strip_delayer_falling.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/strip_delayer_falling.3ds"}
+      ]
+    }
+  ],
+  "palette": {
+    "strip.and": {"group": "logic", "index": 4},
+    "strip.or": {"group": "logic", "index": 5},
+    "strip.not": {"group": "logic", "index": 6},
+    "set_reset_logic.input_a": {"group": "logic", "index": 16},
+    "set_reset_logic.input_b": {"group": "logic", "index": 17},
+    "set_reset_logic.latch": {"group": "logic", "index": 18},
+    "fizz_out_relay.relay": {"group": "logic", "index": 19},
+    "delayer.both": {"group": "logic", "index": 10},
+    "delayer.rising": {"group": "logic", "index": 11},
+    "delayer.falling": {"group": "logic", "index": 12}
+  },
+  "items": ["strip/item.json", "fizz_out_relay/item.json", "set_reset_logic/item.json", "delayer/item.json"]
+}

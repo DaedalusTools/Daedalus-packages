@@ -1,0 +1,9 @@
+{
+  "id": "pedestal_button",
+  "role": "items",
+  "dependencies": ["clean"],
+  "palette": {
+    "button.standard": {"group": "buttons", "index": 0}
+  },
+  "items": ["button/item.json"]
+}

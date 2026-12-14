@@ -1,0 +1,32 @@
+{
+  "id": "delayer",
+  "label": "Logic Delayer Strip",
+  "authors": ["TeamSpen210"],
+  "description": "Add a delay between the input and output.\n\n* The activation delayer waits before activating, but deactivates instantly.\n* The shutdown delayer activates instantly, but waits before deactivating. (Like a Pedestal Button.)\n* The 'both' delayer delays both activation and deactivation.\n* Enable **Use fractional timing** to divide the time set by the **Timer Widget** by 30.",
+  "infoURL": "",
+  "variants": ["both", "rising", "falling"],
+  "properties": [
+    {"id": "DelayMode", "label": "Delay mode", "type": "choice", "default": "BOTH", "choices": ["BOTH", "ON", "OFF"]},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "TimerDelay", "label": "Timer", "type": "integer", "default": 0, "minimum": 0, "maximum": 30},
+    {"id": "UseFractionalTiming", "label": "Use fractional timing", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan logic_delayer::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition logic_delayer::definition(const editor::ItemInput &in)",
+    "property_changed": "editor::EditPlan logic_delayer::property_changed(const editor::PropertyInput &in)",
+    "export_plan": "editor::ExportPlan logic_delayer::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void logic_delayer::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void logic_delayer::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "both_icon", "file": "strip_delayer_both.png"},
+        {"id": "rising_icon", "file": "strip_delayer_rising.png"},
+        {"id": "falling_icon", "file": "strip_delayer_falling.png"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "id": "timer",
+  "label": "Timer Indicator Panel",
+  "authors": ["BEE2 contributors"],
+  "description": "A timer connection indicator panel.",
+  "infoURL": "",
+  "variants": [],
+  "instance_paths": ["instances/BEE2/clean/indicator_panel.vmf", "instances/BEE2/clean/indicator_timer_adv.vmf"],
+  "properties": [
+    {"id": "IsTimer", "label": "Timer mode", "type": "boolean", "default": false},
+    {"id": "TimerDelay", "label": "Timer delay", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan indicators::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition indicators::timer_definition(const editor::ItemInput &in)",
+    "instance_parameters": "editor::InstanceParameters indicators::timer_parameters(const editor::Item &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_INDICATOR_PANEL_TIMER"]
+  },
+  "scripts": ["definition.as", "parameters.as"]
+}

@@ -1,0 +1,6 @@
+{
+  "id": "example_item",
+  "role": "items",
+  "dependencies": ["cube"],
+  "items": ["example_item/item.json"]
+}

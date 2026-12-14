@@ -1,0 +1,22 @@
+{
+  "id": "aim_target",
+  "label": "Camera Aim Target",
+  "authors": ["TeamSpen210"],
+  "description": "Cameras transmit video to Monitors. The target will not appear - this is the location the camera will point at.  \n\n* Inputs allow turning the camera on and off. If multiple are enabled, the screen will cycle through all cameras.\n* The camera cannot be knocked off the wall.",
+  "infoURL": "",
+  "partner_relationship": "camera.aim_target",
+  "variants": ["aim_target"],
+  "entrypoints": {
+    "definition": "editor::Definition security_camera::target_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan security_camera::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan security_camera::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan security_camera::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan security_camera::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan security_camera::removing(const editor::RelatedInput &in)",
+    "grid_placement": "editor::GridPlan security_camera::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan security_camera::occupancy(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan security_camera::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void security_camera::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as"]
+}

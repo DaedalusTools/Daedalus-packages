@@ -1,0 +1,32 @@
+{
+  "id": "corner",
+  "label": "Angled Corner Block",
+  "authors": ["TeamSpen210"],
+  "description": "A version of **Angled Blocks** that permits joining around a corner nicely.  \nSelect 60, 45 or 30 degrees directly. Invert Portalability switches the mounted surface colour. \nTransfer Overlays moves antlines and signage onto the block, including the 60 degree corner.",
+  "infoURL": "",
+  "variants": ["60", "45", "30"],
+  "properties": [
+    {"id": "Angle", "label": "Angle", "type": "choice", "default": "60", "choices": ["60", "45", "30"]},
+    {"id": "InvertPortalability", "label": "Invert portalability", "type": "boolean", "default": false},
+    {"id": "TransferOverlays", "label": "Transfer overlays", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition angled_shape::corner_definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan angled_shape::corner_property_menu(const editor::PropertyMenuInput &in)",
+    "export_plan": "editor::ExportPlan angled_shape::corner_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void angled_shape::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests angled_shape::corner_templates(const editor::ItemInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries angled_shape::corner_tile_queries(const editor::ExportInput &in)",
+    "finish_overlay_queries": "editor::FinalTileEdits angled_shape::finish_overlay_queries(const editor::FinalTileInput &in)",
+    "export_surface": "editor::SurfaceFinish angled_shape::finish_surface(const editor::SurfaceFinishInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "corner_30_icon", "file": "corner_30.png"},
+        {"id": "corner_45_icon", "file": "corner_45.png"},
+        {"id": "corner_60_icon", "file": "corner_60.png"}
+      ]
+    }
+  ]
+}

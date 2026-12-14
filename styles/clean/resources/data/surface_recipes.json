@@ -1,0 +1,4400 @@
+{
+  "timer_sound": {
+    "sound": "Portal.room1_TickTock"
+  },
+  "normal_texture_recipes": {
+    "palettes": {
+      "black.ceiling": {
+        "algorithm": "clump",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "bee2/clean/black_ceil",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [],
+          "gap": [],
+          "goo": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            },
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      },
+      "black.floor": {
+        "algorithm": "clump",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "metal/black_floor_metal_001a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [],
+          "gap": [],
+          "goo": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "goo"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      },
+      "black.wall": {
+        "algorithm": "clump",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "bee2/clean/black_1x1",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "bee2/clean/black_1x1",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "bee2/clean/black_1x1",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            },
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "metal/black_wall_metal_002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [
+            {
+              "material": "metal/black_wall_metal_002d",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "double"
+            }
+          ],
+          "gap": [],
+          "goo": [
+            {
+              "material": "metal/black_wall_metal_002b",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      },
+      "white.ceiling": {
+        "algorithm": "clump",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [],
+          "gap": [],
+          "goo": [
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 90,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 180,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            },
+            {
+              "material": "tile/white_ceiling_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 270,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      },
+      "white.floor": {
+        "algorithm": "rand",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [],
+          "gap": [],
+          "goo": [
+            {
+              "material": "tile/white_floor_tile002a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      },
+      "white.wall": {
+        "algorithm": "clump",
+        "clump_length": 3,
+        "clump_width": 3,
+        "textures": {
+          "1x1": [
+            {
+              "material": "tile/white_wall_tile003l",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003l",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003l",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003i",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "1x1"
+            }
+          ],
+          "4x4": [
+            {
+              "material": "tile/white_wall_tile003f",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "2x2": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "2x1": [
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            },
+            {
+              "material": "tile/white_wall_tile003a",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            },
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x1"
+            }
+          ],
+          "1x2": [
+            {
+              "material": "tile/white_wall_tile003c",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "2x2"
+            }
+          ],
+          "1x4": [
+            {
+              "material": "tile/white_wall_tile003f",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "4x1": [
+            {
+              "material": "tile/white_wall_tile003f",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ],
+          "double": [],
+          "gap": [],
+          "goo": [
+            {
+              "material": "tile/white_wall_tile003f",
+              "scale": 1.0,
+              "offset": [
+                0.0,
+                0.0
+              ],
+              "rotation_degrees": 0,
+              "repeat_limit": 8,
+              "tile_size": "4x4"
+            }
+          ]
+        },
+        "weights": {
+          "double": 60,
+          "1x1": 40,
+          "2x1": 25,
+          "1x2": 25,
+          "2x2": 4,
+          "4x1": 3,
+          "1x4": 3,
+          "4x4": 1,
+          "goo": 1,
+          "gap": 1
+        }
+      }
+    }
+  },
+  "panel_texture_recipes": {
+    "textures": {
+      "behind": [
+        {
+          "material": "anim_wp/framework/backpanels_cheap",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": 0,
+          "repeat_limit": 8,
+          "tile_size": "4x4"
+        }
+      ],
+      "panel_edge": [
+        {
+          "material": "anim_wp/framework/squarebeams",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": 0,
+          "repeat_limit": 8,
+          "tile_size": "4x4"
+        }
+      ],
+      "edge": [
+        {
+          "material": "anim_wp/framework/squarebeams",
+          "scale": 1.0,
+          "offset": [
+            0.0,
+            0.0
+          ],
+          "rotation_degrees": 0,
+          "repeat_limit": 8,
+          "tile_size": "4x4"
+        }
+      ]
+    },
+    "template": {
+      "id": "__TILING_TEMPLATE__",
+      "path": "clean:surface_recipes",
+      "groups": {
+        "flat_thin": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    -1.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    1.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    -1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    1.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ],
+        "flat_norm": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    2.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    -2.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    -2.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    -2.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -2.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    2.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    -2.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -2.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ],
+        "flat_thick": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    -4.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    -4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    4.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ],
+        "bevel_thin": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    -14.0,
+                    -14.0
+                  ],
+                  [
+                    -1.0,
+                    14.0,
+                    -14.0
+                  ],
+                  [
+                    -1.0,
+                    14.0,
+                    14.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    -14.0,
+                    14.0
+                  ],
+                  [
+                    -1.0,
+                    14.0,
+                    14.0
+                  ],
+                  [
+                    1.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    1.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    14.0,
+                    -14.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -1.0,
+                    14.0,
+                    14.0
+                  ],
+                  [
+                    -1.0,
+                    14.0,
+                    -14.0
+                  ],
+                  [
+                    1.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    1.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    1.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -1.0,
+                    -14.0,
+                    -14.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 52.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ],
+        "bevel_norm": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    2.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    12.0,
+                    12.0
+                  ],
+                  [
+                    -2.0,
+                    -12.0,
+                    12.0
+                  ],
+                  [
+                    -2.0,
+                    -12.0,
+                    -12.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    -12.0,
+                    12.0
+                  ],
+                  [
+                    -2.0,
+                    12.0,
+                    12.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    12.0,
+                    -12.0
+                  ],
+                  [
+                    -2.0,
+                    -12.0,
+                    -12.0
+                  ],
+                  [
+                    2.0,
+                    -16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    12.0,
+                    12.0
+                  ],
+                  [
+                    -2.0,
+                    12.0,
+                    -12.0
+                  ],
+                  [
+                    2.0,
+                    16.0,
+                    -16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -2.0,
+                    -12.0,
+                    -12.0
+                  ],
+                  [
+                    -2.0,
+                    -12.0,
+                    12.0
+                  ],
+                  [
+                    2.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.3333,
+                  "scale": 0.15
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ],
+        "bevel_thick": [
+          {
+            "sides": [
+              {
+                "plane": [
+                  [
+                    4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    16.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "METAL/BLACK_WALL_METAL_002B",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    10.0,
+                    -10.0
+                  ],
+                  [
+                    -4.0,
+                    10.0,
+                    10.0
+                  ],
+                  [
+                    -4.0,
+                    -10.0,
+                    10.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/BACKPANELS",
+                "uaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    10.0,
+                    10.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    16.0
+                  ],
+                  [
+                    4.0,
+                    -16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    10.0,
+                    -10.0
+                  ],
+                  [
+                    -4.0,
+                    -10.0,
+                    -10.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    -1.0,
+                    0.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    -4.0,
+                    10.0,
+                    -10.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    -16.0
+                  ],
+                  [
+                    4.0,
+                    16.0,
+                    16.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    -1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 0.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              },
+              {
+                "plane": [
+                  [
+                    4.0,
+                    -16.0,
+                    -16.0
+                  ],
+                  [
+                    -4.0,
+                    -10.0,
+                    -10.0
+                  ],
+                  [
+                    -4.0,
+                    -10.0,
+                    10.0
+                  ]
+                ],
+                "material": "ANIM_WP/FRAMEWORK/SQUAREBEAMS",
+                "uaxis": {
+                  "vector": [
+                    -1.0,
+                    0.0,
+                    0.0
+                  ],
+                  "offset": 30.0,
+                  "scale": 0.25
+                },
+                "vaxis": {
+                  "vector": [
+                    0.0,
+                    0.0,
+                    1.0
+                  ],
+                  "offset": 0.0,
+                  "scale": 0.25
+                },
+                "rotation": 270.0,
+                "lightmapscale": 16,
+                "smoothing_groups": 0
+              }
+            ]
+          }
+        ]
+      }
+    }
+  }
+}

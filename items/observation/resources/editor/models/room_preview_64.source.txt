@@ -1,0 +1,20 @@
+Source: https://github.com/BEEmod/BEE2-items
+Package: obs_variants (Observation Room Variants)
+Credits: Valve and BEE2 contributors (also credited in observation/package.json).
+
+Original model: resources/models/props_map_editor/bee2/clean/half_obs_center
+Original selection: resources/models/puzzlemaker/selection_bee2/clean/half_obs_center.3ds
+
+Copied with permission. Geometry, normals, and triangle indices are unchanged.
+The model's internal name and material lookup are namespaced under observation.
+The front UVs use a uniform four texture pixels per Source unit, replacing the
+original piecewise stretching around the door/person. Edge UVs retain the rim.
+
+Texture source: Valve's observation_window_01.vtf, used by observationroom.mdl.
+Crop: (0, 0)-(256, 512), from the left pane with no person. Its rightmost 16
+pixels come from (496, 0)-(512, 512) to retain the original-width right jamb.
+No pixels are rescaled. The editable crop is model_src\observation_room\sources\room_preview_64.png.
+
+Regenerate with model_src\observation_room\sources\build_room_preview.py
+--portal2-root <Portal 2 root> --source-vertices <original obs_variants half_obs_center.vvd>
+--package <observation package directory>.

@@ -1,0 +1,32 @@
+{
+  "id": "catcher",
+  "label": "High Energy Pellet Catcher",
+  "authors": ["BenVlodgi", "Rantis", "Skotty", "TeamSpen210"],
+  "description": "High Energy Pellet Catcher ported from Portal 1. When this is hit by a pellet the pellet is caught, activating the output for the specified time.\n\n* If set to infinite it will activate permanently.\n* If not, it can be re-triggered after the specified time.",
+  "infoURL": "http://theportalwiki.com/wiki/High_Energy_Pellet",
+  "scene_modes": 8,
+  "variants": ["timer_00", "timer_01", "timer_02", "timer_03", "timer_04", "timer_05", "timer_06", "timer_07", "timer_08", "timer_09", "timer_10", "timer_11", "timer_12", "timer_13", "timer_14", "timer_15", "timer_16", "timer_17", "timer_18", "timer_19", "timer_20", "timer_21", "timer_22", "timer_23", "timer_24", "timer_25", "timer_26", "timer_27", "timer_28", "timer_29", "timer_30"],
+  "properties": [
+    {"id": "TimerDelay", "label": "Activation duration", "type": "integer", "default": 0, "minimum": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan pellet_shared::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition pellet_catcher::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan pellet_catcher::occupancy(const editor::OccupancyInput &in)",
+    "export_templates": "editor::ResourceRequests pellet_catcher::templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan pellet_export::catcher_plan(const editor::ExportInput &in)",
+    "export_entities": "void pellet_export::catcher_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void pellet_export::catcher_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries pellet_panels::catcher_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits pellet_panels::finish_catcher_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan pellet_catcher::features(const editor::ItemInput &in)"
+  },
+  "scripts": ["definition.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "catcher_icon", "file": "pellet_catcher.png"}
+      ]
+    }
+  ]
+}

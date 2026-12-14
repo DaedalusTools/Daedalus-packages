@@ -1,0 +1,97 @@
+{
+  "id": "observation",
+  "role": "items",
+  "visual_effects": [
+    {"id": "detailed_rooms", "label": "Detailed observation rooms", "default": true}
+  ],
+  "dependencies": ["math"],
+  "scripts": ["definition.as", "editing.as", "geometry.as", "occupancy.as", "presentation.as", "furnishings.as", "furnishing_layout.as", "export.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_obs_room_mdl", "file": "models/props_map_editor/observationroom.mdl", "preview_selection": "observation:prev_sel_obs_room_3ds"},
+        {"id": "prev_sel_obs_room_3ds", "file": "packages/styles/p1_style/resources/models/puzzlemaker/selection_bee2/p1/obs_room_large.3ds"},
+        {"id": "prev_obs_office_1x1_mdl", "file": "models/props_map_editor/observation_office_1x1.mdl", "preview_selection": "observation:prev_sel_obs_office_1x1_3ds"},
+        {"id": "prev_sel_obs_office_1x1_3ds", "file": "packages/styles/p1_style/resources/models/puzzlemaker/selection_bee2/p1/obs_room_small.3ds"},
+        {"id": "room_preview_64", "file": "models/room_preview_64.mdl", "preview_selection": "observation:room_preview_64_selection"},
+        {"id": "room_preview_64_selection", "file": "models/room_preview_64.3ds"},
+        {"id": "room_preview_material", "file": "materials/room_preview.vmt", "source_path": "materials/models/observation/room_preview.vmt"},
+        {"id": "room_preview_64_texture", "file": "materials/room_preview_64.vtf", "source_path": "materials/models/observation/room_preview_64.vtf"},
+        {"id": "office_desks", "file": "models/office_desks.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "office_cabinets", "file": "models/office_cabinets.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "office_benches", "file": "models/office_benches.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "straight_desk", "file": "models/straight_desk.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "swivel_chair", "file": "models/swivel_chair.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "drawer_employee", "file": "models/drawer_employee.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "office_armchair_blue", "file": "models/armchair_blue.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "office_trashcan_blue", "file": "models/trashcan_blue.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "office_furniture_material", "file": "materials/dc_otherbits.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_otherbits.vmt"},
+        {"id": "office_furniture_texture", "file": "materials/dc_otherbits.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_otherbits.vtf"},
+        {"id": "office_desk_material", "file": "materials/dc_desk_01.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_01.vmt"},
+        {"id": "office_desk_texture", "file": "materials/dc_desk_01.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_01.vtf"},
+        {"id": "straight_desk_material", "file": "materials/dc_desk_03.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_03.vmt"},
+        {"id": "straight_desk_texture", "file": "materials/dc_desk_03.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_03.vtf"},
+        {"id": "office_quit_material", "file": "materials/dc_desk_02.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_02.vmt"},
+        {"id": "office_quit_texture", "file": "materials/dc_desk_02.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_desk_02.vtf"},
+        {"id": "office_keyboard_material", "file": "materials/dc_keyboard.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_keyboard.vmt"},
+        {"id": "office_keyboard_texture", "file": "materials/dc_keyboard.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_keyboard.vtf"},
+        {"id": "office_employee_material", "file": "materials/dc_stickman.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_stickman.vmt"},
+        {"id": "office_employee_texture", "file": "materials/dc_stickman.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_stickman.vtf"},
+        {"id": "office_turret_material", "file": "materials/dc_turrets.vmt", "source_path": "materials/models/mesos/robot_repair_office/dc_turrets.vmt"},
+        {"id": "office_turret_texture", "file": "materials/dc_turrets.vtf", "source_path": "materials/models/mesos/robot_repair_office/dc_turrets.vtf"},
+        {"id": "game_window_128", "file": "models/props_lab/window_128.mdl", "engine_path": "models/props_lab/window_128.mdl"},
+        {"id": "game_window_64", "file": "models/props_lab/window_64.mdl", "engine_path": "models/props_lab/window_64.mdl"},
+        {"id": "glass_128", "file": "models/props_lab/glass_observation_1.mdl", "engine_path": "models/props_lab/glass_observation_1.mdl", "preview_selection": "observation:glass_128_selection"},
+        {"id": "glass_64", "file": "models/props_lab/glass_observation_2.mdl", "engine_path": "models/props_lab/glass_observation_2.mdl", "preview_selection": "observation:glass_64_selection"},
+        {"id": "frame_128", "file": "models/frame_128.mdl", "preview_selection": "observation:frame_128_selection"},
+        {"id": "frame_64", "file": "models/frame_64.mdl", "preview_selection": "observation:frame_64_selection"},
+        {"id": "frame_end", "file": "models/frame_end.mdl", "preview_selection": "observation:frame_end_selection"},
+        {"id": "frame_rib", "file": "models/frame_rib.mdl", "preview_selection": "observation:frame_rib_selection"},
+        {"id": "frame_ribs_128", "file": "models/frame_ribs_128.mdl", "preview_selection": "observation:frame_ribs_128_selection"},
+        {"id": "glazing_128", "file": "models/glazing_128.mdl", "preview_selection": "observation:glazing_128_selection"},
+        {"id": "glazing_64", "file": "models/glazing_64.mdl", "preview_selection": "observation:glazing_64_selection"},
+        {"id": "glazing_128_start", "file": "models/glazing_128_start.mdl", "preview_selection": "observation:glazing_128_start_selection"},
+        {"id": "glazing_128_end", "file": "models/glazing_128_end.mdl", "preview_selection": "observation:glazing_128_end_selection"},
+        {"id": "glazing_128_single", "file": "models/glazing_128_single.mdl", "preview_selection": "observation:glazing_128_single_selection"},
+        {"id": "glazing_64_single", "file": "models/glazing_64_single.mdl", "preview_selection": "observation:glazing_64_single_selection"},
+        {"id": "frame_128_selection", "file": "models/frame_128.3ds"},
+        {"id": "frame_64_selection", "file": "models/frame_64.3ds"},
+        {"id": "frame_end_selection", "file": "models/frame_end.3ds"},
+        {"id": "frame_rib_selection", "file": "models/frame_rib.3ds"},
+        {"id": "frame_ribs_128_selection", "file": "models/frame_ribs_128.3ds"},
+        {"id": "glazing_128_selection", "file": "models/glazing_128.3ds"},
+        {"id": "glazing_64_selection", "file": "models/glazing_64.3ds"},
+        {"id": "glazing_128_start_selection", "file": "models/glazing_128_start.3ds"},
+        {"id": "glazing_128_end_selection", "file": "models/glazing_128_end.3ds"},
+        {"id": "glazing_128_single_selection", "file": "models/glazing_128_single.3ds"},
+        {"id": "glazing_64_single_selection", "file": "models/glazing_64_single.3ds"},
+        {"id": "glass_128_selection", "file": "models/glass_128.3ds"},
+        {"id": "glass_64_selection", "file": "models/glass_64.3ds"},
+        {"id": "frame_face_material", "file": "materials/frame_face.vmt", "source_path": "materials/models/observation/frame_face.vmt"},
+        {"id": "frame_edge_material", "file": "materials/frame_edge.vmt", "source_path": "materials/models/observation/frame_edge.vmt"},
+        {"id": "frame_groove_material", "file": "materials/frame_groove.vmt", "source_path": "materials/models/observation/frame_groove.vmt"},
+        {"id": "frame_reveal_material", "file": "materials/frame_reveal.vmt", "source_path": "materials/models/observation/frame_reveal.vmt"},
+        {"id": "prev_mats_mdl_observation_window_01_vmt", "file": "materials/models/props_map_editor/observation_window_01.vmt"},
+        {"id": "prev_mats_mdl_observation_window_01_vtf", "file": "materials/models/props_map_editor/observation_window_01.vtf"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "observation_room.png"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "room_floor", "engine_path": "materials/tile/observation_tilefloor003a.vmt"},
+        {"id": "room_ceiling", "engine_path": "materials/tile/observation_tileceiling001a.vmt"},
+        {"id": "room_wall", "engine_path": "materials/concrete/observationwall_001b.vmt"},
+        {"id": "nodraw", "engine_path": "materials/tools/toolsnodraw.vmt"},
+        {"id": "invisible", "engine_path": "materials/tools/toolsinvisible.vmt"}
+      ]
+    }
+  ],
+  "palette": {
+    "window.standard": {"group": "architecture", "index": 4}
+  },
+  "items": ["window/item.json", "extent/item.json"]
+}

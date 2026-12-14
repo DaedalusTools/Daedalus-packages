@@ -1,0 +1,66 @@
+{
+  "id": "splat",
+  "label": "Gel",
+  "authors": ["BEE2 contributors", "Carl Kenner", "Valve"],
+  "description": "Applies gel to a surface: Repulsion Gel makes it bouncy, Propulsion Gel boosts running speed, and Conversion Gel allows portals. Cleansing Gel washes other gels away.",
+  "infoURL": "",
+  "partner_relationship": "CONNECTION_PAINT_DROPPER",
+  "variants": ["bounce", "speed", "portal", "water"],
+  "properties": [
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true},
+    {"id": "PaintType", "label": "Gel type", "type": "choice", "default": "bounce", "choices": ["bounce", "speed", "portal", "erase"]},
+    {"id": "PaintExportType", "label": "Engine gel type", "type": "integer", "default": 0, "minimum": 0, "maximum": 4},
+    {"id": "PaintFlowType", "label": "Gel flow", "type": "choice", "default": "medium", "choices": ["light", "medium", "heavy", "drip", "bomb"]},
+    {"id": "DropperEnabled", "label": "Dropper enabled", "type": "boolean", "default": true},
+    {"id": "AllowStreak", "label": "Allow streaks", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan paint::property_menu(const editor::PropertyMenuInput &in)",
+    "relationship": "editor::RelationshipPlan paint::relationship(const editor::RelationshipInput &in)",
+    "grid_placement": "editor::GridPlan paint::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan paint::splat_occupancy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan paint::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan paint::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan paint::removing(const editor::RelatedInput &in)",
+    "placement_trace": "editor::TraceRequest paint::placement_trace(const editor::TraceInput &in)",
+    "property_changed": "editor::EditPlan paint::property_changed(const editor::PropertyInput &in)",
+    "changed_pose": "editor::EditPlan paint::changed_pose(const editor::PoseChangeInput &in)",
+    "connection_changed": "editor::EditPlan paint::connection_changed(const editor::ConnectionInput &in)",
+    "validation": "editor::ValidationPlan paint::validate(const editor::ValidationInput &in)",
+    "terrain_queries": "editor::TerrainQueries paint::terrain_queries(const editor::RelatedInput &in)",
+    "scene": "editor::ScenePlan paint::scene(const editor::ModelInput &in)",
+    "definition": "editor::Definition paint::splat_definition(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan paint::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void paint::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan paint::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_PAINT_SPLAT"]
+  },
+  "scripts": ["definition.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_paint_splat_blue_mdl", "file": "models/props_map_editor/paint_splatter_blue.mdl", "preview_selection": "paint.splat:prev_sel_paint_splat_blue_3ds"},
+        {"id": "prev_paint_splat_orange_mdl", "file": "models/props_map_editor/paint_splatter_orange.mdl", "preview_selection": "paint.splat:prev_sel_paint_splat_orange_3ds"},
+        {"id": "prev_paint_splat_water_mdl", "file": "models/props_map_editor/paint_splatter_water.mdl", "preview_selection": "paint.splat:prev_sel_paint_splat_water_3ds"},
+        {"id": "prev_paint_splat_white_mdl", "file": "models/props_map_editor/paint_splatter_white.mdl", "preview_selection": "paint.splat:prev_sel_paint_splat_white_3ds"},
+        {"id": "prev_sel_paint_splat_blue_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds"},
+        {"id": "prev_sel_paint_splat_orange_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds"},
+        {"id": "prev_sel_paint_splat_water_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds"},
+        {"id": "prev_sel_paint_splat_white_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_splatter_grey.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "bounce_icon", "file": "paintsplat_bounce.png"},
+        {"id": "speed_icon", "file": "paintsplat_speed.png"},
+        {"id": "portal_icon", "file": "paintsplat_portal.png"},
+        {"id": "water_icon", "file": "paintsplat_water.png"}
+      ]
+    }
+  ]
+}

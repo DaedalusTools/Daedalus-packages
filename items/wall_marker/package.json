@@ -1,0 +1,26 @@
+{
+  "id": "wall_marker",
+  "role": "items",
+  "dependencies": [],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_ghost_grid_vmt", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_grid.vmt", "source_path": "materials/BEE2/models/props_map_editor/ghost_grid.vmt"},
+        {"id": "prev_mats_mdl_ghost_grid_vtf", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_grid.vtf", "source_path": "materials/bee2/models/props_map_editor/ghost_grid.vtf"},
+        {"id": "prev_mats_mdl_ghost_gridb_vmt", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_gridb.vmt", "source_path": "materials/BEE2/models/props_map_editor/ghost_gridb.vmt"},
+        {"id": "prev_mats_mdl_ghost_gridb_vtf", "file": "packages/core/resources/materials/BEE2/models/props_map_editor/ghost_gridb.vtf", "source_path": "materials/bee2/models/props_map_editor/ghost_gridb.vtf"},
+        {"id": "prev_mats_mdl_ghost_items_vmt", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/ghost_items.vmt", "source_path": "materials/BEE2/models/props_map_editor/ghost_items.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "editor_mdl", "file": "packages/blocks/resources/models/props_map_editor/BEE2/logic/blocks/tile_wall_special.mdl", "engine_path": "models/props_map_editor/bee2/logic/blocks/tile_wall_special.mdl", "preview_selection": "wall_marker:selection_model"},
+        {"id": "selection_model", "file": "packages/blocks/resources/models/puzzlemaker/selection_bee2/logic/blocks/tile_wall_special.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/blocks/tile_wall_special.3ds"}
+      ]
+    }
+  ],
+  "palette": {
+    "marker.standard": {"group": "decoration", "index": 0}
+  },
+  "items": ["marker/item.json"]
+}

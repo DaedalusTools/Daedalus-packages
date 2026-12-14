@@ -1,0 +1,30 @@
+{
+  "id": "example_item",
+  "label": "Example item",
+  "authors": [],
+  "description": "",
+  "infoURL": "",
+  "variants": ["standard"],
+  "properties": [],
+  "durable_fields": [],
+  "scripts": [
+    "definition.as",
+    "lifecycle.as",
+    "presentation.as",
+    "export.as"
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition example_item::definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan example_item::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest example_item::placement_trace(const editor::TraceInput &in)",
+    "scene": "editor::ScenePlan example_item::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan example_item::export_plan(const editor::ExportInput &in)"
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "icon.png"}
+      ]
+    }
+  ]
+}

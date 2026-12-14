@@ -1,0 +1,96 @@
+{
+  "id": "cube",
+  "label": "Cube",
+  "authors": ["Carl Kenner", "Valve"],
+  "description": "Various types of cubes. All cubes will be replaced by the Cube Dropper when destroyed.\n\n* Companion Cubes have hearts on the side.\n* Reflector cubes redirect lasers.\n* Edgeless Safety cubes are big spheres.\n* Franken-turrets hop around when rightside up.\n\n* Place Propulsion or Repulsion Gel splats on top of Cubes or Droppers to make them spawn already painted with that color.  \n  Repulsion Gel will be applied as it leaves the dropper.\n  The splatter is removed automatically, place a second to also paint the surface.\n  Splats on the dropper are prioritised over the cube. A Cleansing Gel splat can be used on the ceiling to get a non-painted cube to drop onto a gelled floor.\n* Set the `Timer Delay` on a dropperless Cube and Dropper to the same value to link them together.  \n  The cube will then respawn from the dropper.\n  This is useful to precisely position cubes, or respawn at a more convenient location.  \n  Infinite and a delay of 3 disable this behaviour.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube",
+  "partner_relationship": "CONNECTION_BOX_DROPPER",
+  "animation_cache_key": "cube",
+  "scene_modes": 8,
+  "scene_depends_on_view": true,
+  "variants": ["weighted", "companion", "reflection", "sphere", "franken"],
+  "properties": [
+    {"id": "CubeType", "label": "Cube type", "type": "choice", "default": "weighted", "choices": ["weighted", "companion", "reflection", "sphere", "franken"]},
+    {"id": "DropperEnabled", "label": "Dropper enabled", "type": "boolean", "default": true},
+    {"id": "AutoDrop", "label": "Auto drop", "type": "boolean", "default": true},
+    {"id": "AutoRespawn", "label": "Auto respawn", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "scripts": ["standalone_export.as", "presentation.as"],
+  "entrypoints": {
+    "enabled": "editor::BooleanResult cube_package::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan cube_package::set_enabled(const editor::EnablementInput &in)",
+    "definition": "editor::Definition cube::definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan cube_package::property_menu(const editor::PropertyMenuInput &in)",
+    "relationship": "editor::RelationshipPlan cube_package::relationship(const editor::RelationshipInput &in)",
+    "property_changed": "editor::EditPlan cube_package::property_changed(const editor::PropertyInput &in)",
+    "standalone_entities": "void cube::build_standalone(EntityBuilder@, const string &in, const string &in, const PlacementFrame &in)",
+    "export_plan": "editor::ExportPlan cube::export_plan(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities cube::standalone_plan(const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan cube_package::features(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan cube::scene(const editor::ModelInput &in)",
+    "animation": "editor::AnimationPlan cube::animation(const editor::AnimationInput &in)",
+    "animation_completed": "editor::BooleanResult cube::animation_completed(const editor::AnimationCompletion &in)",
+    "handles": "editor::HandlePlan cube::handles(const editor::HandleInput &in)",
+    "validation": "editor::ValidationPlan cube::validate(const editor::ValidationInput &in)",
+    "placed": "editor::EditPlan cube_package::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan cube_package::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan cube_package::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan cube_package::changed_pose(const editor::PoseChangeInput &in)",
+    "placement_trace": "editor::TraceRequest cube_package::placement_trace(const editor::TraceInput &in)",
+    "continuation": "editor::ContinuationPlan cube_package::continuation(const editor::RelatedInput &in)",
+    "obstruction_queries": "editor::ProbePlan cube_package::obstruction_queries(const editor::ProbeInput &in)",
+    "refresh": "editor::EditPlan cube_package::refresh(const editor::RefreshInput &in)",
+    "occupancy": "editor::OccupancyPlan cube::occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan cube_package::grid_placement(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_CUBE"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_npcs_turret_turret_casing_vmt", "file": "materials/models/npcs/turret/turret_casing.vmt"},
+        {"id": "prev_mats_mdl_npcs_turret_turret_casing_vtf", "file": "materials/models/npcs/turret/turret_casing.vtf"},
+        {"id": "prev_mats_mdl_npcs_turret_turret_eye_vmt", "file": "materials/models/npcs/turret/turret_eye.vmt"},
+        {"id": "prev_mats_mdl_npcs_turret_turret_eye_vtf", "file": "materials/models/npcs/turret/turret_eye.vtf"},
+        {"id": "prev_mats_mdl_comp_cube_vmt", "file": "materials/models/props_map_editor/companion_cube.vmt"},
+        {"id": "prev_mats_mdl_comp_cube_vtf", "file": "materials/models/props_map_editor/companion_cube.vtf"},
+        {"id": "prev_mats_mdl_edgeless_saftey_cube_vmt", "file": "materials/models/props_map_editor/edgeless_saftey_cube.vmt"},
+        {"id": "prev_mats_mdl_edgeless_saftey_cube_vtf", "file": "materials/models/props_map_editor/edgeless_saftey_cube.vtf"},
+        {"id": "prev_mats_mdl_refl_cube_vmt", "file": "materials/models/props_map_editor/reflection_cube.vmt"},
+        {"id": "prev_mats_mdl_refl_cube_vtf", "file": "materials/models/props_map_editor/reflection_cube.vtf"},
+        {"id": "prev_mats_cuberedirection_png", "file": "materials/puzzlemaker/cuberedirection.png"},
+        {"id": "prev_comp_cube_falling_mdl", "file": "models/props_map_editor/companion_cube_falling.mdl", "preview_selection": "cube.cube:prev_sel_comp_cube_falling_3ds"},
+        {"id": "prev_cube_falling_mdl", "file": "models/props_map_editor/cube_falling.mdl", "preview_selection": "cube.cube:prev_sel_cube_falling_3ds"},
+        {"id": "prev_cubecompanion_mdl", "file": "models/props_map_editor/cubecompanion.mdl", "preview_selection": "cube.cube:prev_sel_cubecompanion_3ds"},
+        {"id": "prev_cubelaser_mdl", "file": "models/props_map_editor/cubelaser.mdl", "preview_selection": "cube.cube:prev_sel_cubelaser_3ds"},
+        {"id": "prev_cubesphere_mdl", "file": "models/props_map_editor/cubesphere.mdl", "preview_selection": "cube.cube:prev_sel_cubesphere_3ds"},
+        {"id": "prev_cubesphere_falling_mdl", "file": "models/props_map_editor/cubesphere_falling.mdl", "preview_selection": "cube.cube:prev_sel_cubesphere_falling_3ds"},
+        {"id": "prev_frankenturret_mdl", "file": "models/props_map_editor/frankenturret.mdl", "preview_selection": "cube.cube:prev_sel_frankenturret_3ds"},
+        {"id": "prev_frankenturret_falling_mdl", "file": "models/props_map_editor/frankenturret_falling.mdl", "preview_selection": "cube.cube:prev_sel_frankenturret_falling_3ds"},
+        {"id": "prev_laser_cube_falling_mdl", "file": "models/props_map_editor/laser_cube_falling.mdl", "preview_selection": "cube.cube:prev_sel_laser_cube_falling_3ds"},
+        {"id": "prev_sel_comp_cube_falling_3ds", "file": "models/puzzlemaker/selection_companion_cube_falling.3ds"},
+        {"id": "prev_sel_cube_falling_3ds", "file": "models/puzzlemaker/selection_cube_falling.3ds"},
+        {"id": "prev_sel_cubecompanion_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/cube_companion.3ds"},
+        {"id": "prev_sel_cubelaser_3ds", "file": "packages/tuleby/cube_bomb/resources/models/puzzlemaker/selection_bee2/clean/bomb_cube_03.3ds"},
+        {"id": "prev_sel_cubesphere_3ds", "file": "packages/styles/overgrown/resources/models/puzzlemaker/selection_bee2/over/cubesphere.3ds"},
+        {"id": "prev_sel_cubesphere_falling_3ds", "file": "models/puzzlemaker/selection_cubesphere_falling.3ds"},
+        {"id": "prev_sel_frankenturret_3ds", "file": "packages/styles/oldAp/resources/models/puzzlemaker/selection_bee2/retro/cube.3ds"},
+        {"id": "prev_sel_frankenturret_falling_3ds", "file": "models/puzzlemaker/selection_frankenturret_falling.3ds"},
+        {"id": "prev_sel_laser_cube_falling_3ds", "file": "models/puzzlemaker/selection_laser_cube_falling.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "weighted_icon", "file": "cube.png"},
+        {"id": "companion_icon", "file": "companion_cube.png"},
+        {"id": "reflection_icon", "file": "reflection_cube.png"},
+        {"id": "sphere_icon", "file": "edgeless_safety_cube.png"},
+        {"id": "franken_icon", "file": "frankenturret.png"}
+      ]
+    }
+  ]
+}

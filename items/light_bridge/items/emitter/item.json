@@ -1,0 +1,96 @@
+{
+  "id": "emitter",
+  "label": "Light bridge",
+  "authors": ["Valve"],
+  "description": "A emitter that produces a continuous field of light.\n\n* Objects will not pass through.\n* Turrets are unable to see through the bridge.\n* It is transparent to Portal Gun fire and Discouragement Beams.\n* *Gel* can be placed on the surface.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Light_Bridge",
+  "variants": ["standard"],
+  "scene_modes": 8,
+  "scene_uses_current_item": false,
+  "scene_depends_on_view": true,
+  "scripts": ["definition.as", "editing.as", "occupancy.as", "presentation.as", "export.as"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connection count", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true}
+  ],
+  "resources": [
+    {
+      "sounds": [
+        {"id": "bridge_glow_sound", "engine_path": "sound/vfx/bridge_glow_lp_01.wav"},
+        {"id": "null_sound", "engine_path": "sound/common/null.wav"},
+        {"id": "bridge_outro_sound", "engine_path": "sound/music/ctc_lbout.wav"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "visual_effect_sounds", "engine_path": "scripts/game_sounds_vfx.txt"},
+        {"id": "music_sounds", "engine_path": "scripts/game_sounds_music.txt"},
+        {"id": "music_dlc2_sounds", "engine_path": "scripts/game_sounds_music_dlc2.txt"}
+      ]
+    },
+    {
+      "particles": [
+        {"id": "projected_wall_particles", "engine_path": "particles/projected_wall.pcf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "wall_emitter_material", "engine_path": "materials/models/props/wall_emitter01.vmt"},
+        {"id": "wall_emitter_texture", "engine_path": "materials/models/props/wall_emitter01.vtf"},
+        {"id": "wall_emitter_destroyed_material", "engine_path": "materials/models/props/wall_emitter01_destroyed.vmt"},
+        {"id": "wall_emitter_destroyed_texture", "engine_path": "materials/models/props/wall_emitter01_destroyed.vtf"},
+        {"id": "glow_material", "engine_path": "materials/particle/particle_glow_05_add_15ob.vmt"},
+        {"id": "glow_texture", "engine_path": "materials/particle/particle_glow_05.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "wall_emitter_model", "engine_path": "models/props/wall_emitter.mdl"},
+        {"id": "wall_emitter_vertices", "engine_path": "models/props/wall_emitter.vvd"},
+        {"id": "wall_emitter_mesh", "engine_path": "models/props/wall_emitter.dx90.vtx"},
+        {"id": "wall_emitter_legacy_mesh", "engine_path": "models/props/wall_emitter.vtx"},
+        {"id": "wall_emitter_physics", "engine_path": "models/props/wall_emitter.phy"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "light_bridge.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "body", "file": "packages/valve/test_elements/resources/instances/clean/items/bridge.vmf"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_bridge_mdl", "file": "models/props_map_editor/bridge.mdl", "preview_selection": "light_bridge.emitter:prev_sel_bridge_3ds"},
+        {"id": "prev_sel_bridge_3ds", "file": "models/puzzlemaker/selection_bridge.3ds"}
+      ]
+    }
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan light_bridge::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition light_bridge::definition(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan light_bridge::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest light_bridge::placement_trace(const editor::TraceInput &in)",
+    "validation": "editor::ValidationPlan light_bridge::validation(const editor::ValidationInput &in)",
+    "grid_placement": "editor::GridPlan light_bridge::grid_placement(const editor::ItemInput &in)",
+    "occupancy_queries": "editor::ProjectionQueries light_bridge::occupancy_queries(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan light_bridge::occupancy(const editor::OccupancyInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan light_bridge::surface_registration(const editor::ItemInput &in)",
+    "surface_probe_queries": "editor::ProjectionQueries light_bridge::surface_probe_queries(const editor::SurfaceProbeInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan light_bridge::surface_probe(const editor::SurfaceProbeInput &in)",
+    "scene_queries": "editor::SceneQueries light_bridge::scene_queries(const editor::ItemInput &in)",
+    "scene_parameters": "light_bridge::SceneInput light_bridge::scene_parameters(const light_bridge::SceneViewInput &in)",
+    "scene": "editor::ScenePlan light_bridge::scene(const light_bridge::SceneInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries light_bridge::profile_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan light_bridge::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void light_bridge::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void light_bridge::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan light_bridge::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_LIGHT_BRIDGE"]
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "id": "square_light",
+  "role": "items",
+  "dependencies": [],
+  "palette": {
+    "light.warm": {"group": "lighting", "index": 6},
+    "light.neutral": {"group": "lighting", "index": 7},
+    "light.cool": {"group": "lighting", "index": 8}
+  },
+  "items": ["light/item.json"]
+}

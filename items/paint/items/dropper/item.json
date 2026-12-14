@@ -1,0 +1,67 @@
+{
+  "id": "dropper",
+  "label": "Gel Dropper",
+  "authors": ["BEE2 contributors", "Carl Kenner", "Valve"],
+  "description": "Dispenses the selected gel onto surfaces and objects. Use connections to control the flow.",
+  "infoURL": "",
+  "partner_relationship": "CONNECTION_PAINT_DROPPER",
+  "scene_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["dropper"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": true},
+    {"id": "PaintType", "label": "Gel type", "type": "choice", "default": "reflection", "choices": ["bounce", "speed", "portal", "erase", "reflection"]},
+    {"id": "PaintExportType", "label": "Engine gel type", "type": "integer", "default": 1, "minimum": 0, "maximum": 4},
+    {"id": "PaintFlowType", "label": "Gel flow", "type": "choice", "default": "medium", "choices": ["light", "medium", "heavy", "drip", "bomb"]},
+    {"id": "DropperEnabled", "label": "Dropper enabled", "type": "boolean", "default": true},
+    {"id": "AllowStreak", "label": "Allow streaks", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan paint::property_menu(const editor::PropertyMenuInput &in)",
+    "relationship": "editor::RelationshipPlan paint::relationship(const editor::RelationshipInput &in)",
+    "grid_placement": "editor::GridPlan paint::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan paint::dropper_occupancy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan paint::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan paint::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan paint::removing(const editor::RelatedInput &in)",
+    "placement_trace": "editor::TraceRequest paint::placement_trace(const editor::TraceInput &in)",
+    "property_changed": "editor::EditPlan paint::property_changed(const editor::PropertyInput &in)",
+    "changed_pose": "editor::EditPlan paint::changed_pose(const editor::PoseChangeInput &in)",
+    "connection_changed": "editor::EditPlan paint::connection_changed(const editor::ConnectionInput &in)",
+    "validation": "editor::ValidationPlan paint::validate(const editor::ValidationInput &in)",
+    "terrain_queries": "editor::TerrainQueries paint::terrain_queries(const editor::RelatedInput &in)",
+    "obstruction_queries": "editor::ProbePlan paint::obstruction_queries(const editor::ProbeInput &in)",
+    "refresh": "editor::EditPlan paint::refresh(const editor::RefreshInput &in)",
+    "scene_queries": "editor::SceneQueries paint::scene_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan paint::scene(const editor::ModelInput &in)",
+    "definition": "editor::Definition paint::dropper_definition(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan paint::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void paint::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void paint::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries paint::tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits paint::finish_tiles(const editor::FinalTileInput &in)",
+    "map_features": "editor::FeaturePlan paint::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_DROPPER_PAINT"]
+  },
+  "scripts": ["definition.as"],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_paint_drop_blue_mdl", "file": "models/props_map_editor/paint_dropper_editor_blue.mdl", "preview_selection": "paint.dropper:prev_sel_paint_drop_blue_3ds"},
+        {"id": "prev_paint_drop_orange_mdl", "file": "models/props_map_editor/paint_dropper_editor_orange.mdl", "preview_selection": "paint.dropper:prev_sel_paint_drop_orange_3ds"},
+        {"id": "prev_paint_drop_water_mdl", "file": "models/props_map_editor/paint_dropper_editor_water.mdl", "preview_selection": "paint.dropper:prev_sel_paint_drop_water_3ds"},
+        {"id": "prev_paint_drop_white_mdl", "file": "models/props_map_editor/paint_dropper_editor_white.mdl", "preview_selection": "paint.dropper:prev_sel_paint_drop_white_3ds"},
+        {"id": "prev_sel_paint_drop_blue_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds"},
+        {"id": "prev_sel_paint_drop_orange_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds"},
+        {"id": "prev_sel_paint_drop_water_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds"},
+        {"id": "prev_sel_paint_drop_white_3ds", "file": "packages/valve/test_elements/resources/models/puzzlemaker/selection_bee2/clean/paint_dropper_editor_grey.3ds"}
+      ]
+    }
+  ]
+}

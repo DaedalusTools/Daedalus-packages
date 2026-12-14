@@ -1,0 +1,64 @@
+{
+  "id": "dropper",
+  "label": "Cube dropper",
+  "authors": ["Carl Kenner", "Valve"],
+  "description": "Various types of cubes. All cubes will be replaced by the Cube Dropper when destroyed.\n\n* Companion Cubes have hearts on the side.\n* Reflector cubes redirect lasers.\n* Edgeless Safety cubes are big spheres.\n* Franken-turrets hop around when rightside up.\n\n* Place Propulsion or Repulsion Gel splats on top of Cubes or Droppers to make them spawn already painted with that color.  \n  Repulsion Gel will be applied as it leaves the dropper.\n  The splatter is removed automatically, place a second to also paint the surface.\n  Splats on the dropper are prioritised over the cube. A Cleansing Gel splat can be used on the ceiling to get a non-painted cube to drop onto a gelled floor.\n* Set the `Timer Delay` on a dropperless Cube and Dropper to the same value to link them together.  \n  The cube will then respawn from the dropper.\n  This is useful to precisely position cubes, or respawn at a more convenient location.  \n  Infinite and a delay of 3 disable this behaviour.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube",
+  "partner_relationship": "CONNECTION_BOX_DROPPER",
+  "scene_modes": 8,
+  "variants": ["standard"],
+  "properties": [
+    {"id": "CubeType", "label": "Cube type", "type": "choice", "default": "weighted", "choices": ["weighted", "companion", "reflection", "sphere", "franken"]},
+    {"id": "DropperEnabled", "label": "Dropper enabled", "type": "boolean", "default": true},
+    {"id": "AutoDrop", "label": "Auto drop", "type": "boolean", "default": false},
+    {"id": "AutoRespawn", "label": "Auto respawn", "type": "boolean", "default": false},
+    {"id": "ConnectionCount", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "ItemFallStraightDown", "type": "boolean", "default": true}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true},
+    {"id": "visible", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "enabled": "editor::BooleanResult cube_package::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan cube_package::set_enabled(const editor::EnablementInput &in)",
+    "definition": "editor::Definition dropper::definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan cube_package::property_menu(const editor::PropertyMenuInput &in)",
+    "relationship": "editor::RelationshipPlan cube_package::relationship(const editor::RelationshipInput &in)",
+    "export_plan": "editor::ExportPlan dropper::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void dropper::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void cube_package::signal_ports(SignalBuilder@, const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests dropper::template_resources(const editor::ItemInput &in)",
+    "export_probes": "editor::SurfaceProbes dropper::surface_probes(const editor::ExportInput &in)",
+    "export_surface": "editor::SurfaceFinish cube_package::finish_surface(const editor::SurfaceFinishInput &in)",
+    "map_features": "editor::FeaturePlan cube_package::features(const editor::ItemInput &in)",
+    "property_changed": "editor::EditPlan cube_package::property_changed(const editor::PropertyInput &in)",
+    "scene": "editor::ScenePlan dropper::scene(const editor::ModelInput &in)",
+    "animation": "editor::AnimationPlan dropper::animation(const editor::AnimationInput &in)",
+    "animation_completed": "editor::BooleanResult dropper::animation_completed(const editor::AnimationCompletion &in)",
+    "validation": "editor::ValidationPlan dropper::validate(const dropper::ValidationInput &in)",
+    "indicator": "editor::IndicatorPlan dropper::indicator(const editor::IndicatorInput &in)",
+    "placed": "editor::EditPlan cube_package::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan cube_package::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan cube_package::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan cube_package::changed_pose(const editor::PoseChangeInput &in)",
+    "placement_trace": "editor::TraceRequest cube_package::placement_trace(const editor::TraceInput &in)",
+    "connection_changed": "editor::EditPlan cube_package::connection_changed(const editor::ConnectionInput &in)",
+    "validation_stored": "editor::EditPlan cube_package::validation_stored(const editor::StoredValidationInput &in)",
+    "occupancy": "editor::OccupancyPlan dropper::occupancy(const editor::ItemInput &in)",
+    "reservation_available": "editor::BooleanResult dropper::reservation_available(const editor::ReservationInput &in)",
+    "grid_placement": "editor::GridPlan cube_package::grid_placement(const editor::ItemInput &in)"
+  },
+  "scripts": ["presentation.as"],
+  "peti_import": {
+    "types": ["ITEM_DROPPER_CUBE"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_dropper_mdl", "file": "models/props_map_editor/dropper.mdl", "preview_selection": "cube.dropper:prev_sel_dropper_3ds"},
+        {"id": "prev_sel_dropper_3ds", "file": "models/puzzlemaker/selection_dropper.3ds"}
+      ]
+    }
+  ]
+}

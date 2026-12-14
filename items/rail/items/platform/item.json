@@ -1,0 +1,75 @@
+{
+  "id": "platform",
+  "label": "Track Platform",
+  "authors": ["Valve"],
+  "description": "A platform that moves along a track. It can either move back and forth when enabled or change from one side to another when turned on or off.\n\n* The Auto Drop option enables or disables player detection. If enabled the platform will only move when players stand on the platform.\n* If connections are attached, they must be all active first before the platform will function.\n* Cube Type allows using Portalable or non-Portalable surfaces on the top of the platform. Sphere and Franken should not be used.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Track_Platform",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["glass", "black", "white"],
+  "properties": [
+    {"id": "SurfaceType", "label": "Platform surface", "type": "choice", "default": "glass", "choices": ["glass", "black", "white"]},
+    {"id": "Oscillate", "label": "Oscillate", "type": "boolean", "default": true},
+    {"id": "StartActive", "label": "Start active", "type": "boolean", "default": true},
+    {"id": "AutoDrop", "label": "Automatic movement", "type": "boolean", "default": false},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "TravelDistance", "label": "Travel distance", "type": "number", "default": 0},
+    {"id": "TravelDirection", "label": "Travel direction", "type": "string", "default": "0 0 0"},
+    {"id": "StartingPosition", "label": "Starting position", "type": "number", "default": 0},
+    {"id": "Speed", "label": "Speed", "type": "number", "default": 100}
+  ],
+  "durable_fields": [
+    {"id": "ExtentOffset0", "type": "integer", "default": 0},
+    {"id": "ExtentOffset1", "type": "integer", "default": 0},
+    {"id": "ExtentOffset2", "type": "integer", "default": 0},
+    {"id": "ExtentOffset3", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan rail::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition rail::definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan rail::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan rail::related_policy(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan rail::placed(const editor::PlacementInput &in)",
+    "removing": "editor::EditPlan rail::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan rail::changed_pose(const editor::PoseChangeInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries rail::movement_queries(const editor::MovementInput &in)",
+    "validation": "editor::ValidationPlan rail::validation(const editor::ValidationInput &in)",
+    "occupancy": "editor::OccupancyPlan rail::occupancy(const editor::OccupancyInput &in)",
+    "grid_placement": "editor::GridPlan rail::grid_placement(const editor::ItemInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan rail::surface_registration(const editor::ItemInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan rail::surface_probe(const editor::SurfaceProbeInput &in)",
+    "endpoint_group_queries": "editor::EndpointGroupQueries rail::endpoint_group_queries(const editor::EndpointGroupInput &in)",
+    "endpoint_groups": "editor::EndpointGroupPlan rail::endpoint_groups(const editor::EndpointGroupInput &in)",
+    "scene_queries": "editor::SceneQueries rail::scene_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan rail::scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests rail::templates(const editor::ItemInput &in)",
+    "export_spatial_queries": "editor::SpatialQueries rail::spatial_queries(const editor::ExportInput &in)",
+    "export_terrain_queries": "editor::TerrainCellQueries rail::terrain_queries(const editor::ExportInput &in)",
+    "export_plan": "editor::ExportPlan rail::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void rail::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void rail::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan rail::features(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_RAIL_PLATFORM"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_arm_motion_plat_mdl", "file": "models/props_map_editor/arm_motionplatform.mdl", "preview_selection": "rail.platform:prev_sel_arm_motion_plat_3ds"},
+        {"id": "prev_arm_motion_plat_rail_mdl", "file": "models/props_map_editor/arm_motionplatform_rail.mdl", "preview_selection": "rail.platform:prev_sel_arm_motion_plat_rail_3ds"},
+        {"id": "prev_arm_motion_plat_rail_inwater_mdl", "file": "models/props_map_editor/arm_motionplatform_rail_inwater.mdl", "preview_selection": "rail.platform:prev_sel_arm_motion_plat_rail_inwater_3ds"},
+        {"id": "prev_sel_arm_motion_plat_3ds", "file": "packages/valve/geometry/resources/models/puzzlemaker/selection_BEE2/clean/track_plat_panel_black.3ds"},
+        {"id": "prev_sel_arm_motion_plat_rail_3ds", "file": "models/puzzlemaker/selection_arm_motionplatform_rail.3ds"},
+        {"id": "prev_sel_arm_motion_plat_rail_inwater_3ds", "file": "models/puzzlemaker/selection_arm_motionplatform_rail_inwater.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "icon.png"}
+      ]
+    }
+  ]
+}

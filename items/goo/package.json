@@ -1,0 +1,12 @@
+{
+  "id": "goo",
+  "role": "items",
+  "visual_effects": [
+    {"id": "shader", "label": "Goo shader", "default": true}
+  ],
+  "dependencies": [],
+  "palette": {
+    "goo.standard": {"group": "hazards", "index": 2}
+  },
+  "items": ["goo/item.json"]
+}

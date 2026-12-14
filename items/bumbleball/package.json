@@ -1,0 +1,10 @@
+{
+  "id": "bumbleball",
+  "role": "items",
+  "dependencies": ["cube"],
+  "exports": [],
+  "palette": {
+    "bumbleball.standard": {"group": "cubes", "index": 5}
+  },
+  "items": ["bumbleball/item.json"]
+}

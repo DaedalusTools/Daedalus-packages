@@ -1,0 +1,39 @@
+versioninfo
+{
+    "editorversion" "400"
+    "editorbuild" "7552"
+    "mapversion" "1"
+    "formatversion" "100"
+    "prefab" "0"
+}
+world
+{
+    "id" "1"
+    "classname" "worldspawn"
+}
+entity
+{
+    "id" "2"
+    "classname" "light"
+    "targetname" "light"
+    "_constant_attn" "0"
+    "_distance" "0"
+    "_fifty_percent_distance" "48"
+    "_hardfalloff" "0"
+    "_light" "255 106 106 150"
+    "_lightHDR" "-1 -1 -1 1"
+    "_lightscaleHDR" "1"
+    "_linear_attn" "0"
+    "_quadratic_attn" "1"
+    "_zero_percent_distance" "96"
+    "spawnflags" "$start_disabled"
+    "style" "0"
+    "origin" "0 0 -40"
+}
+entity
+{
+    "id" "3"
+    "classname" "func_instance_parms"
+    "origin" "0 0 0"
+    "parm1" "$start_disabled boolean 0"
+}

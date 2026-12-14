@@ -1,0 +1,40 @@
+{
+  "id": "flip_flop",
+  "label": "Toggle Latch",
+  "authors": ["TeamSpen210"],
+  "description": "Toggles between on and off when the input switches ON. Set Start Enabled to control the initial state.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "StartEnabled", "label": "Start enabled", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition flip_flop::definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan flip_flop::property_menu(const editor::PropertyMenuInput &in)",
+    "export_plan": "editor::ExportPlan flip_flop::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void flip_flop::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void flip_flop::export_signals(SignalBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "flip_flop.png"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "palette_texture", "file": "packages/logic/resources/materials/models/props_map_editor/palette/logic/flip_flop.vtf", "engine_path": "materials/models/props_map_editor/palette/logic/flip_flop.vtf"},
+        {"id": "editor_material", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/flip_flop.vmt", "engine_path": "materials/BEE2/models/props_map_editor/logic/flip_flop.vmt"},
+        {"id": "editor_texture", "file": "packages/logic/resources/materials/BEE2/models/props_map_editor/logic/flip_flop.vtf", "engine_path": "materials/BEE2/models/props_map_editor/logic/flip_flop.vtf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "editor_model", "file": "packages/logic/resources/models/props_map_editor/bee2/logic/voxel_flip_flop.mdl", "engine_path": "models/props_map_editor/bee2/logic/voxel_flip_flop.mdl", "preview_selection": "flip_flop.flip_flop:selection_model"},
+        {"id": "selection_model", "file": "packages/logic/resources/models/puzzlemaker/selection_bee2/logic/voxel_flip_flop.3ds", "engine_path": "models/puzzlemaker/selection_bee2/logic/voxel_flip_flop.3ds"}
+      ]
+    }
+  ]
+}

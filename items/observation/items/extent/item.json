@@ -1,0 +1,25 @@
+{
+  "id": "extent",
+  "label": "Observation room extent",
+  "partner_relationship": "CONNECTION_OBSERVATION_TO_EXTENT",
+  "durable_fields": [
+    {"id": "ExtentSlot", "type": "integer", "default": 0},
+    {"id": "Owner", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition observation::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan observation::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan observation::extent_related_policy(const editor::ItemInput &in)",
+    "connection_changed": "editor::EditPlan observation::extent_connection_changed(const editor::ConnectionInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries observation::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan observation::movement(const editor::MovementInput &in)",
+    "movement_plane_queries": "editor::ColumnRayQueries observation::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "movement_planes": "editor::MovementPlanes observation::movement_planes(const editor::MovementPlanesInput &in)",
+    "changed_pose": "editor::EditPlan observation::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "occupancy": "editor::OccupancyPlan observation::extent_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan observation::extent_grid(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan observation::extent_scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan observation::extent_export(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities observation::extent_points(const editor::ExportInput &in)"
+  }
+}

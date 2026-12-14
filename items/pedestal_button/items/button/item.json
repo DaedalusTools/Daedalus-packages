@@ -1,0 +1,61 @@
+{
+  "id": "button",
+  "label": "Pedestal button",
+  "authors": ["Carl Kenner", "Valve"],
+  "description": "A small button on a stand that can be pushed by the player. It is active for a configurable time, or indefinitely active once pushed.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Button#Pedestal_Button",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "TimerDelay", "label": "Timer", "type": "integer", "default": 0, "minimum": 0, "maximum": 30},
+    {"id": "TimerSound", "label": "Timer sound", "type": "boolean", "default": false}
+  ],
+  "resources": [
+    {
+      "materials": [
+        {"id": "base_plastic", "engine_path": "materials/PLASTIC/PLASTICWALL004A.vmt"},
+        {"id": "base_metal", "engine_path": "materials/METAL/BLACK_WALL_METAL_002B.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "button_runtime_model", "engine_path": "models/props/switch001.mdl"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "icon.png"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_pedestal_button_vmt", "file": "materials/models/props_map_editor/pedestal_button.vmt"},
+        {"id": "prev_mats_mdl_pedestal_button_vtf", "file": "materials/models/props_map_editor/pedestal_button.vtf"},
+        {"id": "prev_switch_mdl", "file": "models/props_map_editor/switch.mdl", "preview_selection": "pedestal_button.button:prev_sel_switch_3ds"},
+        {"id": "prev_sel_switch_3ds", "file": "models/puzzlemaker/selection_switch.3ds"}
+      ]
+    }
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition pedestal_button::definition(const editor::ItemInput &in)",
+    "property_menu": "editor::PropertyMenuPlan pedestal_button::property_menu(const editor::PropertyMenuInput &in)",
+    "property_changed": "editor::EditPlan pedestal_button::property_changed(const editor::PropertyInput &in)",
+    "placed": "editor::EditPlan pedestal_button::placed(const editor::PlacementInput &in)",
+    "placement_trace": "editor::TraceRequest pedestal_button::placement_trace(const editor::TraceInput &in)",
+    "grid_placement": "editor::GridPlan pedestal_button::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan pedestal_button::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan pedestal_button::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan pedestal_button::scene(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan pedestal_button::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void pedestal_button::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_locking_entities": "void pedestal_button::export_locking_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void pedestal_button::export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "map_features": "editor::FeaturePlan pedestal_button::features(const editor::ItemInput &in)",
+    "appearance": "string pedestal_button::appearance_at(double, double, double)",
+    "body_entities": "void pedestal_button::build_body(EntityBuilder@, const string &in, const PlacementFrame &in, int, bool, bool)",
+    "signal_ports": "void pedestal_button::signal_ports(SignalBuilder@, const string &in, bool)"
+  },
+  "scripts": ["definition.as", "lifecycle.as", "presentation.as", "properties.as", "body_export.as", "export.as"],
+  "peti_import": {
+    "types": ["ITEM_BUTTON_PEDESTAL"]
+  }
+}

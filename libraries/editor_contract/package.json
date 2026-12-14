@@ -1,0 +1,62 @@
+{
+  "id": "editor_contract",
+  "role": "library",
+  "api": "api.as",
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_handle_vmt", "file": "materials/models/handles_map_editor/handles.vmt"},
+        {"id": "prev_mats_mdl_handle_vtf", "file": "materials/models/handles_map_editor/handles.vtf"},
+        {"id": "prev_mats_mdl_error_state_alert_vmt", "file": "materials/models/props_map_editor/error_state_alert.vmt"},
+        {"id": "prev_mats_mdl_error_state_alert_vtf", "file": "materials/models/props_map_editor/error_state_alert.vtf"},
+        {"id": "prev_mats_mdl_ghost_items_vmt", "file": "materials/models/props_map_editor/ghost_items.vmt"},
+        {"id": "prev_mats_mdl_ghost_items_vtf", "file": "materials/models/props_map_editor/ghost_items.vtf"},
+        {"id": "prev_mats_mdl_ghost_lighting_common_vmt", "file": "materials/models/props_map_editor/ghost_lighting_common.vmt"},
+        {"id": "prev_mats_mdl_ghost_lightwarp_vtf", "file": "materials/models/props_map_editor/ghost_lightwarp.vtf"},
+        {"id": "prev_mats_mdl_glass_vmt", "file": "materials/models/props_map_editor/glass.vmt"},
+        {"id": "prev_mats_mdl_glass_vtf", "file": "materials/models/props_map_editor/glass.vtf"},
+        {"id": "prev_mats_mdl_heart_vmt", "file": "materials/models/props_map_editor/heart.vmt"},
+        {"id": "prev_mats_mdl_heart_vtf", "file": "materials/models/props_map_editor/heart.vtf"},
+        {"id": "prev_mats_mdl_item_lighting_common_vmt", "file": "materials/models/props_map_editor/item_lighting_common.vmt"},
+        {"id": "prev_mats_mdl_model_lightwarp_vtf", "file": "materials/models/props_map_editor/model_lightwarp.vtf"},
+        {"id": "prev_mats_grip_png_handle", "file": "materials/puzzlemaker/buttonweight.png", "source_path": "materials/puzzlemaker/editor_handle_grip.png"},
+        {"id": "prev_5way_handle_mdl", "file": "models/handles_map_editor/handle5way.mdl"},
+        {"id": "prev_6way_handle_mdl", "file": "models/handles_map_editor/handle6way.mdl"},
+        {"id": "prev_6waygrip_handle_mdl", "file": "models/handles_map_editor/handle6waygrip.mdl"},
+        {"id": "prev_grip_arrow_handle_mdl", "file": "models/handles_map_editor/handle_grip_arrow.mdl"},
+        {"id": "prev_grip_diamond_handle_mdl", "file": "models/handles_map_editor/handle_grip_diamond.mdl"},
+        {"id": "prev_grip_resize_handle_mdl", "file": "models/handles_map_editor/handle_grip_resize.mdl"},
+        {"id": "prev_grip_square_handle_mdl", "file": "models/handles_map_editor/handle_grip_square.mdl"},
+        {"id": "prev_grip_trianglesmall_handle_mdl", "file": "models/handles_map_editor/handle_grip_trianglesmall.mdl", "preview_selection": "editor_contract:prev_sel_grip_trianglesmall_handle_3ds"},
+        {"id": "prev_pos_4way_handle_mdl", "file": "models/handles_map_editor/handle_pos_4way.mdl"},
+        {"id": "prev_target_handle_mdl", "file": "models/handles_map_editor/handletarget.mdl", "preview_selection": "editor_contract:prev_sel_target_handle_3ds"},
+        {"id": "prev_rotation_handle_mdl", "file": "models/handles_map_editor/rotation.mdl"},
+        {"id": "prev_rotation45_handle_mdl", "file": "models/handles_map_editor/rotation45.mdl"},
+        {"id": "prev_rotationgrip_handle_mdl", "file": "models/handles_map_editor/rotationgrip.mdl"},
+        {"id": "prev_error_state_mdl", "file": "models/props_map_editor/error_state.mdl"},
+        {"id": "prev_heart_mdl", "file": "models/props_map_editor/heart.mdl"},
+        {"id": "prev_grip_resize_handle_3ds", "file": "models/puzzlemaker/handle_grip_resize.3ds"},
+        {"id": "prev_grip_sphere_handle_3ds", "file": "models/puzzlemaker/handle_grip_sphere.3ds"},
+        {"id": "prev_sel_5way_handle_3ds", "file": "models/puzzlemaker/selection_handle5way.3ds"},
+        {"id": "prev_sel_6way_handle_3ds", "file": "models/puzzlemaker/selection_handle6way.3ds"},
+        {"id": "prev_sel_6waygrip_handle_3ds", "file": "models/puzzlemaker/selection_handle6waygrip.3ds"},
+        {"id": "prev_sel_grip_arrow_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_arrow.3ds"},
+        {"id": "prev_sel_grip_diamond_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_diamond.3ds"},
+        {"id": "prev_sel_grip_resize_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_resize.3ds"},
+        {"id": "prev_sel_grip_sphere_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_sphere.3ds"},
+        {"id": "prev_sel_grip_square_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_square.3ds"},
+        {"id": "prev_sel_grip_trianglesmall_handle_3ds", "file": "models/puzzlemaker/selection_handle_grip_trianglesmall.3ds"},
+        {"id": "prev_sel_pos_4way_handle_3ds", "file": "models/puzzlemaker/selection_handle_pos_4way.3ds"},
+        {"id": "prev_sel_target_handle_3ds", "file": "models/puzzlemaker/selection_handletarget.3ds"},
+        {"id": "prev_sel_rotation_3ds", "file": "models/puzzlemaker/selection_rotation.3ds"},
+        {"id": "prev_sel_rotation45_3ds", "file": "models/puzzlemaker/selection_rotation45.3ds"},
+        {"id": "prev_sel_rotationgrip_3ds", "file": "models/puzzlemaker/selection_rotationgrip.3ds"}
+      ]
+    },
+    {
+      "data": [
+        {"id": "renderables", "file": "renderables.json"}
+      ]
+    }
+  ]
+}

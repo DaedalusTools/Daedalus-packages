@@ -1,0 +1,29 @@
+{
+  "id": "extent",
+  "label": "Barrier extent",
+  "authors": ["Valve"],
+  "description": "Thin walls made of glass or grating.\n\n* Glass only lets through Discouragement Beams.\n* Grating only blocks player movement, cubes and turrets(but not turret bullets).\n* If the 'Start Reversed' option is checked, the wall will be shifted to the inner pair of tiles instead of the outer pair.\n* This item accepts inputs to allow it to be connected to custom barrier items. It has no effect for others.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Glass",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "durable_fields": [
+    {"id": "ExtentSlot", "type": "integer", "default": 0},
+    {"id": "Owner", "type": "integer", "default": 0},
+    {"id": "byte10", "type": "integer", "default": 0}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition barrier::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan barrier::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan barrier::extent_related_policy(const editor::ItemInput &in)",
+    "connection_changed": "editor::EditPlan barrier::extent_connection_changed(const editor::ConnectionInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries barrier::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan barrier::movement(const editor::MovementInput &in)",
+    "movement_plane_queries": "editor::ColumnRayQueries barrier::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "movement_planes": "editor::MovementPlanes barrier::movement_planes(const editor::MovementPlanesInput &in)",
+    "changed_pose": "editor::EditPlan barrier::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "occupancy": "editor::OccupancyPlan barrier::extent_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan barrier::extent_grid_placement(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan barrier::extent_scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan barrier::extent_export(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities barrier::extent_points(const editor::ExportInput &in)"
+  }
+}

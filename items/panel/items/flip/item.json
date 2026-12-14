@@ -1,0 +1,43 @@
+{
+  "id": "flip",
+  "label": "Flip Panel",
+  "authors": ["Valve"],
+  "description": "A panel that can flip over to reverse the panel colour. If Start Reversed is enabled, the backside will be entirely black.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Flip_Panel",
+  "variants": ["standard"],
+  "properties": [
+    {"id": "StartReversed", "label": "Start reversed", "type": "boolean", "default": false},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan panel::property_menu(const editor::PropertyMenuInput &in)",
+    "removing": "editor::EditPlan panel::removal_edits(const editor::RelatedInput &in)",
+    "definition": "editor::Definition panel::flip_definition(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan panel::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan panel::flip_occupancy(const editor::OccupancyInput &in)",
+    "scene": "editor::ScenePlan panel::flip_scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan panel::flip_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void panel::flip_export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void panel::flip_export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_templates": "editor::ResourceRequests panel::panel_templates(const editor::ItemInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries panel::flip_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits panel::flip_finish_tiles(const editor::FinalTileInput &in)"
+  },
+  "instance_paths": ["instances/BEE2/clean/items/panel_flip.vmf"],
+  "peti_import": {
+    "types": ["ITEM_PANEL_FLIP"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_panel_flip_mdl", "file": "models/props_map_editor/panel_flip.mdl", "preview_selection": "panel.flip:prev_sel_panel_flip_3ds"},
+        {"id": "prev_sel_panel_flip_3ds", "file": "models/puzzlemaker/selection_panel_flip.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "flip_panel_icon", "file": "panel_flip.png"}
+      ]
+    }
+  ]
+}

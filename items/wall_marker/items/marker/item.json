@@ -1,0 +1,23 @@
+{
+  "id": "marker",
+  "label": "Wall Marker",
+  "authors": ["TeamSpen210"],
+  "description": "Alters the tile pattern. Only appears on surfaces with textures larger than 4x4.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "entrypoints": {
+    "definition": "editor::Definition wall_marker::definition(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan wall_marker::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void wall_marker::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries wall_marker::export_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits wall_marker::finish_tile_queries(const editor::FinalTileInput &in)"
+  },
+  "scripts": ["definition.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "special.png"}
+      ]
+    }
+  ]
+}

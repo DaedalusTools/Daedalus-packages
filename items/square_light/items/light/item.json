@@ -1,0 +1,48 @@
+{
+  "id": "light",
+  "label": "Square Light",
+  "authors": ["HMW"],
+  "description": "A 1/2 block sized light armature set into the wall, that spreads a brighter light than light strips.\n\n* Use the LightColor property to choose between warm, cold, or neutral lighting.\n* This occupies one wall cube inside the wall.",
+  "infoURL": "",
+  "variants": ["warm", "neutral", "cool"],
+  "properties": [
+    {"id": "LightColor", "label": "Light color", "type": "choice", "default": "warm", "choices": ["warm", "neutral", "cool"]}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan square_light::property_menu(const editor::PropertyMenuInput &in)",
+    "definition": "editor::Definition square_light::definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan square_light::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan square_light::occupancy(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan square_light::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan square_light::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void square_light::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "presentation.as", "export.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "warm_icon", "file": "square_light_warm.png"},
+        {"id": "neutral_icon", "file": "square_light_neutral.png"},
+        {"id": "cool_icon", "file": "square_light_cool.png"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "warm_instance", "file": "packages/hmw/resources/instances/clean/items/hmw/square_light_warm.vmf", "engine_path": "instances/BEE2/clean/items/hmw/square_light_warm.vmf"},
+        {"id": "neutral_instance", "file": "packages/hmw/resources/instances/clean/items/hmw/square_light_neutral.vmf", "engine_path": "instances/BEE2/clean/items/hmw/square_light_neutral.vmf"},
+        {"id": "cool_instance", "file": "packages/hmw/resources/instances/clean/items/hmw/square_light_cool.vmf", "engine_path": "instances/BEE2/clean/items/hmw/square_light_cool.vmf"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "warm_editor_model", "file": "packages/hmw/resources/models/props_map_editor/bee2/clean/lights/square_light_warm.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/square_light_warm.mdl", "preview_selection": "square_light.light:warm_selection"},
+        {"id": "neutral_editor_model", "file": "packages/hmw/resources/models/props_map_editor/bee2/clean/lights/square_light_neutral.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/square_light_neutral.mdl", "preview_selection": "square_light.light:neutral_selection"},
+        {"id": "cool_editor_model", "file": "packages/hmw/resources/models/props_map_editor/bee2/clean/lights/square_light_cool.mdl", "engine_path": "models/props_map_editor/bee2/clean/lights/square_light_cool.mdl", "preview_selection": "square_light.light:cool_selection"},
+        {"id": "warm_selection", "file": "packages/hmw/resources/models/puzzlemaker/selection_bee2/clean/lights/square_light_warm.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/square_light_warm.3ds"},
+        {"id": "neutral_selection", "file": "packages/hmw/resources/models/puzzlemaker/selection_bee2/clean/lights/square_light_neutral.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/square_light_neutral.3ds"},
+        {"id": "cool_selection", "file": "packages/hmw/resources/models/puzzlemaker/selection_bee2/clean/lights/square_light_cool.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/lights/square_light_cool.3ds"},
+        {"id": "frame_model", "file": "packages/hmw/resources/models/BEE2/props_ingame/square_light_64.mdl", "engine_path": "models/BEE2/props_ingame/square_light_64.mdl"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "id": "extent",
+  "label": "Fizzler extent",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "An editing handle that sets the span of a Fizzler or Discouragement Field.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Emancipation_Grid",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 40,
+  "scene_depends_on_view": true,
+  "durable_fields": [
+    {"id": "HazardSlot", "type": "integer", "default": 0, "minimum": 0, "maximum": 1}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition fizzler::extent_definition(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan fizzler::relationship(const editor::RelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan fizzler::extent_related_policy(const editor::ItemInput &in)",
+    "changed_pose": "editor::EditPlan fizzler::extent_changed_pose(const editor::PoseChangeInput &in)",
+    "connection_changed": "editor::EditPlan fizzler::extent_connection_changed(const editor::ConnectionInput &in)",
+    "movement_queries": "editor::SurfaceWalkQueries fizzler::movement_queries(const editor::MovementInput &in)",
+    "movement": "editor::EditPlan fizzler::movement(const editor::MovementInput &in)",
+    "movement_plane_queries": "editor::ColumnRayQueries fizzler::movement_plane_queries(const editor::MovementPlanesInput &in)",
+    "movement_planes": "editor::MovementPlanes fizzler::movement_planes(const editor::MovementPlanesInput &in)",
+    "occupancy": "editor::OccupancyPlan fizzler::extent_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan fizzler::extent_grid_placement(const editor::ItemInput &in)",
+    "scene_walk_queries": "editor::SurfaceWalkQueries fizzler::scene_walk_queries(const editor::ModelInput &in)",
+    "scene_column_queries": "editor::ColumnRayQueries fizzler::scene_column_queries(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan fizzler::scene(const editor::ModelInput &in)",
+    "export_plan": "editor::ExportPlan fizzler::extent_export(const editor::ExportInput &in)",
+    "export_points": "editor::PointEntities fizzler::extent_points(const editor::ExportInput &in)"
+  },
+  "scripts": ["editing.as"]
+}

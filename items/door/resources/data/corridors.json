@@ -1,0 +1,1763 @@
+{
+  "style_id": "BEE2_CLEAN",
+  "groups": [
+    {
+      "game_mode": "sp",
+      "direction": "entry",
+      "attachment": "horizontal",
+      "selection": "requires_choice",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_1.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_1"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/corridor.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_right_tubes"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_3.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_3"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_4.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_4"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_5.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_5"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_6.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_6"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_7.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:corr_7"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_over_white_left.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_OVER_LIGHTS:white_left"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_over_right_turn.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_OVER_LIGHTS:right_turn"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_over_small_right.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$door": "testchamber",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_OVER_LIGHTS:small_right"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "sp",
+      "direction": "entry",
+      "attachment": "floor",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_up_track.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$frame": "remove",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:up_track"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": null
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "sp",
+      "direction": "entry",
+      "attachment": "ceiling",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_entrance_down_piston.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$frame": "remove",
+            "$light_temp": "CLEAN_SP_ENTRY_CORR_LIGHTS:down_piston"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_sp_entrance_event",
+            "overlay_instance": null
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "sp",
+      "direction": "exit",
+      "attachment": "horizontal",
+      "selection": "requires_choice",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_1.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/exit_",
+            "$exit_fizzler_resource": "door:sp_exit_fizzler",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:corr_1"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_2.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/exit_",
+            "$exit_fizzler_resource": "door:sp_exit_fizzler",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:corr_2"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_3.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/exit_",
+            "$exit_fizzler_resource": "door:sp_exit_fizzler",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:corr_3"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_4.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "1",
+            "$frame": "door",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/exit_",
+            "$exit_fizzler_resource": "door:sp_exit_fizzler",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:corr_4"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        }
+      ]
+    },
+    {
+      "game_mode": "sp",
+      "direction": "exit",
+      "attachment": "floor",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_down_square/corridor.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$frame": "remove",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/door_exit_down_square/",
+            "$exit_sign_folder": "instances/BEE2/clean/elevator_sp/door_exit_down_square/",
+            "$exit_fizzler_resource": "door:sp_exit_down_square_fizzler",
+            "$exit_sign_resource": "door:sp_exit_down_square_sign",
+            "$exit_no_sign_resource": "door:sp_exit_down_square_without_sign",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:down_square"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        }
+      ]
+    },
+    {
+      "game_mode": "sp",
+      "direction": "exit",
+      "attachment": "ceiling",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/corridor.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$frame": "remove",
+            "$exit_folder": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/",
+            "$exit_sign_folder": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/",
+            "$exit_fizzler_resource": "door:sp_exit_up_stair_fizzler",
+            "$exit_sign_resource": "door:sp_exit_up_stair_sign",
+            "$exit_no_sign_resource": "door:sp_exit_up_stair_without_sign",
+            "$light_temp": "CLEAN_SP_EXIT_CORR_LIGHTS:up_stair"
+          },
+          "options": [
+            {
+              "option_id": "ELEVATOR_DIRECTION",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$travel_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "ELEVATOR_STAIRS",
+              "is_global": true,
+              "is_corridor_specific": false,
+              "fixup": "$stair_dir",
+              "default_value": "<RANDOM>",
+              "configured_value": "<RANDOM>",
+              "selected_value": "<RANDOM>",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "UP",
+                  "name": "Upward"
+                },
+                {
+                  "value": "FLAT",
+                  "name": "Flat"
+                },
+                {
+                  "value": "DOWN",
+                  "name": "Downward"
+                }
+              ],
+              "resolution": "random"
+            },
+            {
+              "option_id": "TEMPERATURE",
+              "is_global": false,
+              "is_corridor_specific": true,
+              "fixup": "$temperature",
+              "default_value": "COLD",
+              "configured_value": "COLD",
+              "selected_value": "COLD",
+              "used_fallback": false,
+              "values": [
+                {
+                  "value": "WARM",
+                  "name": "Warm"
+                },
+                {
+                  "value": "NEUTRAL",
+                  "name": "Neutral"
+                },
+                {
+                  "value": "COLD",
+                  "name": "Cold"
+                }
+              ],
+              "resolution": "fixed"
+            }
+          ],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        }
+      ]
+    },
+    {
+      "game_mode": "coop",
+      "direction": "entry",
+      "attachment": "horizontal",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/spawn_room.vmf",
+          "legacy": false,
+          "fixups": {
+            "$atlas_pos": "-352 96 352",
+            "$atlas_ang": "0 0 0",
+            "$frame": "remove"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_coop_entrance_event",
+            "overlay_instance": null
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "coop",
+      "direction": "entry",
+      "attachment": "floor",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/spawn_room_up_dropper.vmf",
+          "legacy": false,
+          "fixups": {
+            "$atlas_pos": "0 0 -380",
+            "$atlas_ang": "0 270 0"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_coop_entrance_event",
+            "overlay_instance": null
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "coop",
+      "direction": "entry",
+      "attachment": "ceiling",
+      "selection": "unique",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/spawn_room_down_chamber.vmf",
+          "legacy": false,
+          "fixups": {
+            "$atlas_pos": "-32 0 464",
+            "$atlas_ang": "0 90 0",
+            "$frame": "remove"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": {
+            "family_id": "clean_coop_entrance_event",
+            "overlay_instance": null
+          }
+        }
+      ]
+    },
+    {
+      "game_mode": "coop",
+      "direction": "exit",
+      "attachment": "horizontal",
+      "selection": "requires_choice",
+      "candidates": [
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/door_exit_1.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$door": "testchamber"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/door_exit_2.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$door": "testchamber"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/door_exit_3.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$door": "testchamber"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        },
+        {
+          "instance": "instances/BEE2/clean/elevator_coop/door_exit_4.vmf",
+          "legacy": false,
+          "fixups": {
+            "$horiz_cam": "0",
+            "$door": "testchamber"
+          },
+          "options": [],
+          "conflicting_option_fixups": {},
+          "native_entrance_event": null
+        }
+      ]
+    },
+    {
+      "game_mode": "coop",
+      "direction": "exit",
+      "attachment": "floor",
+      "selection": "unavailable",
+      "candidates": []
+    },
+    {
+      "game_mode": "coop",
+      "direction": "exit",
+      "attachment": "ceiling",
+      "selection": "unavailable",
+      "candidates": []
+    }
+  ]
+}

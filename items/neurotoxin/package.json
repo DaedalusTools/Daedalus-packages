@@ -1,0 +1,37 @@
+{
+  "id": "neurotoxin",
+  "role": "items",
+  "dependencies": ["fizzler", "cube"],
+  "scripts": ["definition.as", "lifecycle.as", "collision.as", "export.as"],
+  "resources": [
+    {
+      "instances": [
+        {"id": "timer", "file": "timer.vmf", "engine_path": "instances/BEE2/clean/items/neuro/timer.vmf"},
+        {"id": "timer_case", "file": "packages/neurotoxin/resources/instances/clean/items/neuro/timer_case.vmf", "engine_path": "instances/BEE2/clean/items/neuro/timer_case.vmf"},
+        {"id": "globals", "file": "packages/neurotoxin/resources/instances/clean/items/neuro/globals.vmf", "engine_path": "instances/BEE2/clean/items/neuro/globals.vmf"},
+        {"id": "vent", "file": "packages/neurotoxin/resources/instances/clean/items/neuro/vent.vmf", "engine_path": "instances/BEE2/clean/items/neuro/vent.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "timer_palette", "file": "packages/neurotoxin/resources/materials/models/props_map_editor/palette/clean/BEE2/neurotoxin_timer.vtf", "engine_path": "materials/models/props_map_editor/palette/clean/bee2/neurotoxin_timer.vtf"},
+        {"id": "vent_palette", "file": "packages/neurotoxin/resources/materials/models/props_map_editor/palette/clean/BEE2/neurotoxin_vent.vtf", "engine_path": "materials/models/props_map_editor/palette/clean/bee2/neurotoxin_vent.vtf"},
+        {"id": "vent_model_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/neurotoxin_vent.vmt", "engine_path": "materials/bee2/models/props_map_editor/neurotoxin_vent.vmt"},
+        {"id": "timer_model_digit_material", "file": "packages/valve/clean_style/resources/materials/BEE2/models/props_map_editor/underground_num_09.vmt", "engine_path": "materials/bee2/models/props_map_editor/underground_num_09.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "timer_model", "file": "packages/neurotoxin/resources/models/props_map_editor/bee2/clean/neurotoxin_timer.mdl", "engine_path": "models/props_map_editor/bee2/clean/neurotoxin_timer.mdl", "preview_selection": "neurotoxin:timer_selection"},
+        {"id": "vent_model", "file": "packages/neurotoxin/resources/models/props_map_editor/bee2/clean/neurotoxin_vent.mdl", "engine_path": "models/props_map_editor/bee2/clean/neurotoxin_vent.mdl", "preview_selection": "neurotoxin:vent_selection"},
+        {"id": "timer_selection", "file": "packages/neurotoxin/resources/models/puzzlemaker/selection_bee2/clean/neurotoxin_timer.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/neurotoxin_timer.3ds"},
+        {"id": "vent_selection", "file": "packages/neurotoxin/resources/models/puzzlemaker/selection_bee2/clean/neurotoxin_vent.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/neurotoxin_vent.3ds"}
+      ]
+    }
+  ],
+  "palette": {
+    "timer.standard": {"group": "hazards", "index": 4},
+    "vent.standard": {"group": "hazards", "index": 3}
+  },
+  "items": ["timer/item.json", "vent/item.json"]
+}

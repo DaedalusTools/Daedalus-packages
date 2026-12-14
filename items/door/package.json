@@ -1,0 +1,147 @@
+{
+  "id": "door",
+  "role": "items",
+  "dependencies": ["clean"],
+  "settings_namespace": "VALVE_MANDATORY",
+  "settings": [
+    {"id": "doorcameras", "label": "Door Cameras", "type": "boolean", "default": true},
+    {"id": "exitsignage", "label": "Exit Signage", "type": "boolean", "default": true},
+    {"id": "restartonexit", "label": "Restart When Reaching Exit", "type": "boolean", "default": true},
+    {"id": "quick_start", "label": "Skip Entry Elevator", "type": "boolean", "default": false},
+    {"id": "sp_entry_corridor", "label": "Single-player Entry Corridor", "type": "choice", "default": "Automatic",
+     "choices": ["Automatic", "Entrance 1", "Right Tubes", "Entrance 3", "Entrance 4", "Entrance 5",
+                 "Entrance 6", "Entrance 7", "Over White Left", "Over Right Turn", "Over Small Right"]},
+    {"id": "sp_exit_corridor", "label": "Single-player Exit Corridor", "type": "choice", "default": "Automatic",
+     "choices": ["Automatic", "Exit 1", "Exit 2", "Exit 3", "Exit 4"]},
+    {"id": "coop_exit_corridor", "label": "Co-op Exit Corridor", "type": "choice", "default": "Automatic",
+     "choices": ["Automatic", "Exit 1", "Exit 2", "Exit 3", "Exit 4"]}
+  ],
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_portal_door_vmt", "file": "materials/models/props_map_editor/portal_door.vmt"},
+        {"id": "prev_mats_mdl_portal_door_vtf", "file": "materials/models/props_map_editor/portal_door.vtf"},
+        {"id": "prev_door_mdl", "file": "models/props_map_editor/door.mdl", "preview_selection": "door:prev_sel_door_3ds"},
+        {"id": "prev_door_open_mdl", "file": "models/props_map_editor/door_open.mdl", "preview_selection": "door:prev_sel_door_open_3ds"},
+        {"id": "prev_sel_door_3ds", "file": "models/puzzlemaker/selection_door.3ds"},
+        {"id": "prev_sel_door_open_3ds", "file": "models/puzzlemaker/selection_door_open.3ds"}
+      ]
+    },
+    {
+      "data": [
+        {"id": "corridors", "file": "corridors.json"}
+      ]
+    },
+    {
+      "instances": [
+        {"id": "arrival_departure_transition", "file": "packages/core/resources/instances/arrival_departure_transition_ents.vmf", "engine_path": "instances/BEE2/arrival_departure_transition_ents.vmf"},
+        {"id": "door_camera", "file": "packages/valve/clean_style/resources/instances/clean/door_cam.vmf", "engine_path": "instances/BEE2/clean/door_cam.vmf"},
+        {"id": "coop_bot_disassembler_blue", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/bot_disassembler_blue.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/bot_disassembler_blue.vmf"},
+        {"id": "coop_bot_disassembler_orange", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/bot_disassembler_orange.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/bot_disassembler_orange.vmf"},
+        {"id": "coop_dropper", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/coop_dropper.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/coop_dropper.vmf"},
+        {"id": "coop_exit_elevator", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/coop_exit.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/coop_exit.vmf"},
+        {"id": "coop_atlas_spawn", "file": "daedalus_atlas_spawn.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/daedalus_atlas_spawn.vmf"},
+        {"id": "coop_exit_corridor_1", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/door_exit_1.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/door_exit_1.vmf"},
+        {"id": "coop_exit_corridor_2", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/door_exit_2.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/door_exit_2.vmf"},
+        {"id": "coop_exit_corridor_3", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/door_exit_3.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/door_exit_3.vmf"},
+        {"id": "coop_exit_corridor_4", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/door_exit_4.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/door_exit_4.vmf"},
+        {"id": "coop_exit_door", "file": "elevator_coop_exit_door.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/exit_door.vmf"},
+        {"id": "coop_spawn_room", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/spawn_room.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/spawn_room.vmf"},
+        {"id": "coop_spawn_room_down_chamber", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/spawn_room_down_chamber.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/spawn_room_down_chamber.vmf"},
+        {"id": "coop_spawn_room_up_dropper", "file": "packages/valve/clean_style/resources/instances/clean/elevator_coop/spawn_room_up_dropper.vmf", "engine_path": "instances/BEE2/clean/elevator_coop/spawn_room_up_dropper.vmf"},
+        {"id": "sp_entry_door", "file": "daedalus_entry_door.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/daedalus_entry_door.vmf"},
+        {"id": "sp_entry_corridor_1", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_1.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_1.vmf"},
+        {"id": "sp_entry_corridor_3", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_3.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_3.vmf"},
+        {"id": "sp_entry_corridor_4", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_4.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_4.vmf"},
+        {"id": "sp_entry_corridor_5", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_5.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_5.vmf"},
+        {"id": "sp_entry_corridor_6", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_6.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_6.vmf"},
+        {"id": "sp_entry_corridor_7", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_7.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_7.vmf"},
+        {"id": "sp_entry_over_right_turn", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_over_right_turn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_over_right_turn.vmf"},
+        {"id": "sp_entry_over_small_right", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_over_small_right.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_over_small_right.vmf"},
+        {"id": "sp_entry_over_white_left", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_over_white_left.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_over_white_left.vmf"},
+        {"id": "sp_entry_up_track", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_up_track.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_up_track.vmf"},
+        {"id": "sp_entry_down_piston", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_entrance_down_piston.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_entrance_down_piston.vmf"},
+        {"id": "sp_exit_corridor_1", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_1.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_1.vmf"},
+        {"id": "sp_exit_corridor_2", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_2.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_2.vmf"},
+        {"id": "sp_exit_corridor_3", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_3.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_3.vmf"},
+        {"id": "sp_exit_corridor_4", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_4.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_4.vmf"},
+        {"id": "sp_exit_down_square", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_down_square/corridor.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_down_square/corridor.vmf"},
+        {"id": "sp_exit_down_square_fizzler", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_down_square/fizz_p2.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_down_square/fizz_p2.vmf"},
+        {"id": "sp_exit_down_square_without_sign", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_down_square/nosign.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_down_square/nosign.vmf"},
+        {"id": "sp_exit_down_square_sign", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_down_square/sign.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_down_square/sign.vmf"},
+        {"id": "sp_exit_up_stair", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_up_stair/corridor.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/corridor.vmf"},
+        {"id": "sp_exit_up_stair_fizzler", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_up_stair/fizz_p2.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/fizz_p2.vmf"},
+        {"id": "sp_exit_up_stair_without_sign", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_up_stair/nosign.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/nosign.vmf"},
+        {"id": "sp_exit_up_stair_sign", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/door_exit_up_stair/sign.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/door_exit_up_stair/sign.vmf"},
+        {"id": "sp_entry_elevator_common", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/common.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/common.vmf"},
+        {"id": "sp_entry_elevator_logic_down", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/logic_dn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/logic_dn.vmf"},
+        {"id": "sp_entry_elevator_logic_no_spawn", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/logic_nospawn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/logic_nospawn.vmf"},
+        {"id": "sp_entry_elevator_logic_up", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/logic_up.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/logic_up.vmf"},
+        {"id": "sp_entry_elevator_stair_down", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/stair_dn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/stair_dn.vmf"},
+        {"id": "sp_entry_elevator_stair_flat", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/stair_flat.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/stair_flat.vmf"},
+        {"id": "sp_entry_elevator_stair_up", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_entrance/stair_up.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_entrance/stair_up.vmf"},
+        {"id": "sp_exit_elevator_common", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/common.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/common.vmf"},
+        {"id": "sp_exit_elevator_logic_down", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/logic_dn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/logic_dn.vmf"},
+        {"id": "sp_exit_elevator_logic_up", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/logic_up.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/logic_up.vmf"},
+        {"id": "sp_exit_elevator_stair_down", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/stair_dn.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/stair_dn.vmf"},
+        {"id": "sp_exit_elevator_stair_flat", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/stair_flat.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/stair_flat.vmf"},
+        {"id": "sp_exit_elevator_stair_up", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/elevator_exit/stair_up.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/elevator_exit/stair_up.vmf"},
+        {"id": "sp_entry_right_tubes_blue_gel", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/entrance_right_tubes/bluegel.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/bluegel.vmf"},
+        {"id": "sp_entry_right_tubes", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/entrance_right_tubes/corridor.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/corridor.vmf"},
+        {"id": "sp_entry_right_tubes_orange_gel", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/entrance_right_tubes/orangegel.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/orangegel.vmf"},
+        {"id": "sp_entry_right_tubes_tube", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/entrance_right_tubes/tube.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/tube.vmf"},
+        {"id": "sp_entry_right_tubes_white_gel", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/entrance_right_tubes/whitegel.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/entrance_right_tubes/whitegel.vmf"},
+        {"id": "sp_exit_door", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/exit_door.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/exit_door.vmf"},
+        {"id": "sp_exit_fizzler", "file": "packages/valve/clean_style/resources/instances/clean/elevator_sp/exit_fizz_p2.vmf", "engine_path": "instances/BEE2/clean/elevator_sp/exit_fizz_p2.vmf"},
+        {"id": "info_sign", "file": "info_sign.vmf", "engine_path": "instances/BEE2/clean/info_sign.vmf"},
+        {"id": "exit_preview", "file": "packages/core/resources/instances/logic/exit_preview.vmf", "engine_path": "instances/BEE2/logic/exit_preview.vmf"},
+        {"id": "transition_entry", "file": "packages/core/resources/instances/transition_entry.vmf", "engine_path": "instances/BEE2/transition_entry.vmf"}
+      ]
+    },
+    {
+      "materials": [
+        {"id": "light_warm", "engine_path": "materials/lights/light_panel_warm.vmt"},
+        {"id": "light_neutral", "engine_path": "materials/lights/light_panel_neutral.vmt"},
+        {"id": "light_cool", "engine_path": "materials/lights/light_panel_cool.vmt"},
+        {"id": "grate_player_clip_material", "file": "packages/core/resources/materials/BEE2/grate_player_clip.vmt", "engine_path": "materials/BEE2/grate_player_clip.vmt"},
+        {"id": "signage_exit_world_material", "file": "packages/valve/clean_style/resources/materials/BEE2/no_paint/signage_exit_world.vmt", "engine_path": "materials/BEE2/no_paint/signage_exit_world.vmt"},
+        {"id": "nodraw_grate_material", "file": "packages/core/resources/materials/BEE2/nodraw_grate.vmt", "engine_path": "materials/BEE2/nodraw_grate.vmt"},
+        {"id": "nodraw_grate_texture", "file": "packages/core/resources/materials/BEE2/nodraw_grate.vtf", "engine_path": "materials/BEE2/nodraw_grate.vtf"},
+        {"id": "grate_player_clip_texture", "file": "packages/core/resources/materials/BEE2/pc_grt.vtf", "engine_path": "materials/BEE2/pc_grt.vtf"},
+        {"id": "squarebeams_shiny_material", "file": "packages/valve/clean_style/resources/materials/BEE2/squarebeams_shiny.vmt", "engine_path": "materials/BEE2/squarebeams_shiny.vmt"}
+      ]
+    },
+    {
+      "models": [
+        {"id": "coop_entry_selection", "file": "packages/valve/clean_style/resources/models/puzzlemaker/selection_bee2/clean/coop_entry_rotatable.3ds", "engine_path": "models/puzzlemaker/selection_bee2/clean/coop_entry_rotatable.3ds"},
+        {"id": "coop_entry_mdl", "file": "packages/valve/clean_style/resources/models/props_map_editor/bee2/clean/coop_entry_rotatable.mdl", "engine_path": "models/props_map_editor/bee2/clean/coop_entry_rotatable.mdl", "preview_selection": "door:coop_entry_selection"},
+        {"id": "glass_panel_arm_mdl", "file": "packages/valve/clean_style/resources/models/BEE2/panels/arm64x64_glass_top.mdl", "engine_path": "models/BEE2/panels/arm64x64_glass_top.mdl"}
+      ]
+    },
+    {
+      "scripts": [
+        {"id": "coop_exit_door_script", "file": "packages/valve/clean_style/resources/scripts/vscripts/BEE2/coop_exit_door.nut", "engine_path": "scripts/vscripts/BEE2/coop_exit_door.nut"}
+      ]
+    },
+    {
+      "templates": [
+        {"id": "door_frame_clean", "file": "packages/valve/clean_style/templates/door_frame.vmf"},
+        {"id": "door_frame_clean_withcam", "file": "packages/valve/clean_style/templates/door_frame_withcam.vmf"},
+        {"id": "clear_voxel", "file": "packages/core/templates/clear_voxel.vmf"},
+        {"id": "clear_coop_spawn", "file": "packages/valve/clean_style/templates/clear_coop_spawn.vmf"},
+        {"id": "coop_spawn_clean_dropper_up", "file": "packages/valve/clean_style/templates/coop_spawn_dropper_up.vmf"},
+        {"id": "clean_sp_entry_corr_lights", "file": "packages/valve/clean_style/templates/entry_corr_lights.vmf"},
+        {"id": "clean_sp_entry_corr_over_lights", "file": "packages/valve/clean_style/templates/entry_over_corr_lights.vmf"},
+        {"id": "clean_sp_exit_corr_lights", "file": "packages/valve/clean_style/templates/exit_corr_lights.vmf"}
+      ]
+    }
+  ],
+  "scripts": ["definition.as", "editing.as", "corridors.as", "clean_export.as", "export.as"],
+  "palette": {
+    "entry.entry": {"group": "architecture", "index": 0},
+    "coop_entry.coop_entry": {"group": "architecture", "index": 1},
+    "exit.exit": {"group": "architecture", "index": 2},
+    "coop_exit.coop_exit": {"group": "architecture", "index": 3}
+  },
+  "items": ["entry/item.json", "coop_entry/item.json", "exit/item.json", "coop_exit/item.json"]
+}

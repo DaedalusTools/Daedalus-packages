@@ -1,0 +1,26 @@
+{
+  "id": "cleaner",
+  "label": "Cube Cleaner",
+  "authors": ["TeamSpen210"],
+  "description": "A small hole in the wall with a water fountain to clean cubes.",
+  "infoURL": "",
+  "variants": ["standard"],
+  "entrypoints": {
+    "definition": "editor::Definition cube_cleaner::definition(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan cube_cleaner::scene(const editor::ModelInput &in)",
+    "placed": "editor::EditPlan cube_cleaner::placed(const editor::PlacementInput &in)",
+    "grid_placement": "editor::GridPlan cube_cleaner::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan cube_cleaner::occupancy(const editor::ItemInput &in)",
+    "map_features": "editor::FeaturePlan cube_cleaner::features(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan cube_cleaner::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void cube_cleaner::export_entities(EntityBuilder@, const editor::ExportInput &in)"
+  },
+  "scripts": ["definition.as", "export.as", "placement.as", "editing.as"],
+  "resources": [
+    {
+      "icons": [
+        {"id": "icon", "file": "cube_cleaner.png"}
+      ]
+    }
+  ]
+}

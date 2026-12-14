@@ -1,0 +1,65 @@
+{
+  "id": "coop_entry",
+  "label": "Co-op Entry Door",
+  "authors": ["Valve"],
+  "description": "The spawn room in Coop.\n* The arrows indicate the player positioning when placed on the floor/ceiling.\n* This must remain upright on walls, it cannot be placed in a 'wide' orientation currently.\n* Don't place both the SP and Coop doors in the same map, weird things can happen.",
+  "infoURL": "",
+  "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+  "scene_modes": 12,
+  "scene_uses_current_item": false,
+  "variants": ["coop_entry"],
+  "properties": [
+    {"id": "CoopDoor", "label": "Co-op door", "type": "boolean", "default": false}
+  ],
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true},
+    {"id": "DoorInstanceID", "type": "integer", "default": 0, "minimum": 0, "maximum": 65535}
+  ],
+  "instance_paths": [
+    "instances/p2editor/door_entrance_coop_1.vmf",
+    "instances/p2editor/elevator_entrance.vmf",
+    "instances/p2editor/elevator_exit.vmf",
+    "instances/p2editor/coop_exit.vmf",
+    "instances/p2editor/arrival_departure_transition_ents.vmf"
+  ],
+  "entrypoints": {
+    "grid_placement": "editor::GridPlan door::grid_placement(const editor::ItemInput &in)",
+    "relationship": "editor::RelationshipPlan door::relationship(const editor::RelationshipInput &in)",
+    "export_probes": "editor::SurfaceProbes door::export_probes(const editor::ExportInput &in)",
+    "export_content_queries": "editor::ContentQueries door::export_content_queries(const editor::ExportInput &in)",
+    "export_profile_queries": "editor::ProfileOptionQueries door::export_profile_queries(const editor::ExportInput &in)",
+    "definition": "editor::Definition door::definition(const editor::ItemInput &in)",
+    "scene": "editor::ScenePlan door::scene(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan door::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void door::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "omit_item": "editor::BooleanResult door::omit_item(const editor::ItemInput &in)",
+    "omit_relationship": "editor::BooleanResult door::omit_relationship(const editor::ExportRelationshipInput &in)",
+    "related_policy": "editor::RelatedPlan door::related_policy(const editor::ItemInput &in)",
+    "random_variant_count": "editor::RandomVariantPlan door::random_variant_count(const editor::RelatedInput &in)",
+    "enabled": "editor::BooleanResult door::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan door::set_enabled(const editor::EnablementInput &in)",
+    "placed": "editor::EditPlan door::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan door::restored(const editor::RelatedInput &in)",
+    "removing": "editor::EditPlan door::removing(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan door::changed_pose(const editor::PoseChangeInput &in)",
+    "property_changed": "editor::EditPlan door::property_changed(const editor::PropertyInput &in)",
+    "connection_changed": "editor::EditPlan door::connection_changed(const editor::ConnectionInput &in)",
+    "mode_validation": "editor::ChamberModeValidation door::mode_validation(const editor::ChamberModeInput &in)",
+    "mode_changed": "editor::EditPlan door::mode_changed(const editor::ChamberModeInput &in)",
+    "handles": "editor::HandlePlan door::handles(const editor::HandleInput &in)",
+    "indicator": "editor::IndicatorPlan door::indicator(const editor::IndicatorInput &in)",
+    "endpoint_signage": "editor::SignagePlan door::endpoint_signage(const editor::SignageInput &in)",
+    "occupancy": "editor::OccupancyPlan door::occupancy(const editor::ItemInput &in)",
+    "terrain_clearance": "editor::OccupancyPlan door::occupancy(const editor::ItemInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_COOP_ENTRY_DOOR"]
+  },
+  "resources": [
+    {
+      "icons": [
+        {"id": "coop_entry_icon", "file": "entry_door_coop.png"}
+      ]
+    }
+  ]
+}

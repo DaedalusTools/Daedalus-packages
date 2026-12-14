@@ -1,0 +1,77 @@
+{
+  "id": "angled",
+  "label": "Angled Panel",
+  "authors": ["TeamSpen210", "Valve"],
+  "description": "A panel arm that can rise to angles of 30,45,60 and 90 degrees. It is topped by a surface of white or black tiles.\n\n* If set to Start Disabled without any inputs connected, this will transform into a flat panel slightly extended into the map.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Angled_Panel",
+  "scene_modes": 40,
+  "picking_modes": 40,
+  "scene_depends_on_view": true,
+  "variants": ["standard"],
+  "properties": [
+    {"id": "AngledPanelType", "label": "Panel angle", "type": "choice", "default": "angle_45", "choices": ["angle_90", "angle_60", "angle_45", "angle_30"]},
+    {"id": "StartDeployed", "label": "Start deployed", "type": "boolean", "default": true},
+    {"id": "Portalable", "label": "Portalable", "type": "boolean", "default": true},
+    {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
+    {"id": "AngledPanelAnimation", "label": "Panel animation", "type": "string", "default": "ramp_45_deg_open"},
+    {"id": "ForcePlacement", "label": "Force placement", "type": "boolean", "default": false},
+    {"id": "HelperRadius", "label": "Helper radius", "type": "integer", "default": 64, "minimum": 0},
+    {"id": "UseHelperAngles", "label": "Use helper angles", "type": "boolean", "default": false}
+  ],
+  "entrypoints": {
+    "property_menu": "editor::PropertyMenuPlan panel::property_menu(const editor::PropertyMenuInput &in)",
+    "removing": "editor::EditPlan panel::removal_edits(const editor::RelatedInput &in)",
+    "definition": "editor::Definition panel::angled_definition(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan panel::declared_occupancy(const editor::ItemInput &in)",
+    "grid_placement": "editor::GridPlan panel::grid_placement(const editor::ItemInput &in)",
+    "surface_registration": "editor::SurfaceRegistrationPlan panel::surface_registration(const editor::ItemInput &in)",
+    "surface_probe_terrain_queries": "editor::TerrainCellQueries panel::surface_probe_terrain_queries(const editor::SurfaceProbeInput &in)",
+    "surface_probe": "editor::SurfaceProbePlan panel::surface_probe(const editor::SurfaceProbeInput &in)",
+    "scene": "editor::ScenePlan panel::angled_scene(const editor::ModelInput &in)",
+    "export_templates": "editor::ResourceRequests panel::panel_templates(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan panel::angled_export_plan(const editor::ExportInput &in)",
+    "export_entities": "void panel::angled_export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_signals": "void panel::panel_export_signals(SignalBuilder@, const editor::ExportInput &in)",
+    "export_tile_queries": "editor::FinalTileQueries panel::angled_tile_queries(const editor::ExportInput &in)",
+    "finish_tile_queries": "editor::FinalTileEdits panel::angled_finish_tiles(const editor::FinalTileInput &in)"
+  },
+  "instance_paths": ["instances/BEE2/clean/items/panel_angled.vmf"],
+  "peti_import": {
+    "types": ["ITEM_PANEL_ANGLED"]
+  },
+  "resources": [
+    {
+      "editor": [
+        {"id": "prev_arm4_blk_30deg_mdl", "file": "models/props_map_editor/arm4_blk_30deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_blk_30deg_3ds"},
+        {"id": "prev_arm4_blk_45deg_mdl", "file": "models/props_map_editor/arm4_blk_45deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_blk_45deg_3ds"},
+        {"id": "prev_arm4_blk_60deg_mdl", "file": "models/props_map_editor/arm4_blk_60deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_blk_60deg_3ds"},
+        {"id": "prev_arm4_blk_90deg_mdl", "file": "models/props_map_editor/arm4_blk_90deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_blk_90deg_3ds"},
+        {"id": "prev_arm4_ghost_30deg_mdl", "file": "models/props_map_editor/arm4_ghost_30deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_ghost_30deg_3ds"},
+        {"id": "prev_arm4_ghost_45deg_mdl", "file": "models/props_map_editor/arm4_ghost_45deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_ghost_45deg_3ds"},
+        {"id": "prev_arm4_ghost_60deg_mdl", "file": "models/props_map_editor/arm4_ghost_60deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_ghost_60deg_3ds"},
+        {"id": "prev_arm4_ghost_90deg_mdl", "file": "models/props_map_editor/arm4_ghost_90deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_ghost_90deg_3ds"},
+        {"id": "prev_arm4_white_30deg_mdl", "file": "models/props_map_editor/arm4_white_30deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_white_30deg_3ds"},
+        {"id": "prev_arm4_white_45deg_mdl", "file": "models/props_map_editor/arm4_white_45deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_white_45deg_3ds"},
+        {"id": "prev_arm4_white_60deg_mdl", "file": "models/props_map_editor/arm4_white_60deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_white_60deg_3ds"},
+        {"id": "prev_arm4_white_90deg_mdl", "file": "models/props_map_editor/arm4_white_90deg.mdl", "preview_selection": "panel.angled:prev_sel_arm4_white_90deg_3ds"},
+        {"id": "prev_sel_arm4_blk_30deg_3ds", "file": "models/puzzlemaker/selection_arm4_blk_30deg.3ds"},
+        {"id": "prev_sel_arm4_blk_45deg_3ds", "file": "models/puzzlemaker/selection_arm4_blk_45deg.3ds"},
+        {"id": "prev_sel_arm4_blk_60deg_3ds", "file": "models/puzzlemaker/selection_arm4_blk_60deg.3ds"},
+        {"id": "prev_sel_arm4_blk_90deg_3ds", "file": "models/puzzlemaker/selection_arm4_blk_90deg.3ds"},
+        {"id": "prev_sel_arm4_ghost_30deg_3ds", "file": "models/puzzlemaker/selection_arm4_ghost_30deg.3ds"},
+        {"id": "prev_sel_arm4_ghost_45deg_3ds", "file": "models/puzzlemaker/selection_arm4_ghost_45deg.3ds"},
+        {"id": "prev_sel_arm4_ghost_60deg_3ds", "file": "models/puzzlemaker/selection_arm4_ghost_60deg.3ds"},
+        {"id": "prev_sel_arm4_ghost_90deg_3ds", "file": "models/puzzlemaker/selection_arm4_ghost_90deg.3ds"},
+        {"id": "prev_sel_arm4_white_30deg_3ds", "file": "models/puzzlemaker/selection_arm4_white_30deg.3ds"},
+        {"id": "prev_sel_arm4_white_45deg_3ds", "file": "models/puzzlemaker/selection_arm4_white_45deg.3ds"},
+        {"id": "prev_sel_arm4_white_60deg_3ds", "file": "models/puzzlemaker/selection_arm4_white_60deg.3ds"},
+        {"id": "prev_sel_arm4_white_90deg_3ds", "file": "models/puzzlemaker/selection_arm4_white_90deg.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "angled_panel_icon", "file": "panel_flap.png"}
+      ]
+    }
+  ]
+}

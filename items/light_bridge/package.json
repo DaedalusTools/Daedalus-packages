@@ -1,0 +1,9 @@
+{
+  "id": "light_bridge",
+  "role": "items",
+  "dependencies": ["clean", "fizzler"],
+  "palette": {
+    "emitter.standard": {"group": "movement", "index": 3}
+  },
+  "items": ["emitter/item.json"]
+}

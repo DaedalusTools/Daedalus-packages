@@ -1,0 +1,11 @@
+{
+  "id": "light_tile",
+  "role": "items",
+  "dependencies": ["light_strip"],
+  "palette": {
+    "light_tile.neutral": {"group": "lighting", "index": 3},
+    "light_tile.warm": {"group": "lighting", "index": 4},
+    "light_tile.cold": {"group": "lighting", "index": 5}
+  },
+  "items": ["light_tile/item.json"]
+}

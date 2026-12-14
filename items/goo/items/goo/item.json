@@ -1,0 +1,64 @@
+{
+  "id": "goo",
+  "label": "Goo",
+  "authors": ["BEE2 contributors", "Mesos", "Valve"],
+  "description": "A hazardous liquid that kills players and destroys objects that fall into it.",
+  "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Deadly_Goo",
+  "variants": ["standard"],
+  "scene_modes": 8,
+  "durable_fields": [
+    {"id": "Enabled", "type": "boolean", "default": true}
+  ],
+  "entrypoints": {
+    "definition": "editor::Definition goo::definition(const editor::ItemInput &in)",
+    "edit_queries": "editor::EditQueries goo::edit_queries(const editor::ItemInput &in)",
+    "placed": "editor::EditPlan goo::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan goo::restored(const editor::RelatedInput &in)",
+    "prepare_terrain_edit": "editor::EditPlan goo::prepare_terrain_edit(const editor::RelatedInput &in)",
+    "finish_terrain_edit": "editor::EditPlan goo::finish_terrain_edit(const editor::RelatedInput &in)",
+    "changed_pose": "editor::EditPlan goo::changed_pose(const editor::PoseChangeInput &in)",
+    "removing": "editor::EditPlan goo::removing(const editor::RelatedInput &in)",
+    "validation": "editor::ValidationPlan goo::validation(const editor::ValidationInput &in)",
+    "enabled": "editor::BooleanResult goo::enabled(const editor::ItemInput &in)",
+    "set_enabled": "editor::EditPlan goo::set_enabled(const editor::EnablementInput &in)",
+    "grid_placement": "editor::GridPlan goo::grid_placement(const editor::ItemInput &in)",
+    "occupancy": "editor::OccupancyPlan goo::occupancy(const editor::OccupancyInput &in)",
+    "scene": "editor::ScenePlan goo::scene(const editor::ModelInput &in)",
+    "map_features": "editor::FeaturePlan goo::features(const editor::ItemInput &in)",
+    "export_plan": "editor::ExportPlan goo::export_plan(const editor::ExportInput &in)",
+    "export_entities": "void goo::export_entities(EntityBuilder@, const editor::ExportInput &in)",
+    "export_terrain_rays": "editor::TerrainEmissionRays goo::export_terrain_rays(const editor::VolumeEmissionInput &in)",
+    "export_volume_layout": "editor::VolumeEmissionPlan goo::export_volume_layout(const editor::VolumeEmissionInput &in)",
+    "export_volumes": "editor::VolumeExportPlan goo::export_volumes(const editor::VolumeExportInput &in)",
+    "export_side_queries": "editor::FinalTileQueries goo::export_side_queries(const editor::VolumeOverlayInput &in)",
+    "export_overlay_random_queries": "editor::FloatPairRandomRequests goo::export_overlay_random_queries(const editor::VolumeOverlayInput &in)",
+    "finish_volume_overlays": "editor::VolumeOverlayPlan goo::finish_volume_overlays(const editor::VolumeOverlayInput &in)"
+  },
+  "scripts": ["definition.as", "editing.as", "export.as"],
+  "resources": [
+    {
+      "materials": [
+        {"id": "reflective_goo_material", "engine_path": "materials/nature/toxicslime_a2_bridge_intro.vmt"},
+        {"id": "cheap_goo_material", "engine_path": "materials/nature/toxicslime_puzzlemaker_cheap.vmt"},
+        {"id": "tideline_material", "engine_path": "materials/overlays/tideline01b.vmt"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "prev_mats_mdl_goo_man_vmt", "file": "materials/models/props_map_editor/goo_man.vmt"},
+        {"id": "prev_mats_mdl_goo_man_vtf", "file": "materials/models/props_map_editor/goo_man.vtf"},
+        {"id": "prev_mats_mdl_goo_man_water_vmt", "file": "materials/models/props_map_editor/goo_man_water.vmt"},
+        {"id": "prev_mats_mdl_goo_man_water_vtf", "file": "materials/models/props_map_editor/goo_man_water.vtf"},
+        {"id": "prev_goo_man_mdl", "file": "models/props_map_editor/goo_man.mdl", "preview_selection": "goo.goo:prev_sel_goo_man_3ds"},
+        {"id": "prev_goo_man_water_mdl", "file": "models/props_map_editor/goo_man_water.mdl", "preview_selection": "goo.goo:prev_sel_goo_man_water_3ds"},
+        {"id": "prev_sel_goo_man_3ds", "file": "models/puzzlemaker/selection_goo_man.3ds"},
+        {"id": "prev_sel_goo_man_water_3ds", "file": "models/puzzlemaker/selection_goo_man_water.3ds"}
+      ]
+    },
+    {
+      "icons": [
+        {"id": "icon", "file": "goo.png"}
+      ]
+    }
+  ]
+}

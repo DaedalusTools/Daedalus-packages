@@ -1,0 +1,7 @@
+{
+  "id": "indicators",
+  "role": "items",
+  "dependencies": [],
+  "scripts": ["definitions.as"],
+  "items": ["panel/item.json", "timer/item.json", "toggle/item.json"]
+}
