@@ -2,7 +2,7 @@ namespace wall_marker {
     editor::Definition definition(const editor::ItemInput &in input) {
         editor::Definition result;
         result.target_name = "special_marker";
-        result.handle = editor::HANDLE_EIGHT_POSITIONS;
+        result.handle = editor::HANDLE_NONE;
         result.facing = editor::FACING_DOWN;
         result.occupies_voxel = false;
         result.export_offset = editor::Vector(editor::CELL_CENTER, editor::CELL_CENTER, editor::CELL_CENTER);

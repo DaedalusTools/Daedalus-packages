@@ -498,7 +498,8 @@ namespace observation {
         editor::Vector normal = input.item.pose.normal;
         editor::Vector side = horizontal_axis(input.item.pose, 0);
         editor::Vector center = input.item.pose.cell + editor::Vector(0.5, 0.5, 0.5) - normal * 0.5;
-        if (input.disabled_scene_details.find("observation:detailed_rooms") >= 0) {
+        if (input.disabled_scene_details.find("observation:detailed_rooms") >= 0 ||
+            (parseInt(input.item.saved("errors", "0")) & 15) != 0) {
             original_room(result, center, side, normal, span);
             extent_guides(result, input);
             return result;

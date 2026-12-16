@@ -567,7 +567,8 @@ namespace editor {
         array<Region> occupied_regions;
         // By default these volumes also require empty terrain inside the chamber.
         bool occupied_regions_require_empty_terrain = true;
-        // Extra spacing against peer occupied volumes, in 16u units per axis.
+        // Extra face spacing against peer occupied volumes, in 16u units per axis;
+        // padding does not reserve the diagonal space between edges or corners.
         Vector peer_occupancy_padding;
         // Only declared mounting samples must remain within the room; the
         // replacement occupancy may overhang its tangential boundaries.
@@ -600,6 +601,8 @@ namespace editor {
         // Share the owner's world-space footprint rather than translating it to the helper.
         bool shared_owner_footprint = false;
         bool preserve_drag_grab = false;
+        // Allow obstructed moves with normal placement warnings; mounting support is still required.
+        bool permits_invalid_movement = false;
         bool permits_tangential_overhang = false;
         bool opposite_facings_equivalent = false;
         string traversable_field;

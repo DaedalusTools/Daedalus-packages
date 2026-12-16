@@ -185,6 +185,7 @@ namespace observation {
         result.fine_grid = true;
         result.occupancy_fit = true;
         result.preserve_drag_grab = true;
+        result.permits_invalid_movement = true;
         return result;
     }
 }
