@@ -71,6 +71,12 @@ namespace fizzler {
     editor::EditPlan restored(const editor::RelatedInput &in input) {
         editor::EditPlan result;
         result.state(input.item.identity, "HazardType", input.item.property("HazardType", "fizzler"));
+        for (int slot = 0; slot < 2; ++slot) {
+            editor::Item child = extent_in_slot(input.related, slot);
+            if (child.identity == 0) continue;
+            int distance = int(abs((child.pose.cell - input.item.pose.cell).dot(extent_axis(input.item.pose))));
+            result.state(input.item.identity, "HazardDistance" + slot, "" + distance);
+        }
         return result;
     }
 

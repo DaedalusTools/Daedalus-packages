@@ -56,6 +56,10 @@
   },
   "scripts": ["definition.as", "lifecycle.as", "presentation.as", "properties.as", "body_export.as", "export.as"],
   "peti_import": {
-    "types": ["ITEM_BUTTON_PEDESTAL"]
+    "types": ["ITEM_BUTTON_PEDESTAL"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_TIMER_DELAY", "property": "TimerDelay"},
+      {"field": "ITEM_PROPERTY_TIMER_SOUND", "property": "TimerSound"}
+    ]
   }
 }

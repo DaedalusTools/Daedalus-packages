@@ -55,7 +55,13 @@
     "map_features": "editor::FeaturePlan fizzler::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_BARRIER_HAZARD"]
+    "types": ["ITEM_BARRIER_HAZARD"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_BARRIER_HAZARD_TYPE", "property": "HazardType",
+        "values": {"0": "fizzler", "1": "laserfield"}},
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"}
+    ]
   },
   "resources": [
     {

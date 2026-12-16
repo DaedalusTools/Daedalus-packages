@@ -50,7 +50,16 @@
   "peti_import": {
     "types": ["ITEM_CATAPULT"],
     "properties": [
-      {"field": "StartReversed", "property": "PlateSize", "values": {"0": "small", "1": "large"}}
+      {"field": "StartReversed", "property": "PlateSize",
+        "values": {"0": "small", "1": "large"}},
+      {"field": "ITEM_PROPERTY_CATAPULT_SPEED", "property": "CatapultSpeed"},
+      {"field": "ITEM_PROPERTY_TARGET_NAME", "property": "TargetName"},
+      {"field": "ITEM_PROPERTY_VERTICAL_ALIGNMENT", "property": "VerticalAlignment"},
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"}
+    ],
+    "state": [
+      {"field": "CatapultHeight", "state": "CatapultHeight"}
     ]
   },
   "resources": [

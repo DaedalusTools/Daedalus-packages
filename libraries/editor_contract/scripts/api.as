@@ -275,6 +275,9 @@ namespace editor {
     shared class SurfaceWalkResult { array<Vector> positions; array<bool> advanced; }
     shared class ColumnRayResult { Vector end; double clear = 0; bool partial = false; }
     shared class SolidCheck { bool solid = false, expected = false; }
+    shared class ValidationVoxelFact {
+        bool field_one = false, normal_occupied = false, above_occupied = false;
+    }
     shared class ValidationInput {
         Item item, partner;
         array<Item> related;

@@ -6,6 +6,9 @@
   "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Deadly_Goo",
   "variants": ["standard"],
   "scene_modes": 8,
+  "peti_import": {
+    "types": ["ITEM_GOO"]
+  },
   "durable_fields": [
     {"id": "Enabled", "type": "boolean", "default": true}
   ],

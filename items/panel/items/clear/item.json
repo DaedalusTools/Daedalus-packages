@@ -19,6 +19,7 @@
     "property_menu": "editor::PropertyMenuPlan panel::property_menu(const editor::PropertyMenuInput &in)",
     "removing": "editor::EditPlan panel::removal_edits(const editor::RelatedInput &in)",
     "definition": "editor::Definition panel::clear_definition(const editor::ItemInput &in)",
+    "validation": "editor::ValidationPlan panel::validation(const panel::ValidationInput &in)",
     "occupancy": "editor::OccupancyPlan panel::declared_occupancy(const editor::ItemInput &in)",
     "grid_placement": "editor::GridPlan panel::grid_placement(const editor::ItemInput &in)",
     "surface_registration": "editor::SurfaceRegistrationPlan panel::surface_registration(const editor::ItemInput &in)",
@@ -34,7 +35,15 @@
   },
   "instance_paths": ["instances/BEE2/clean/items/panel_clear.vmf"],
   "peti_import": {
-    "types": ["ITEM_PANEL_CLEAR"]
+    "types": ["ITEM_PANEL_CLEAR"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_ANGLED_PANEL_TYPE", "property": "AngledPanelType",
+        "values": {"0": "angle_90", "1": "angle_60", "2": "angle_45", "3": "angle_30"}},
+      {"field": "ITEM_PROPERTY_START_DEPLOYED", "property": "StartDeployed"},
+      {"field": "ITEM_PROPERTY_PORTALABLE", "property": "Portalable"},
+      {"field": "ITEM_PROPERTY_ANGLED_PANEL_ANIMATION", "property": "AngledPanelAnimation"}
+    ]
   },
   "resources": [
     {

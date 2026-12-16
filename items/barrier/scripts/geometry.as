@@ -53,7 +53,7 @@ namespace barrier {
         array<editor::Item> children;
         for (int slot = 0; slot < 3; ++slot) {
             editor::Item child = extent(related, slot);
-            if (child.identity == 0 || child.saved("byte10", "0") != "0") return result;
+            if (child.identity == 0) return result;
             children.insertLast(child);
         }
         editor::Vector side = item.pose.forward.cross(item.pose.normal);

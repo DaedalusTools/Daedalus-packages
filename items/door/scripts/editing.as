@@ -52,6 +52,13 @@ namespace door {
         return result;
     }
 
+    editor::ValidationPlan validation(const editor::ValidationInput &in input) {
+        // Disabled doors have no errors.
+        editor::ValidationPlan result;
+        result.errors = input.item.enabled() ? input.errors : 0;
+        return result;
+    }
+
     editor::EditPlan set_enabled(const editor::EnablementInput &in input) {
         editor::EditPlan result;
         result.state(input.item.identity, "Enabled", input.enabled ? "1" : "0");

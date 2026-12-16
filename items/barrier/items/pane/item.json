@@ -17,9 +17,11 @@
   "entrypoints": {
     "property_menu": "editor::PropertyMenuPlan barrier::property_menu(const editor::PropertyMenuInput &in)",
     "definition": "editor::Definition barrier::definition(const editor::ItemInput &in)",
+    "validation": "editor::ValidationPlan barrier::validation(const barrier::ValidationInput &in)",
     "relationship": "editor::RelationshipPlan barrier::relationship(const editor::RelationshipInput &in)",
     "related_policy": "editor::RelatedPlan barrier::related_policy(const editor::ItemInput &in)",
     "placed": "editor::EditPlan barrier::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan barrier::restored(const editor::RelatedInput &in)",
     "removing": "editor::EditPlan barrier::removing(const editor::RelatedInput &in)",
     "changed_pose": "editor::EditPlan barrier::changed_pose(const editor::PoseChangeInput &in)",
     "occupancy_terrain_queries": "editor::TerrainCellQueries barrier::occupancy_terrain_queries(const editor::OccupancyInput &in)",
@@ -38,7 +40,11 @@
     "export_entities": "void barrier::export_entities(EntityBuilder@, const editor::ExportInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_BARRIER"]
+    "types": ["ITEM_BARRIER"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_BARRIER_TYPE", "property": "BarrierType",
+        "values": {"0": "glass", "1": "grating"}}
+    ]
   },
   "resources": [
     {

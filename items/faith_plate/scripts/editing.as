@@ -1,4 +1,11 @@
 namespace faith_plate {
+    editor::ValidationPlan target_validation(const editor::ValidationInput &in input) {
+        // Targets clear the submerged error.
+        editor::ValidationPlan result;
+        result.errors = input.errors & ~uint(4);
+        return result;
+    }
+
     editor::ControlPresentation control_presentation(const editor::ItemInput &in input) {
         editor::ControlPresentation result;
         result.adjusting = "Adjusting faith-plate flight path.";

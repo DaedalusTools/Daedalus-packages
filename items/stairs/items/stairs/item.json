@@ -29,7 +29,11 @@
     "finish_tile_queries": "editor::FinalTileEdits stairs::finish_tiles(const editor::FinalTileInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_PANEL_STAIRS"]
+    "types": ["ITEM_PANEL_STAIRS"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_START_DEPLOYED", "property": "StartDeployed"}
+    ]
   },
   "scripts": ["definition.as", "block.as", "tops.as", "dynamic.as", "portal1.as", "export.as"],
   "resources": [

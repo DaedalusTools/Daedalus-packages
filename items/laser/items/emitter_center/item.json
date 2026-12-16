@@ -34,7 +34,11 @@
     "map_features": "editor::FeaturePlan laser::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_LASER_EMITTER_CENTER"]
+    "types": ["ITEM_LASER_EMITTER_CENTER", "ITEM_LASER_EMITTER_OFFSET"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"}
+    ]
   },
   "resources": [
     {

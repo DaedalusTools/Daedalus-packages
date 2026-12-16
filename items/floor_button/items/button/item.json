@@ -62,6 +62,10 @@
     "map_features": "editor::FeaturePlan floor_button::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_BUTTON_FLOOR"]
+    "types": ["ITEM_BUTTON_FLOOR"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_BUTTON_TYPE", "property": "ButtonType",
+        "values": {"0": "weighted", "1": "cube", "2": "sphere"}}
+    ]
   }
 }

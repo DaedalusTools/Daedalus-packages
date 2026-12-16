@@ -1,4 +1,12 @@
 namespace rail {
+    class ValidationInput {
+        editor::Item item;
+        array<editor::Item> related;
+        uint errors = 0;
+        int standard_inputs = 0;
+        array<editor::ValidationVoxelFact> occupied_voxels;
+    }
+
     editor::PropertyMenuPlan property_menu(const editor::PropertyMenuInput &in input) {
         editor::PropertyMenuPlan result;
         if (input.property == "StartActive") {
@@ -100,12 +108,16 @@ namespace rail {
         return result;
     }
 
-    editor::ValidationPlan validation(const editor::ValidationInput &in input) {
+    editor::ValidationPlan validation(const ValidationInput &in input) {
+        // All occupied voxels must have goo above.
         editor::ValidationPlan result; result.errors = input.errors;
         for (int slot = 0; slot < 4; ++slot)
             if (extent(input.related, slot).identity == 0) {
                 result.diagnostic = "Rail requires four distinct owned extent slots."; return result;
             }
+        result.errors |= 4;
+        for (uint index = 0; index < input.occupied_voxels.length(); ++index)
+            if (!input.occupied_voxels[index].above_occupied) result.errors &= ~uint(4);
         if (input.standard_inputs == 0 &&
             (input.item.property("Oscillate") != "1" || input.item.property("StartActive") != "1"))
             result.errors |= 16;

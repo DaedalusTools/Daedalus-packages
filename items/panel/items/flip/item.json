@@ -25,7 +25,10 @@
   },
   "instance_paths": ["instances/BEE2/clean/items/panel_flip.vmf"],
   "peti_import": {
-    "types": ["ITEM_PANEL_FLIP"]
+    "types": ["ITEM_PANEL_FLIP"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"}
+    ]
   },
   "resources": [
     {

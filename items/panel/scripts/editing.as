@@ -1,4 +1,16 @@
 namespace panel {
+    class ValidationInput {
+        uint errors = 0;
+        bool anchor_field_one = false;
+    }
+
+    editor::ValidationPlan validation(const ValidationInput &in input) {
+        // Only interior goo keeps the submerged error.
+        editor::ValidationPlan result;
+        result.errors = input.anchor_field_one ? input.errors : input.errors & ~uint(4);
+        return result;
+    }
+
     editor::PropertyMenuPlan property_menu(const editor::PropertyMenuInput &in input) {
         editor::PropertyMenuPlan result;
         if (input.property == "AngledPanelType") {

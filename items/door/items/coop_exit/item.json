@@ -41,6 +41,7 @@
     "related_policy": "editor::RelatedPlan door::related_policy(const editor::ItemInput &in)",
     "random_variant_count": "editor::RandomVariantPlan door::random_variant_count(const editor::RelatedInput &in)",
     "enabled": "editor::BooleanResult door::enabled(const editor::ItemInput &in)",
+    "validation": "editor::ValidationPlan door::validation(const editor::ValidationInput &in)",
     "set_enabled": "editor::EditPlan door::set_enabled(const editor::EnablementInput &in)",
     "placed": "editor::EditPlan door::placed(const editor::PlacementInput &in)",
     "restored": "editor::EditPlan door::restored(const editor::RelatedInput &in)",
@@ -56,7 +57,16 @@
     "terrain_clearance": "editor::OccupancyPlan door::occupancy(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_COOP_EXIT_DOOR"]
+    "types": ["ITEM_COOP_EXIT_DOOR"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_DOOR_IS_COOP", "property": "CoopDoor"},
+      {"field": "ITEM_PROPERTY_COOP_EXIT_STARTS_LOCKED", "property": "StartLocked"}
+    ],
+    "state": [
+      {"field": "DoorInstanceID", "state": "DoorInstanceID"},
+      {"field": "Enabled", "state": "Enabled"}
+    ]
   },
   "resources": [
     {

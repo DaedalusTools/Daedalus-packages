@@ -80,6 +80,12 @@ namespace barrier {
         }
     }
 
+    editor::EditPlan restored(const editor::RelatedInput &in input) {
+        editor::EditPlan result;
+        sample(result, input.item, input.related);
+        return result;
+    }
+
     // three owned children at the
     // anchor, oriented along the two lateral directions and the mount normal.
     editor::EditPlan placed(const editor::PlacementInput &in input) {
@@ -109,7 +115,7 @@ namespace barrier {
         editor::EditPlan result;
         for (int slot = 0; slot < 3; ++slot) {
             editor::Item child = extent(input.related, slot);
-            if (child.identity == 0 || child.saved("byte10", "0") != "0") return result;
+            if (child.identity == 0) return result;
         }
         for (int slot = 0; slot < 3; ++slot) {
             editor::Item child = extent(input.related, slot);
@@ -125,6 +131,13 @@ namespace barrier {
         if (input.added && input.relationship == "CONNECTION_BARRIER_ANCHOR_TO_EXTENT" &&
             input.target == input.item.identity)
             result.state(input.item.identity, "Owner", "" + input.source);
+        return result;
+    }
+
+    editor::EditPlan extent_restored(const editor::RelatedInput &in input) {
+        editor::EditPlan result;
+        editor::Item parent = owner(input.related);
+        result.state(input.item.identity, "Owner", "" + parent.identity);
         return result;
     }
 

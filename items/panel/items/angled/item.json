@@ -22,6 +22,7 @@
     "property_menu": "editor::PropertyMenuPlan panel::property_menu(const editor::PropertyMenuInput &in)",
     "removing": "editor::EditPlan panel::removal_edits(const editor::RelatedInput &in)",
     "definition": "editor::Definition panel::angled_definition(const editor::ItemInput &in)",
+    "validation": "editor::ValidationPlan panel::validation(const panel::ValidationInput &in)",
     "occupancy": "editor::OccupancyPlan panel::declared_occupancy(const editor::ItemInput &in)",
     "grid_placement": "editor::GridPlan panel::grid_placement(const editor::ItemInput &in)",
     "surface_registration": "editor::SurfaceRegistrationPlan panel::surface_registration(const editor::ItemInput &in)",

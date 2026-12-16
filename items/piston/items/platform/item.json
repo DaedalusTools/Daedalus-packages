@@ -34,7 +34,7 @@
     "property_changed": "editor::EditPlan piston::property_changed(const editor::PropertyInput &in)",
     "connection_changed": "editor::EditPlan piston::connection_changed(const editor::ConnectionInput &in)",
     "movement_queries": "editor::SurfaceWalkQueries piston::movement_queries(const editor::MovementInput &in)",
-    "validation": "editor::ValidationPlan piston::validation(const editor::ValidationInput &in)",
+    "validation": "editor::ValidationPlan piston::validation(const piston::ValidationInput &in)",
     "occupancy": "editor::OccupancyPlan piston::occupancy(const editor::OccupancyInput &in)",
     "grid_placement": "editor::GridPlan piston::grid_placement(const editor::ItemInput &in)",
     "surface_registration": "editor::SurfaceRegistrationPlan piston::surface_registration(const editor::ItemInput &in)",
@@ -47,7 +47,14 @@
     "map_features": "editor::FeaturePlan piston::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_PISTON_PLATFORM"]
+    "types": ["ITEM_PISTON_PLATFORM"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_PISTON_LIFT_BOTTOM_LEVEL", "property": "BottomLevel"},
+      {"field": "ITEM_PROPERTY_PISTON_LIFT_TOP_LEVEL", "property": "TopLevel"},
+      {"field": "ITEM_PROPERTY_PISTON_LIFT_START_UP", "property": "StartUp"},
+      {"field": "ITEM_PROPERTY_PISTON_ALLOW_AUTO_TRIGGER", "property": "AutoTrigger"}
+    ]
   },
   "resources": [
     {

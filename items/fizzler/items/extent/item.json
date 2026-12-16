@@ -28,5 +28,15 @@
     "export_plan": "editor::ExportPlan fizzler::extent_export(const editor::ExportInput &in)",
     "export_points": "editor::PointEntities fizzler::extent_points(const editor::ExportInput &in)"
   },
-  "scripts": ["editing.as"]
+  "scripts": ["editing.as"],
+  "peti_import": {
+    "types": ["ITEM_BARRIER_HAZARD_EXTENT"],
+    "relationships": [
+      {
+        "type": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+        "state": "HazardSlot",
+        "slot_directions": ["opposite_world_side", "world_side"]
+      }
+    ]
+  }
 }

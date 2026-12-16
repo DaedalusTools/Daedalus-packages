@@ -36,7 +36,13 @@
     "map_features": "editor::FeaturePlan funnel::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_TBEAM"]
+    "types": ["ITEM_TBEAM"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT_POLARITY", "property": "ConnectionCountPolarity"},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"},
+      {"field": "ITEM_PROPERTY_START_REVERSED", "property": "StartReversed"}
+    ]
   },
   "scripts": ["definition.as", "editing.as", "surfaces.as", "collision.as", "export.as"],
   "resources": [

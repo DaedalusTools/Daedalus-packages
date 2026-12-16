@@ -51,7 +51,16 @@
   },
   "scripts": ["presentation.as"],
   "peti_import": {
-    "types": ["ITEM_DROPPER_CUBE"]
+    "types": ["ITEM_DROPPER_CUBE"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CUBE_TYPE", "property": "CubeType",
+        "values": {"0": "weighted", "1": "companion", "2": "reflection", "3": "sphere", "4": "franken"}},
+      {"field": "ITEM_PROPERTY_DROPPER_ENABLED", "property": "DropperEnabled"},
+      {"field": "ITEM_PROPERTY_AUTO_DROP_CUBE", "property": "AutoDrop"},
+      {"field": "ITEM_PROPERTY_AUTO_RESPAWN_CUBE", "property": "AutoRespawn"},
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_DROPPER_FALL_STRAIGHT_DOWN", "property": "ItemFallStraightDown"}
+    ]
   },
   "resources": [
     {

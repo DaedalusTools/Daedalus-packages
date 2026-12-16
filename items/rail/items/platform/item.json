@@ -35,7 +35,7 @@
     "removing": "editor::EditPlan rail::removing(const editor::RelatedInput &in)",
     "changed_pose": "editor::EditPlan rail::changed_pose(const editor::PoseChangeInput &in)",
     "movement_queries": "editor::SurfaceWalkQueries rail::movement_queries(const editor::MovementInput &in)",
-    "validation": "editor::ValidationPlan rail::validation(const editor::ValidationInput &in)",
+    "validation": "editor::ValidationPlan rail::validation(const rail::ValidationInput &in)",
     "occupancy": "editor::OccupancyPlan rail::occupancy(const editor::OccupancyInput &in)",
     "grid_placement": "editor::GridPlan rail::grid_placement(const editor::ItemInput &in)",
     "surface_registration": "editor::SurfaceRegistrationPlan rail::surface_registration(const editor::ItemInput &in)",

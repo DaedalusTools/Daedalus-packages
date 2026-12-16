@@ -39,5 +39,11 @@
         {"id": "prev_sel_dest_arrow_3ds", "file": "models/puzzlemaker/selection_destination_arrow.3ds"}
       ]
     }
-  ]
+  ],
+  "peti_import": {
+    "types": ["ITEM_PISTON_PLATFORM_EXTENT"],
+    "state": [
+      {"field": "EndHandle", "state": "ExtentSlot"}
+    ]
+  }
 }

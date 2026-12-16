@@ -3,7 +3,7 @@
   "role": "items",
   "settings_namespace": "VALVE_TEST_ELEM",
   "settings": [
-    {"id": "allowbrushstair", "label": "Allow Block Stairs", "type": "boolean", "default": true}
+    {"id": "allowbrushstair", "label": "Allow Block Stairs", "type": "boolean", "default": false}
   ],
   "dependencies": ["panel"],
   "resources": [

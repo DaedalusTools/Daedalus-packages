@@ -7,13 +7,13 @@
   "partner_relationship": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
   "durable_fields": [
     {"id": "ExtentSlot", "type": "integer", "default": 0},
-    {"id": "Owner", "type": "integer", "default": 0},
-    {"id": "byte10", "type": "integer", "default": 0}
+    {"id": "Owner", "type": "integer", "default": 0}
   ],
   "entrypoints": {
     "definition": "editor::Definition barrier::extent_definition(const editor::ItemInput &in)",
     "relationship": "editor::RelationshipPlan barrier::relationship(const editor::RelationshipInput &in)",
     "related_policy": "editor::RelatedPlan barrier::extent_related_policy(const editor::ItemInput &in)",
+    "restored": "editor::EditPlan barrier::extent_restored(const editor::RelatedInput &in)",
     "connection_changed": "editor::EditPlan barrier::extent_connection_changed(const editor::ConnectionInput &in)",
     "movement_queries": "editor::SurfaceWalkQueries barrier::movement_queries(const editor::MovementInput &in)",
     "movement": "editor::EditPlan barrier::movement(const editor::MovementInput &in)",
@@ -25,5 +25,15 @@
     "scene": "editor::ScenePlan barrier::extent_scene(const editor::ModelInput &in)",
     "export_plan": "editor::ExportPlan barrier::extent_export(const editor::ExportInput &in)",
     "export_points": "editor::PointEntities barrier::extent_points(const editor::ExportInput &in)"
+  },
+  "peti_import": {
+    "types": ["ITEM_BARRIER_EXTENT"],
+    "relationships": [
+      {
+        "type": "CONNECTION_BARRIER_ANCHOR_TO_EXTENT",
+        "state": "ExtentSlot",
+        "slot_directions": ["side", "normal", "opposite_side"]
+      }
+    ]
   }
 }

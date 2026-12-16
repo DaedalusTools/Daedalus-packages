@@ -47,7 +47,14 @@
     "grid_placement": "editor::GridPlan cube_package::grid_placement(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_CUBE"]
+    "types": ["ITEM_CUBE"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CUBE_TYPE", "property": "CubeType",
+        "values": {"0": "weighted", "1": "companion", "2": "reflection", "3": "sphere", "4": "franken"}},
+      {"field": "ITEM_PROPERTY_DROPPER_ENABLED", "property": "DropperEnabled"},
+      {"field": "ITEM_PROPERTY_AUTO_DROP_CUBE", "property": "AutoDrop"},
+      {"field": "ITEM_PROPERTY_AUTO_RESPAWN_CUBE", "property": "AutoRespawn"}
+    ]
   },
   "resources": [
     {

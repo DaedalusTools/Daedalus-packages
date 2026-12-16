@@ -1,4 +1,22 @@
 namespace barrier {
+    class ValidationInput {
+        editor::Item item;
+        uint errors = 0;
+        array<editor::ValidationVoxelFact> occupied_voxels;
+    }
+
+    editor::ValidationPlan validation(const ValidationInput &in input) {
+        // Downward panes permit surface goo, not interior goo.
+        editor::ValidationPlan result;
+        result.errors = input.errors;
+        if ((result.errors & 4) != 0 && input.item.pose.forward.z == -1) {
+            result.errors &= ~uint(4);
+            for (uint index = 0; index < input.occupied_voxels.length(); ++index)
+                if (input.occupied_voxels[index].field_one) result.errors |= 4;
+        }
+        return result;
+    }
+
     editor::PropertyMenuPlan property_menu(const editor::PropertyMenuInput &in input) {
         editor::PropertyMenuPlan result;
         if (input.property == "BarrierType") {

@@ -13,6 +13,7 @@
   "entrypoints": {
     "occupancy": "editor::OccupancyPlan faith_plate::occupancy(const editor::ItemInput &in)",
     "definition": "editor::Definition faith_plate::definition(const editor::ItemInput &in)",
+    "validation": "editor::ValidationPlan faith_plate::target_validation(const editor::ValidationInput &in)",
     "relationship": "editor::RelationshipPlan faith_plate::relationship(const editor::RelationshipInput &in)",
     "placed": "editor::EditPlan faith_plate::placed(const editor::PlacementInput &in)",
     "removing": "editor::EditPlan faith_plate::removing(const editor::RelatedInput &in)",
@@ -39,5 +40,11 @@
         {"id": "bullseye", "engine_path": "materials/signage/mgf_overlay_bullseye.vmt"}
       ]
     }
-  ]
+  ],
+  "peti_import": {
+    "types": ["ITEM_CATAPULT_TARGET"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_VERTICAL_ALIGNMENT", "property": "VerticalAlignment"}
+    ]
+  }
 }

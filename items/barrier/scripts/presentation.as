@@ -200,9 +200,7 @@ namespace barrier {
         if ((input.modes & 8) == 0 || !handles_visible(input)) return;
         editor::Item first = extent(input.related, 0), top = extent(input.related, 1),
                      last = extent(input.related, 2);
-        if (first.identity == 0 || top.identity == 0 || last.identity == 0 ||
-            first.saved("byte10", "0") != "0" || top.saved("byte10", "0") != "0" ||
-            last.saved("byte10", "0") != "0") return;
+        if (first.identity == 0 || top.identity == 0 || last.identity == 0) return;
         editor::Vector common = input.item.pose.offset + editor::Vector(0.5, 0.5, 0.5) -
                                 input.item.pose.forward * 0.45;
         editor::Vector parent_phase = pose_position(input.item.pose) - input.item.pose.cell;

@@ -91,6 +91,10 @@
     "map_features": "editor::FeaturePlan light_bridge::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_LIGHT_BRIDGE"]
+    "types": ["ITEM_LIGHT_BRIDGE"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"}
+    ]
   }
 }

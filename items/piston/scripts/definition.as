@@ -1,4 +1,11 @@
 namespace piston {
+    class ValidationInput {
+        editor::Item item;
+        array<editor::Item> related;
+        uint errors = 0;
+        array<editor::ValidationVoxelFact> occupied_voxels;
+    }
+
     editor::PropertyMenuPlan property_menu(const editor::PropertyMenuInput &in input) {
         editor::PropertyMenuPlan result;
         if (!(input.property == "AutoDrop"))
@@ -32,7 +39,8 @@ namespace piston {
                 editor::Field("SOUND_DELETED", "P2Editor.RemoveOther")};
             result.variants.insertLast(variant);
         }
-        for (int level = 0; level >= -1; --level) {
+        // Embedded declarations start one voxel behind their authored position.
+        for (int level = -1; level >= -2; --level) {
             editor::Voxel voxel;
             voxel.position = editor::Vector(0, 0, level);
             voxel.embedded = true; voxel.anchor = false;
@@ -80,7 +88,7 @@ namespace piston {
     editor::OccupancyPlan occupancy(const editor::OccupancyInput &in input) {
         editor::OccupancyPlan result; result.visible = !input.item.hidden; result.replace_voxels = true;
         editor::Vector normal = input.item.pose.normal;
-        for (int level = 0; level >= -1; --level) {
+        for (int level = -1; level >= -2; --level) {
             editor::OccupiedVoxel embedded;
             embedded.position = input.item.pose.cell + normal * level;
             embedded.embedded = embedded.full = true;
@@ -112,8 +120,12 @@ namespace piston {
         return result;
     }
 
-    editor::ValidationPlan validation(const editor::ValidationInput &in input) {
+    editor::ValidationPlan validation(const ValidationInput &in input) {
+        // All occupied voxels must have goo in front.
         editor::ValidationPlan result;
+        result.errors = input.errors | 4;
+        for (uint index = 0; index < input.occupied_voxels.length(); ++index)
+            if (!input.occupied_voxels[index].normal_occupied) result.errors &= ~uint(4);
         editor::Item first = extent(input.related, 0), second = extent(input.related, 1);
         if (first.identity == 0 || second.identity == 0)
             result.diagnostic = "Piston requires two distinct owned extent slots.";
