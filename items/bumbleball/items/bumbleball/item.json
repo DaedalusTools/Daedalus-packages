@@ -1,7 +1,7 @@
 {
   "id": "bumbleball",
   "label": "Bumbleball",
-  "authors": ["Moth", "Skotty"],
+  "authors": ["Mesos", "Moth", "Skotty"],
   "description": "Bumbleballs are large balls raised on spikes which hop around whenever players are not looking at them.\n\n* They are not affected by gels.\n* The ball will still hop around if players look at it through portals.\n* They activate regular and Ball buttons - while pressing buttons the Bumbleball is disabled.\n\nThe original can be downloaded at [ThinkingWithPortals](https://forums.thinking.withportals.com/downloads.php?view=detail&df_id=1377).",
   "infoURL": "https://developer.valvesoftware.com/wiki/Portal_2_Puzzle_Maker/Cube",
   "partner_relationship": "CONNECTION_BOX_DROPPER",
@@ -42,6 +42,16 @@
     {
       "icons": [
         {"id": "icon", "file": "icon.png"}
+      ]
+    },
+    {
+      "editor": [
+        {"id": "preview_model", "file": "daedalus_bumbleball.mdl", "preview_selection": "bumbleball.bumbleball:selection_ground"},
+        {"id": "preview_hover_model", "file": "daedalus_bumbleball.mdl", "preview_selection": "bumbleball.bumbleball:selection_hover"},
+        {"id": "selection_ground", "file": "selection_ground.3ds"},
+        {"id": "selection_hover", "file": "selection_hover.3ds"},
+        {"id": "preview_material", "file": "bumbleball_editor.vmt", "source_path": "materials/models/mesos/daedalus_bumbleball/bumbleball_editor.vmt"},
+        {"id": "preview_texture", "file": "bumbleball_editor.vtf", "source_path": "materials/models/mesos/daedalus_bumbleball/bumbleball_editor.vtf"}
       ]
     },
     {

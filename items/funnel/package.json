@@ -1,6 +1,9 @@
 {
   "id": "funnel",
   "role": "items",
+  "visual_effects": [
+    {"id": "spin", "label": "Funnel spin", "default": true}
+  ],
   "dependencies": ["clean"],
   "settings_namespace": "VALVE_TEST_ELEM",
   "settings": [

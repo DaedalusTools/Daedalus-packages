@@ -38,7 +38,17 @@
     "map_features": "editor::FeaturePlan paint::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_PAINT_SPLAT"]
+    "types": ["ITEM_PAINT_SPLAT"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_PAINT_TYPE", "property": "PaintType",
+        "values": {"0": "bounce", "1": "speed", "2": "portal", "3": "erase"}},
+      {"field": "ITEM_PROPERTY_DROPPER_ENABLED", "property": "DropperEnabled"},
+      {"field": "ITEM_PROPERTY_ALLOW_STREAK_PAINT", "property": "AllowStreak"},
+      {"field": "ITEM_PROPERTY_PAINT_FLOW_TYPE", "property": "PaintFlowType",
+        "values": {"0": "light", "1": "medium", "2": "heavy", "3": "drip", "4": "bomb"}},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"},
+      {"field": "ITEM_PROPERTY_PAINT_EXPORT_TYPE", "property": "PaintExportType"}
+    ]
   },
   "scripts": ["definition.as"],
   "resources": [

@@ -7,6 +7,7 @@
   "partner_relationship": "CONNECTION_PAINT_DROPPER",
   "scene_modes": 40,
   "scene_depends_on_view": true,
+  "scene_depends_on_movement": true,
   "variants": ["dropper"],
   "properties": [
     {"id": "ConnectionCount", "label": "Connections", "type": "integer", "default": 0, "minimum": 0},
@@ -47,7 +48,18 @@
     "map_features": "editor::FeaturePlan paint::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_DROPPER_PAINT"]
+    "types": ["ITEM_DROPPER_PAINT"],
+    "properties": [
+      {"field": "ITEM_PROPERTY_CONNECTION_COUNT", "property": "ConnectionCount"},
+      {"field": "ITEM_PROPERTY_PAINT_TYPE", "property": "PaintType",
+        "values": {"0": "bounce", "1": "speed", "2": "portal", "3": "erase", "4": "reflection"}},
+      {"field": "ITEM_PROPERTY_DROPPER_ENABLED", "property": "DropperEnabled"},
+      {"field": "ITEM_PROPERTY_ALLOW_STREAK_PAINT", "property": "AllowStreak"},
+      {"field": "ITEM_PROPERTY_PAINT_FLOW_TYPE", "property": "PaintFlowType",
+        "values": {"0": "light", "1": "medium", "2": "heavy", "3": "drip", "4": "bomb"}},
+      {"field": "ITEM_PROPERTY_START_ENABLED", "property": "StartEnabled"},
+      {"field": "ITEM_PROPERTY_PAINT_EXPORT_TYPE", "property": "PaintExportType"}
+    ]
   },
   "scripts": ["definition.as"],
   "resources": [

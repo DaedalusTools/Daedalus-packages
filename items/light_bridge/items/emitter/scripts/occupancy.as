@@ -54,6 +54,7 @@ namespace light_bridge {
             editor::OccupiedVoxel field;
             field.position = input.item.pose.cell + input.item.pose.normal * step;
             field.full = true;
+            field.may_own_surface = false;
             for (uint lane = 0; lane < lanes.length(); ++lane)
                 append_patch(field, lanes[lane], tangent, editor::Vector(), 4);
             result.voxels.insertLast(field);

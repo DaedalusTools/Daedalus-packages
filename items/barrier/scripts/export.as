@@ -12,6 +12,7 @@ namespace barrier {
 
     editor::SpatialQueries export_spatial_queries(const editor::ExportInput &in input) {
         editor::SpatialQueries result;
+        result.logic_origin = true;
         result.item_types = {"barrier.pane"};
         result.item_relationships = true;
         Bounds shape = bounds(input.item, input.related, input.chamber_size);
@@ -61,8 +62,6 @@ namespace barrier {
             if (contains(earlier[index], cell)) return false;
         return true;
     }
-
-    int rounded(double value) { return int(value < 0 ? value - 0.5 : value + 0.5); }
 
     int floor_div(int value, int divisor) {
         int quotient = value / divisor;
@@ -246,8 +245,8 @@ namespace barrier {
         double scale = grating ? 0.25 : 0.15;
         TextureAxis uaxis(u.x, u.y, u.z, 0, scale), vaxis(v.x, v.y, v.z, 0, scale);
         string material = resource::material_name(grating ? "barrier.pane:grating" : "barrier.pane:glass");
-        editor::Vector entity_origin = (input.item.pose.cell + editor::Vector(0.5, 0.5, 0.5) + normal * 0.95) * 128;
-        entity_origin = editor::Vector(rounded(entity_origin.x), rounded(entity_origin.y), rounded(entity_origin.z));
+        editor::Vector phase(input.item.pose.phase_x * 32, input.item.pose.phase_y * 32, input.item.pose.phase_z * 32);
+        editor::Vector entity_origin = input.logic_origin - phase;
         string filter_name = "barrier_grating_filter_" + input.item.identity;
         for (uint index = 0; index < panes.length(); ++index) {
                     editor::Vector origin = grating ? entity_origin : editor::Vector();

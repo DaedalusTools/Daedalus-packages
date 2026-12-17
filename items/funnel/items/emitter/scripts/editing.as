@@ -2,8 +2,8 @@ namespace funnel {
     class SceneInput {
         editor::Item item;
         uint modes = 40, selected = 0;
-        double zoom_fraction = 0;
         array<editor::Vector> projection_hits;
+        array<string> disabled_scene_details;
     }
     editor::EditPlan placed(const editor::PlacementInput &in input) {
         return editor::EditPlan();
@@ -66,7 +66,11 @@ namespace funnel {
         editor::ScenePlan result;
         if (input.item.hidden)
             return result;
-        result.models.insertLast(editor::Model());
+        double spin_degrees_per_second =
+            input.disabled_scene_details.find("funnel:spin") >= 0 ? 0 : -12;
+        editor::Model emitter;
+        emitter.spin_degrees_per_second = spin_degrees_per_second;
+        result.models.insertLast(emitter);
         if ((input.modes & 8) == 0 || input.projection_hits.length() == 0)
             return result;
         // Zoom changes guide width, not animation speed.
@@ -74,7 +78,7 @@ namespace funnel {
         bool reverse = input.item.property("StartReversed", "0") == "1";
         bool selected = input.selected == input.item.identity || input.item.handle_state != 0;
         int alpha = selected ? 170 : 120;
-        float width = enabled ? float((selected ? 7 : 5) - input.zoom_fraction * 3) : 2;
+        float width = enabled ? float(selected ? 7 : 5) : 2;
         editor::Vector normal = input.item.pose.normal;
         editor::Vector difference = input.projection_hits[0] - input.item.draw_position;
         int samples = int(math::vector_length(difference) + 0.5) * 6 + 3;
@@ -100,6 +104,10 @@ namespace funnel {
                                         base + normal * float((index + 1) / 6.0) + radius,
                                         pass == 0 ? main : inner);
                     guide.width = pass == 0 ? int(width) : 1;
+                    guide.zoom_width_scale = pass == 0 && enabled ? -3 : 0;
+                    guide.spin_origin = base;
+                    guide.spin_axis = normal;
+                    guide.spin_degrees_per_second = spin_degrees_per_second;
                     result.guides.insertLast(guide);
                 }
             }

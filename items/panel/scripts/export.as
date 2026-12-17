@@ -8,6 +8,11 @@ namespace panel {
     string panel_saved_settings_diagnostic(const editor::Item &in item, bool is_flip) {
         for (uint index = 0; index < item.properties.length(); ++index) {
             string name = item.properties[index].name;
+            if (item.child == "angled" &&
+                ((name == "ForcePlacement" && item.properties[index].value == "0") ||
+                 (name == "HelperRadius" && item.properties[index].value == "64") ||
+                 (name == "UseHelperAngles" && item.properties[index].value == "0")))
+                continue;
             bool supported = name == "ConnectionCount" ||
                 (is_flip ? name == "StartReversed" :
                  name == "AngledPanelType" || name == "StartDeployed" ||

@@ -33,7 +33,6 @@ namespace barrier {
         editor::Definition result;
         result.target_name = "g";
         result.handle = editor::HANDLE_FOUR_DIRECTIONS;
-        result.can_anchor_on_barriers = true;
         result.occupies_voxel = false;
         result.subtype_property = "BarrierType";
         result.export_offset = editor::Vector(64, 64, 64);

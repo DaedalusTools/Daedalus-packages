@@ -163,12 +163,16 @@ namespace editor {
         Vector angles, position, scale = Vector(1, 1, 1);
         uint color = 0xffffffff;
         double overlay_alpha = 1, initial_animation_cycle = 0;
+        double spin_degrees_per_second = 0;
     }
 
     shared class Guide {
         Vector first, last;
+        Vector spin_origin, spin_axis;
         uint color = 0, end_color = 0;
         double width = 2, dash_pixels = 10;
+        double zoom_width_scale = 0;
+        double spin_degrees_per_second = 0;
         bool dashed = false, gradient = false, state_call = false, error_link = false, always_depth = false;
         int world_dash_count = 0;
         Guide() {}
@@ -531,7 +535,7 @@ namespace editor {
     shared class OccupiedVoxel {
         Vector position;
         uint collide_type = 0, collide_against = 0;
-        bool embedded = false, anchor = false, full = false;
+        bool embedded = false, anchor = false, full = false, may_own_surface = true;
         array<Region> sample_regions;
         array<OccupancyPatch> patches;
         array<VoxelSurface> surfaces;
