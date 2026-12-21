@@ -64,18 +64,31 @@ namespace observation {
         return result;
     }
 
+    void create_extent(editor::EditPlan &inout result, const editor::Item &in item, int slot) {
+        int64 reference = -1 - slot;
+        double offset = parseFloat(item.saved("ExtentOffset" + slot, "0"));
+        editor::Pose pose = extent_pose(item.pose, slot, offset);
+        result.create(reference, "extent", pose);
+        result.set_pose(reference, pose);
+        result.state(reference, "ExtentSlot", "" + slot);
+        result.connect(item.identity, reference, "CONNECTION_OBSERVATION_TO_EXTENT");
+    }
+
     editor::EditPlan placed(const editor::PlacementInput &in input) {
         editor::EditPlan result;
         if (input.related.length() != 0) {
             result.diagnostic = "Cannot recreate existing observation room extents.";
             return result;
         }
+        for (int slot = 0; slot < 2; ++slot) create_extent(result, input.item, slot);
+        return result;
+    }
+
+    editor::EditPlan restored(const editor::RelatedInput &in input) {
+        editor::EditPlan result;
         for (int slot = 0; slot < 2; ++slot) {
-            int64 reference = -1 - slot;
-            result.create(reference, "extent", extent_pose(input.item.pose, slot, 0));
-            result.state(reference, "ExtentSlot", "" + slot);
-            result.connect(input.item.identity, reference, "CONNECTION_OBSERVATION_TO_EXTENT");
-            result.state(input.item.identity, "ExtentOffset" + slot, "0");
+            if (extent(input.related, slot).identity != 0) continue;
+            create_extent(result, input.item, slot);
         }
         return result;
     }

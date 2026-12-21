@@ -17,6 +17,7 @@
     "relationship": "editor::RelationshipPlan observation::relationship(const editor::RelationshipInput &in)",
     "related_policy": "editor::RelatedPlan observation::related_policy(const editor::ItemInput &in)",
     "placed": "editor::EditPlan observation::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan observation::restored(const editor::RelatedInput &in)",
     "removing": "editor::EditPlan observation::removing(const editor::RelatedInput &in)",
     "changed_pose": "editor::EditPlan observation::changed_pose(const editor::PoseChangeInput &in)",
     "grid_placement": "editor::GridPlan observation::window_grid(const editor::ItemInput &in)",

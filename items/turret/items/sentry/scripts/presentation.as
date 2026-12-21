@@ -1,5 +1,4 @@
 namespace math {
-    import double degrees_per_radian() from "math";
     import double radians_per_degree() from "math";
 }
 
@@ -39,14 +38,7 @@ namespace turret {
             return result;
         editor::Model model;
         model.absolute_angles = true;
-        // Rotate the floor-mounted handle in five-degree steps.
-        float handle_radians = float(-double(input.item.handle_state) * 5 * math::radians_per_degree());
-        float cosine = cos(handle_radians), sine = sin(handle_radians);
-        float facing_x = float(input.item.pose.forward.x), facing_y = float(input.item.pose.forward.y);
-        float rotated_x = cosine * facing_x - sine * facing_y;
-        float rotated_y = sine * facing_x + cosine * facing_y;
-        model.angles.y = float(atan2(double(rotated_y), double(rotated_x))) *
-                         float(math::degrees_per_radian());
+        model.angles = input.item.angles + input.item.render_angles;
         result.models.insertLast(model);
         bool current = input.current.identity == input.item.identity && input.current.identity != 0;
         bool matching = input.current.identity != 0 && input.current.type == input.item.type;
