@@ -50,6 +50,10 @@ namespace goo {
         return value >= 0 ? (value + divisor - 1) / divisor : value / divisor;
     }
 
+    int floor_div(int value, int divisor) {
+        return value / divisor - (value % divisor < 0 ? 1 : 0);
+    }
+
     bool complete_field_voxel(const editor::VolumeEmissionInput &in input, int size,
                               const editor::EmissionFieldRegion &in region, const array<int> &in voxel) {
         int count = 0;
@@ -85,9 +89,9 @@ namespace goo {
                 for (int side = 0; side < 2; ++side) {
                     int bound = side == 0 ? low[axis] : high[axis];
                     if (bound % size == 0) continue;
-                    int plane = side == 0 ? low[axis] / size : high[axis] / size;
-                    for (int first = low[a] / size; first < ceil_div(high[a], size); ++first)
-                        for (int second = low[b] / size; second < ceil_div(high[b], size); ++second) {
+                    int plane = floor_div(bound, size);
+                    for (int first = floor_div(low[a], size); first < ceil_div(high[a], size); ++first)
+                        for (int second = floor_div(low[b], size); second < ceil_div(high[b], size); ++second) {
                             array<int> voxel(3);
                             voxel[axis] = plane * size; voxel[a] = first * size; voxel[b] = second * size;
                             if (!complete_field_voxel(input, size, region, voxel)) return true;
@@ -147,10 +151,11 @@ namespace goo {
             if (region.id != "goo") continue;
             int z = int(region.minimum.z) * scale, limit = int(region.maximum.z) * scale;
             while (z < limit) {
-                int end = region.value == 2 ? ((z / 4) + 1) * 4 : limit;
+                int voxel_z = floor_div(z, 4);
+                int end = region.value == 2 ? (voxel_z + 1) * 4 : limit;
                 if (end > limit) end = limit;
                 int liquid_end = end;
-                if (region.value == 2 && liquid_end > (z / 4) * 4 + 3) liquid_end = (z / 4) * 4 + 3;
+                if (region.value == 2 && liquid_end > voxel_z * 4 + 3) liquid_end = voxel_z * 4 + 3;
                 if (liquid_end > z) {
                     if (spans.length() >= 8192) {
                         result.diagnostic = "Goo export complexity exceeds the brush workspace limit.";
@@ -178,7 +183,7 @@ namespace goo {
             prism.maximum = editor::Vector(first.x_end * 32, first.y_end * 32, end * 32);
             prism.medium = "goo";
             prism.units = 32;
-            prism.has_surface = last_value == 2 && end % 4 == 3;
+            prism.has_surface = last_value == 2 && end - floor_div(end, 4) * 4 == 3;
             result.prisms.insertLast(prism);
         }
         for (uint index = 0; index < spans.length();) {

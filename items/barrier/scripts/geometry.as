@@ -38,14 +38,15 @@ namespace barrier {
         else if (direction.z < -0.5) minimum.z -= distance;
     }
 
-    editor::Vector clamp(const editor::Vector &in point, const editor::Vector &in size) {
-        return editor::Vector(min(max(point.x, 0), size.x), min(max(point.y, 0), size.y),
-                              min(max(point.z, 0), size.z));
+    editor::Vector clamp(const editor::Vector &in point, const editor::Vector &in origin, const editor::Vector &in size) {
+        return editor::Vector(min(max(point.x, origin.x), origin.x + size.x),
+                              min(max(point.y, origin.y), origin.y + size.y),
+                              min(max(point.z, origin.z), origin.z + size.z));
     }
 
     // clamp opposite corners to raw dimensions and fall back to the anchor when extents are unavailable.
     Bounds bounds(const editor::Item &in item, const array<editor::Item> &in related,
-                  const editor::Vector &in size) {
+                  const editor::Vector &in origin, const editor::Vector &in size) {
         Bounds result;
         result.minimum = result.maximum = item.pose.cell;
         result.exact_minimum = item.pose.cell;
@@ -77,8 +78,8 @@ namespace barrier {
         extend_bounds(exact_minimum, exact_maximum, side, positive);
         extend_bounds(exact_minimum, exact_maximum, side * -1, negative);
         extend_bounds(exact_minimum, exact_maximum, item.pose.normal, height);
-        result.exact_minimum = clamp(exact_minimum, size);
-        result.exact_maximum = clamp(exact_maximum, size);
+        result.exact_minimum = clamp(exact_minimum, origin, size);
+        result.exact_maximum = clamp(exact_maximum, origin, size);
         result.minimum = editor::Vector(floor_cell(result.exact_minimum.x),
                                         floor_cell(result.exact_minimum.y),
                                         floor_cell(result.exact_minimum.z));

@@ -113,7 +113,7 @@ namespace editor {
         bool is_moving = false, is_palette_placement = false;
         int grid_units = 128;
         int storage_units = 128;
-        Vector chamber_size;
+        Vector chamber_origin, chamber_size;
         array<RegionFact> region_results;
         array<TerrainCellFact> terrain_facts;
         array<SpatialItem> spatial_items;
@@ -552,7 +552,7 @@ namespace editor {
         Item item;
         array<Item> related;
         int grid_units = 128;
-        Vector chamber_size;
+        Vector chamber_origin, chamber_size;
         array<SurfaceWalkResult> walks;
         array<ColumnRayResult> column_hits;
         array<Vector> projection_hits;
@@ -589,7 +589,7 @@ namespace editor {
     shared class SurfaceProbeInput {
         Item item;
         array<Item> related;
-        Vector first, second, chamber_size;
+        Vector first, second, chamber_origin, chamber_size;
         uint flags = 0;
         array<TerrainCellFact> terrain_facts;
         array<Vector> projection_hits;
@@ -894,7 +894,7 @@ namespace editor {
         Item item, partner;
         array<Item> related, partner_related;
         string target;
-        Vector origin, chamber_size, chamber_world_size;
+        Vector origin, chamber_origin, chamber_size, chamber_world_size;
         array<Vector> embedded_voxels;
         array<OccupancyFact> occupied_voxels;
         array<string> incoming_channels, outgoing_channels;

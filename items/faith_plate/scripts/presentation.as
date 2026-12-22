@@ -4,7 +4,6 @@ namespace faith_plate {
         editor::Model model; result.models.insertLast(model);
         if (is_target(input.item) || input.partner.identity == 0 || (input.modes & 8) == 0) return result;
         bool selected = input.selected == input.item.identity || input.selected == input.partner.identity;
-        if ((input.modes & 4) != 0 && !selected) return result;
         if (input.item.pose.cell == input.partner.pose.cell && input.item.pose.normal == input.partner.pose.normal)
             return result;
         editor::Vector start = surface(input.item), end = surface(input.partner) +

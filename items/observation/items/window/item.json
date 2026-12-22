@@ -35,6 +35,10 @@
   },
   "properties": [],
   "peti_import": {
-    "types": ["ITEM_OBSERVATION_ROOM", "ITEM_SECONDARY_OBSERVATION_ROOM"]
+    "types": ["ITEM_OBSERVATION_ROOM", "ITEM_SECONDARY_OBSERVATION_ROOM"],
+    "state": [
+      {"field": "Type", "state": "ExtentOffset1", 
+        "values": {"ITEM_OBSERVATION_ROOM": "1", "ITEM_SECONDARY_OBSERVATION_ROOM": "0"}}
+    ]
   }
 }

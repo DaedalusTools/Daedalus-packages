@@ -2,7 +2,7 @@ namespace barrier {
     editor::TerrainCellQueries occupancy_terrain_queries(const editor::OccupancyInput &in input) {
         editor::TerrainCellQueries result;
         if (input.chamber_size == editor::Vector()) return result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         if (!shape.usable) return result;
         for (int x = int(shape.minimum.x); x <= shape.maximum.x; ++x)
             for (int y = int(shape.minimum.y); y <= shape.maximum.y; ++y)
@@ -38,7 +38,7 @@ namespace barrier {
         editor::OccupancyPlan result;
         result.visible = !input.item.hidden;
         result.replace_voxels = true;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         bool grating = input.item.property("BarrierType", "glass") == "grating";
         if (!shape.usable)
             result.voxels.insertLast(pane_voxel(input.item.pose.cell, input.item.pose.forward, grating, 65535));

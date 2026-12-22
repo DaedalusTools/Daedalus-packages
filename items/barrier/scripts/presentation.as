@@ -8,7 +8,7 @@ namespace barrier {
         array<editor::Item> related;
         array<editor::SpatialItem> spatial_items;
         array<editor::TerrainCellFact> terrain_facts;
-        editor::Vector chamber_size;
+        editor::Vector chamber_origin, chamber_size;
         uint modes = 40, selected = 0;
     }
 
@@ -29,7 +29,7 @@ namespace barrier {
         editor::SceneQueries result;
         result.item_types = {"barrier.pane"};
         result.item_relationships = true;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         result.has_item_bounds = true;
         result.item_minimum = shape.minimum - editor::Vector(1, 1, 1);
         result.item_maximum = shape.maximum + editor::Vector(1, 1, 1);
@@ -61,7 +61,7 @@ namespace barrier {
             peer.type = barrier_type_index(spatial.item.property("BarrierType", "glass"));
             peer.normal = pose.forward;
             peer.eligible = (parseInt(spatial.item.saved("errors", "0")) & 15) == 0;
-            peer.shape = bounds(spatial.item, spatial.related, input.chamber_size);
+            peer.shape = bounds(spatial.item, spatial.related, input.chamber_origin, input.chamber_size);
             if (!peer.shape.usable || peer.shape.minimum.x > shape.maximum.x + 1 ||
                 peer.shape.maximum.x < shape.minimum.x - 1 ||
                 peer.shape.minimum.y > shape.maximum.y + 1 || peer.shape.maximum.y < shape.minimum.y - 1 ||
@@ -229,7 +229,7 @@ namespace barrier {
                          editor::Vector(0.5, 0.5, 0.5) - normal * 0.45;
         result.models.insertLast(model);
         if (input.terrain_facts.length() == 0) return result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         array<Peer> nearby = peers(input, shape);
         array<editor::Vector> axes = directions();
         int type = barrier_type_index(input.item.property("BarrierType", "glass"));

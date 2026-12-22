@@ -22,8 +22,12 @@ namespace paint {
         if (step < 1) step = 1;
         if (step > 4) step = 4;
         int group = 0;
+        int height_begin = int(input.chamber_origin.z) * 4;
+        int height_end = int(input.chamber_origin.z + input.chamber_size.z) * 4;
         for (int axis = 0; axis < 2; ++axis) {
             int side = 1 - axis;
+            int along_begin = int(math::component(input.chamber_origin, axis));
+            int along_end = along_begin + int(math::component(input.chamber_size, axis));
             double fine = (math::component(target, side) - .5) * 4;
             int rounded = int(floor(fine + .5));
             if (abs(fine - rounded) > .0001) continue;
@@ -31,9 +35,9 @@ namespace paint {
             int lateral = rounded - column * 4;
             for (int lattice = 0; lattice < (coarse ? 1 : 4); ++lattice)
                 for (int sign = 1; sign >= -1; sign -= 2)
-                    for (int along = 0; along < int(math::component(input.chamber_size, axis)); ++along) {
+                    for (int along = along_begin; along < along_end; ++along) {
                         ++group;
-                        for (int height = 0; height + 4 <= int(input.chamber_size.z) * 4; height += step) {
+                        for (int height = height_begin; height + 4 <= height_end; height += step) {
                             Destination destination;
                             destination.axis = axis; destination.sign = sign;
                             destination.height = height; destination.group = group;
@@ -42,7 +46,7 @@ namespace paint {
                             destination.cell.z = floor(height / 4.0);
                             math::set_component(destination.lattice, axis, lattice);
                             math::set_component(destination.lattice, side, lateral);
-                            destination.lattice.z = height % 4;
+                            destination.lattice.z = height - int(destination.cell.z) * 4;
                             editor::Pose pose;
                             pose.cell = destination.cell; pose.normal = normal(axis, sign);
                             pose.phase_x = int(destination.lattice.x); pose.phase_y = int(destination.lattice.y);
@@ -111,14 +115,15 @@ namespace paint {
                 if (backing.solid && front.inside && !front.any_solid && !front.occupied &&
                     !probe.embedded_occupied)
                     for (int row = candidates[index].height; row < candidates[index].height + 4; ++row)
-                        rows[row] = true;
+                        rows[row - int(input.chamber_origin.z) * 4] = true;
                 ++index;
             }
             for (uint row = 0; row < rows.length();) {
                 if (!rows[row]) { ++row; continue; }
                 uint end = row + 1;
                 while (end < rows.length() && rows[end]) ++end;
-                destination_quad(result, input, first_candidate, int(row), int(end));
+                destination_quad(result, input, first_candidate, int(row) + int(input.chamber_origin.z) * 4,
+                                 int(end) + int(input.chamber_origin.z) * 4);
                 row = end;
             }
         }

@@ -136,7 +136,7 @@ namespace barrier {
             peer.type = type;
             peer.normal = normal;
             peer.anchor = pose.cell;
-            peer.shape = bounds(spatial.item, spatial.related, input.chamber_size);
+            peer.shape = bounds(spatial.item, spatial.related, input.chamber_origin, input.chamber_size);
             if (!peer.shape.usable ||
                 coordinate(peer.shape.maximum, first) <
                     coordinate(shape.minimum, first) - FRAME_NEIGHBOR_CELL_RADIUS ||
@@ -485,7 +485,7 @@ namespace barrier {
 
     void export_grid_frames(EntityBuilder@ builder, const editor::ExportInput &in input) {
         if (!input.authored_markers_ready) return;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         if (!shape.usable) return;
         editor::Vector normal = input.item.pose.forward;
         int axis = grid_frame_axis(normal);

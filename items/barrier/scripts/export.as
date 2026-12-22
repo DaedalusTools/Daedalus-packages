@@ -1,7 +1,7 @@
 namespace barrier {
     editor::TerrainCellQueries export_terrain_queries(const editor::ExportInput &in input) {
         editor::TerrainCellQueries result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         for (int x = int(shape.minimum.x) - 1; x <= shape.maximum.x + 1; ++x)
             for (int y = int(shape.minimum.y) - 1; y <= shape.maximum.y + 1; ++y)
                 for (int z = int(shape.minimum.z) - 1; z <= shape.maximum.z + 1; ++z) {
@@ -15,7 +15,7 @@ namespace barrier {
         result.logic_origin = true;
         result.item_types = {"barrier.pane"};
         result.item_relationships = true;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         result.has_item_bounds = true;
         result.item_minimum = shape.minimum - editor::Vector(1, 1, 1);
         result.item_maximum = shape.maximum + editor::Vector(1, 1, 1);
@@ -25,7 +25,7 @@ namespace barrier {
     editor::AuthoredMarkerQueries export_marker_queries(const editor::ExportInput &in input) {
         editor::AuthoredMarkerQueries result;
         result.kinds = {"bee2_template_barrier_voxel_clear", "bee2_template_barriersetter"};
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         editor::Vector phase(input.item.pose.phase_x, input.item.pose.phase_y, input.item.pose.phase_z);
         result.has_bounds = true;
         result.minimum = shape.exact_minimum * 128 + phase * 32 - editor::Vector(160, 160, 160);
@@ -48,7 +48,7 @@ namespace barrier {
                 continue;
             }
             if (peer.item.identity > input.item.identity) continue;
-            Bounds other = bounds(peer.item, peer.related, input.chamber_size);
+            Bounds other = bounds(peer.item, peer.related, input.chamber_origin, input.chamber_size);
             if (other.usable && other.minimum.x <= shape.maximum.x && other.maximum.x >= shape.minimum.x &&
                 other.minimum.y <= shape.maximum.y && other.maximum.y >= shape.minimum.y &&
                 other.minimum.z <= shape.maximum.z && other.maximum.z >= shape.minimum.z)
@@ -131,7 +131,7 @@ namespace barrier {
     array<Pane> export_panes(const editor::ExportInput &in input) {
         array<Pane> result;
         if (!input.authored_markers_ready) return result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         bool self_eligible;
         array<Bounds> earlier = earlier_overlapping_bounds(input, shape, self_eligible);
         if (!self_eligible) return result;

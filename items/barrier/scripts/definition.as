@@ -76,7 +76,7 @@ namespace barrier {
 
     editor::SurfaceFootprintPlan footprint(const editor::OccupancyInput &in input) {
         editor::SurfaceFootprintPlan result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         editor::Vector phase(input.item.pose.phase_x, input.item.pose.phase_y, input.item.pose.phase_z);
         editor::Vector minimum(floor(shape.exact_minimum.x * 4 + phase.x + 0.000001),
                                floor(shape.exact_minimum.y * 4 + phase.y + 0.000001),
@@ -122,7 +122,7 @@ namespace barrier {
 
     editor::SurfaceProbePlan surface_probe(const editor::SurfaceProbeInput &in input) {
         editor::SurfaceProbePlan result;
-        Bounds shape = bounds(input.item, input.related, input.chamber_size);
+        Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         uint mask = input.item.property("BarrierType", "glass") == "glass" ? 0x20 : 0x40;
         if (!shape.usable || (input.flags & mask) == 0) return result;
         editor::Vector normal = input.item.pose.forward;
