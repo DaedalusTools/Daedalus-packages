@@ -26,7 +26,7 @@
     "map_features": "editor::FeaturePlan laser_receiver::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_LASER_RELAY_CENTER", "ITEM_LASER_RELAY_OFFSET"]
+    "types": ["ITEM_LASER_RELAY_CENTER"]
   },
   "resources": [
     {

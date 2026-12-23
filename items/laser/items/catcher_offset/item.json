@@ -28,6 +28,9 @@
     "export_surface": "editor::SurfaceFinish laser_receiver::finish_surface(const editor::SurfaceFinishInput &in)",
     "map_features": "editor::FeaturePlan laser_receiver::features(const editor::ItemInput &in)"
   },
+  "peti_import": {
+    "types": ["ITEM_LASER_CATCHER_OFFSET"]
+  },
   "resources": [
     {
       "editor": [

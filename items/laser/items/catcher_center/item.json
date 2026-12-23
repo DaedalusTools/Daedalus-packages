@@ -28,7 +28,7 @@
     "map_features": "editor::FeaturePlan laser_receiver::features(const editor::ItemInput &in)"
   },
   "peti_import": {
-    "types": ["ITEM_LASER_CATCHER_CENTER", "ITEM_LASER_CATCHER_OFFSET"]
+    "types": ["ITEM_LASER_CATCHER_CENTER"]
   },
   "resources": [
     {
