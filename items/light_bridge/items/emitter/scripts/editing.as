@@ -33,6 +33,7 @@ namespace light_bridge {
     editor::SurfaceRegistrationPlan surface_registration(const editor::ItemInput &in input) {
         // The emitter both supports mounted items and blocks projection.
         editor::SurfaceRegistrationPlan result;
+        result.room_local = true;
         result.supports_mounting = result.stops_projection = true;
         result.support_order = result.projection_order = 100;
         return result;

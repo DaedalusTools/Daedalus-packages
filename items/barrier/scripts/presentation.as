@@ -25,11 +25,17 @@ namespace barrier {
                 editor::Vector(-1, 0, 0), editor::Vector(0, -1, 0), editor::Vector(0, 0, -1)};
     }
 
-    editor::SceneQueries scene_queries(const editor::ModelInput &in input) {
+    editor::SceneQueries scene_queries(const PresentationInput &in input) {
         editor::SceneQueries result;
         result.item_types = {"barrier.pane"};
         result.item_relationships = true;
         Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
+        result.room_clips.insertLast(shape.requested);
+        // Peers can only contribute at a pane cell or its immediate neighbor.
+        editor::Region neighbors;
+        neighbors.minimum = shape.minimum - editor::Vector(1, 1, 1);
+        neighbors.maximum = shape.maximum + editor::Vector(2, 2, 2);
+        result.room_clips.insertLast(neighbors);
         result.has_item_bounds = true;
         result.item_minimum = shape.minimum - editor::Vector(1, 1, 1);
         result.item_maximum = shape.maximum + editor::Vector(1, 1, 1);
@@ -178,7 +184,13 @@ namespace barrier {
         set_coordinate(point, axis, min(max(coordinate(point, axis), minimum), maximum));
     }
 
-    editor::ScenePlan extent_scene(const editor::ModelInput &in input) {
+    class ExtentSceneInput {
+        editor::Item item;
+        array<editor::Item> related;
+        uint selected = 0;
+    }
+
+    editor::ScenePlan extent_scene(const ExtentSceneInput &in input) {
         editor::ScenePlan result;
         editor::Item parent = owner(input.related);
         if (parent.identity == 0 ||

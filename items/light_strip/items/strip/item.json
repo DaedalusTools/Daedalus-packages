@@ -15,7 +15,7 @@
     "grid_placement": "editor::GridPlan light_strip::grid(const editor::ItemInput &in)",
     "occupancy": "editor::OccupancyPlan light_strip::occupancy(const editor::OccupancyInput &in)",
     "terrain_clearance": "editor::OccupancyPlan light_strip::occupancy(const editor::OccupancyInput &in)",
-    "scene": "editor::ScenePlan light_strip::scene(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan light_strip::scene(const editor::ItemInput &in)",
     "export_plan": "editor::ExportPlan light_strip::export_plan(const editor::ExportInput &in)",
     "export_entities": "void light_strip::export_entities(EntityBuilder@, const editor::ExportInput &in)",
     "export_tile_queries": "editor::FinalTileQueries light_strip::tile_queries(const editor::ExportInput &in)",

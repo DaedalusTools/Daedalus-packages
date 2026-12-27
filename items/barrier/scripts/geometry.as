@@ -2,6 +2,7 @@ namespace barrier {
     class Bounds {
         editor::Vector minimum, maximum;
         editor::Vector exact_minimum, exact_maximum;
+        editor::Region requested;
         bool usable = false;
     }
 
@@ -51,6 +52,8 @@ namespace barrier {
         result.minimum = result.maximum = item.pose.cell;
         result.exact_minimum = item.pose.cell;
         result.exact_maximum = item.pose.cell + editor::Vector(1, 1, 1);
+        result.requested.minimum = result.exact_minimum;
+        result.requested.maximum = result.exact_maximum;
         array<editor::Item> children;
         for (int slot = 0; slot < 3; ++slot) {
             editor::Item child = extent(related, slot);
@@ -78,6 +81,8 @@ namespace barrier {
         extend_bounds(exact_minimum, exact_maximum, side, positive);
         extend_bounds(exact_minimum, exact_maximum, side * -1, negative);
         extend_bounds(exact_minimum, exact_maximum, item.pose.normal, height);
+        result.requested.minimum = exact_minimum;
+        result.requested.maximum = exact_maximum;
         result.exact_minimum = clamp(exact_minimum, origin, size);
         result.exact_maximum = clamp(exact_maximum, origin, size);
         result.minimum = editor::Vector(floor_cell(result.exact_minimum.x),

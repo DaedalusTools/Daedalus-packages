@@ -74,7 +74,7 @@ namespace barrier {
         return result;
     }
 
-    editor::SurfaceFootprintPlan footprint(const editor::OccupancyInput &in input) {
+    editor::SurfaceFootprintPlan footprint(const PaneInput &in input) {
         editor::SurfaceFootprintPlan result;
         Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
         editor::Vector phase(input.item.pose.phase_x, input.item.pose.phase_y, input.item.pose.phase_z);
@@ -115,6 +115,7 @@ namespace barrier {
 
     editor::SurfaceRegistrationPlan surface_registration(const editor::ItemInput &in input) {
         editor::SurfaceRegistrationPlan result;
+        result.room_local = true;
         result.supports_mounting = result.stops_projection = true;
         result.support_order = result.projection_order = 0;
         return result;

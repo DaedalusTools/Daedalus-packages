@@ -113,7 +113,6 @@ namespace editor {
         bool is_moving = false, is_palette_placement = false;
         int grid_units = 128;
         int storage_units = 128;
-        Vector chamber_origin, chamber_size;
         array<RegionFact> region_results;
         array<TerrainCellFact> terrain_facts;
         array<SpatialItem> spatial_items;
@@ -144,8 +143,13 @@ namespace editor {
         uint solid_quarters = 0, occupied_quarters = 0;
         uint64 solid_border_quarters = 0;
     }
-    shared class TerrainCellQueries { array<TerrainCellQuery> cells; }
+    shared class TerrainCellQueries {
+        array<TerrainCellQuery> cells;
+        array<Region> room_clips;
+    }
     shared class SceneQueries {
+        array<Region> room_clips;
+        bool ignores_room_dimensions = false;
         array<SceneRay> terrain_rays;
         array<TerrainCellQuery> terrain_cells;
         array<ProjectionRay> projection_rays;
@@ -552,7 +556,6 @@ namespace editor {
         Item item;
         array<Item> related;
         int grid_units = 128;
-        Vector chamber_origin, chamber_size;
         array<SurfaceWalkResult> walks;
         array<ColumnRayResult> column_hits;
         array<Vector> projection_hits;
@@ -596,6 +599,7 @@ namespace editor {
     }
     shared class SurfaceProbePlan { bool hit = false; double offset = 0; }
     shared class SurfaceRegistrationPlan {
+        bool room_local = false;
         bool supports_mounting = false, stops_projection = false;
         int support_order = 0, projection_order = 0;
     }

@@ -16,7 +16,12 @@ namespace observation {
         int64 logical_cell_x = 0, logical_cell_y = 0, logical_cell_z = 0;
     }
 
-    editor::SceneQueries scene_queries(const editor::ModelInput &in input) {
+    class SceneQueryInput {
+        editor::Item item;
+        bool is_palette_placement = false;
+    }
+
+    editor::SceneQueries scene_queries(const SceneQueryInput &in input) {
         editor::SceneQueries result;
         if (input.is_palette_placement) return result;
         result.terrain_cells = terrain_queries(input.item).cells;

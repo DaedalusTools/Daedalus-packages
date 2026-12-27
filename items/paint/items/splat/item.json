@@ -31,7 +31,7 @@
     "connection_changed": "editor::EditPlan paint::connection_changed(const editor::ConnectionInput &in)",
     "validation": "editor::ValidationPlan paint::validate(const editor::ValidationInput &in)",
     "terrain_queries": "editor::TerrainQueries paint::terrain_queries(const editor::RelatedInput &in)",
-    "scene": "editor::ScenePlan paint::scene(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan paint::splat_scene(const editor::ItemInput &in)",
     "definition": "editor::Definition paint::splat_definition(const editor::ItemInput &in)",
     "export_plan": "editor::ExportPlan paint::export_plan(const editor::ExportInput &in)",
     "export_entities": "void paint::export_entities(EntityBuilder@, const editor::ExportInput &in)",

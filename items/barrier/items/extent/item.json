@@ -22,7 +22,7 @@
     "changed_pose": "editor::EditPlan barrier::extent_changed_pose(const editor::PoseChangeInput &in)",
     "occupancy": "editor::OccupancyPlan barrier::extent_occupancy(const editor::ItemInput &in)",
     "grid_placement": "editor::GridPlan barrier::extent_grid_placement(const editor::ItemInput &in)",
-    "scene": "editor::ScenePlan barrier::extent_scene(const editor::ModelInput &in)",
+    "scene": "editor::ScenePlan barrier::extent_scene(const barrier::ExtentSceneInput &in)",
     "export_plan": "editor::ExportPlan barrier::extent_export(const editor::ExportInput &in)",
     "export_points": "editor::PointEntities barrier::extent_points(const editor::ExportInput &in)"
   },

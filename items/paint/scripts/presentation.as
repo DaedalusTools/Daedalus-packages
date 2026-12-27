@@ -1,4 +1,13 @@
 namespace paint {
+    class PresentationInput {
+        editor::Item item, partner;
+        uint modes = 40, selected = 0;
+        bool is_moving = false;
+        int grid_units = 128, storage_units = 128;
+        editor::Vector chamber_origin, chamber_size;
+        array<editor::RegionFact> region_results;
+        array<editor::Vector> terrain_hits;
+    }
     class Destination {
         editor::Vector cell, lattice;
         int axis = 0, sign = 1, height = 0, group = 0;
@@ -6,13 +15,13 @@ namespace paint {
     editor::Vector normal(int axis, int sign) {
         return axis == 0 ? editor::Vector(sign, 0, 0) : editor::Vector(0, sign, 0);
     }
-    bool show_destinations(const editor::ModelInput &in input) {
+    bool show_destinations(const PresentationInput &in input) {
         return is_dropper(input.item) && input.item.enabled() && input.partner.identity != 0 &&
                input.partner.enabled() && input.is_moving &&
                (input.selected == input.item.identity || input.item.handle_state == 2);
     }
     // Fine lattices preserve the target's quarter-grid phase.
-    array<Destination> destinations(const editor::ModelInput &in input) {
+    array<Destination> destinations(const PresentationInput &in input) {
         array<Destination> result;
         if (!show_destinations(input)) return result;
         editor::Vector target = surface(input.partner.pose);
@@ -60,8 +69,9 @@ namespace paint {
     editor::Region region(const editor::Vector &in low, const editor::Vector &in size) {
         editor::Region result; result.minimum = low; result.maximum = low + size; return result;
     }
-    editor::SceneQueries scene_queries(const editor::ModelInput &in input) {
+    editor::SceneQueries scene_queries(const PresentationInput &in input) {
         editor::SceneQueries result;
+        result.ignores_room_dimensions = !show_destinations(input);
         if (input.partner.identity != 0 && is_dropper(input.item)) {
             editor::SceneRay ray; ray.pose = input.item.pose; result.terrain_rays.insertLast(ray);
             ray.pose = cached(input.item, input.partner);
@@ -86,7 +96,7 @@ namespace paint {
         }
         return result;
     }
-    void destination_quad(editor::ScenePlan &inout result, const editor::ModelInput &in input,
+    void destination_quad(editor::ScenePlan &inout result, const PresentationInput &in input,
                           const Destination &in candidate, int first, int last) {
         editor::Vector origin = candidate.cell + candidate.lattice * .25 - phase(input.item.pose);
         math::set_component(origin, candidate.axis,
@@ -101,7 +111,7 @@ namespace paint {
         quad.colors = {0x7040ff40, 0x7040ff40, 0x7040ff40, 0x7040ff40};
         result.quads.insertLast(quad);
     }
-    void append_destinations(editor::ScenePlan &inout result, const editor::ModelInput &in input) {
+    void append_destinations(editor::ScenePlan &inout result, const PresentationInput &in input) {
         array<Destination> candidates = destinations(input);
         if (input.region_results.length() != candidates.length() * 3 + 1) return;
         uint index = 0;
@@ -129,7 +139,14 @@ namespace paint {
         }
     }
 
-    editor::ScenePlan scene(const editor::ModelInput &in input) {
+    editor::ScenePlan splat_scene(const editor::ItemInput &in input) {
+        editor::ScenePlan result;
+        editor::Model model;
+        result.models.insertLast(model);
+        return result;
+    }
+
+    editor::ScenePlan scene(const PresentationInput &in input) {
         editor::ScenePlan result;
         if (!is_dropper(input.item) || input.item.enabled()) {
             editor::Model model;

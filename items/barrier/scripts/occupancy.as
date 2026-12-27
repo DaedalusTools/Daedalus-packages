@@ -1,8 +1,16 @@
 namespace barrier {
-    editor::TerrainCellQueries occupancy_terrain_queries(const editor::OccupancyInput &in input) {
+    class PaneInput {
+        editor::Item item;
+        array<editor::Item> related;
+        editor::Vector chamber_origin, chamber_size;
+        array<editor::TerrainCellFact> terrain_facts;
+    }
+
+    editor::TerrainCellQueries occupancy_terrain_queries(const PaneInput &in input) {
         editor::TerrainCellQueries result;
         if (input.chamber_size == editor::Vector()) return result;
         Bounds shape = bounds(input.item, input.related, input.chamber_origin, input.chamber_size);
+        result.room_clips.insertLast(shape.requested);
         if (!shape.usable) return result;
         for (int x = int(shape.minimum.x); x <= shape.maximum.x; ++x)
             for (int y = int(shape.minimum.y); y <= shape.maximum.y; ++y)
@@ -34,7 +42,7 @@ namespace barrier {
     }
 
     // Each clear pane receives one surface record, followed by the owner's zero-mask anchor.
-    editor::OccupancyPlan occupancy(const editor::OccupancyInput &in input) {
+    editor::OccupancyPlan occupancy(const PaneInput &in input) {
         editor::OccupancyPlan result;
         result.visible = !input.item.hidden;
         result.replace_voxels = true;
