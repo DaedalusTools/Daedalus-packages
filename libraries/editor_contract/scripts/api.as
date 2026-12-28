@@ -104,13 +104,13 @@ namespace editor {
     }
 
     shared class ModelInput {
-        Item item, partner, current;
+        Item item, partner;
         array<Item> related, partner_related;
         uint modes = 40, selected = 0;
         bool is_hovered = false;
         int viewport_width = 0, viewport_height = 0;
         double zoom_fraction = 0;
-        bool is_moving = false, is_palette_placement = false;
+        bool is_palette_placement = false;
         int grid_units = 128;
         int storage_units = 128;
         array<RegionFact> region_results;
@@ -601,6 +601,9 @@ namespace editor {
     shared class SurfaceRegistrationPlan {
         bool room_local = false;
         bool supports_mounting = false, stops_projection = false;
+        bool exposes_placement_faces = false;
+        // All supported anchors must be within 32u laterally and 128u vertically of the owner anchor.
+        bool support_within_owner_strip = false;
         int support_order = 0, projection_order = 0;
     }
     shared class RegionFact {

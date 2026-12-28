@@ -138,7 +138,7 @@ namespace barrier {
         } else return result;
         if (other - on_plane != normal * -1 || !contains(shape, on_plane)) return result;
         result.hit = true;
-        result.offset = normal.z > 0 ? 0.08 : -0.08;
+        result.offset = normal.z > 0 ? 0.05 : -0.05;
         return result;
     }
 }

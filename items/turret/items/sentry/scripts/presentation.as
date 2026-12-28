@@ -14,7 +14,8 @@ namespace turret {
     }
 
     class SceneInput {
-        editor::Item item, current;
+        editor::Item item;
+        uint selected_same_type = 0;
         uint modes = 40;
     }
 
@@ -40,10 +41,9 @@ namespace turret {
         model.absolute_angles = true;
         model.angles = input.item.angles + input.item.render_angles;
         result.models.insertLast(model);
-        bool current = input.current.identity == input.item.identity && input.current.identity != 0;
-        bool matching = input.current.identity != 0 && input.current.type == input.item.type;
-        if ((input.modes & 8) == 0 || (!current && !matching))
+        if ((input.modes & 8) == 0 || input.selected_same_type == 0)
             return result;
+        bool current = input.selected_same_type == input.item.identity;
 
         // Draw the fan on both sides, then add rays along its edges.
         editor::Vector origin = input.item.draw_position + editor::Vector(0.5, 0.5, 0.1825);

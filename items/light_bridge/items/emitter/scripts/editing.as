@@ -35,6 +35,8 @@ namespace light_bridge {
         editor::SurfaceRegistrationPlan result;
         result.room_local = true;
         result.supports_mounting = result.stops_projection = true;
+        result.exposes_placement_faces = true;
+        result.support_within_owner_strip = true;
         result.support_order = result.projection_order = 100;
         return result;
     }
@@ -55,8 +57,8 @@ namespace light_bridge {
         editor::Vector lateral = input.item.pose.forward.cross(normal);
         editor::Vector first = input.first - input.item.pose.cell;
         editor::Vector second = input.second - input.item.pose.cell;
-        if (first.dot(normal) < 0 || (input.second - input.projection_hits[0]).dot(normal) > 0 ||
-            first.dot(lateral) != 0 || second.dot(lateral) != 0)
+        if (first.dot(normal) < -0.5 || (input.second - input.projection_hits[0]).dot(normal) > 0.5 ||
+            abs(first.dot(lateral)) > 0.25 || abs(second.dot(lateral)) > 0.25)
             return result;
         double other_z = input.item.pose.cell.z + (input.item.pose.offset.z > 0 ? 1 : -1);
         result.hit = (input.second.z == input.item.pose.cell.z && input.first.z == other_z) ||
