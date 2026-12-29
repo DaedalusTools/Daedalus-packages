@@ -86,9 +86,8 @@ namespace panel {
         return editor::Vector(pitch, yaw, roll);
     }
 
-    editor::Region panel_pocket_cutout(const editor::FinalTileInput &in input, int back_depth) {
+    editor::Region panel_pocket_cutout(const editor::FinalTileInput &in input, int back_depth, int half_extent) {
         editor::Region result;
-        const int half_extent = PANEL_HALF_TILE_UNITS + PANEL_POCKET_LINER_EXPOSURE_UNITS;
         const int depth = back_depth + PANEL_POCKET_LINER_EXPOSURE_UNITS;
         result.minimum = editor::Vector(1000000000, 1000000000, 1000000000);
         result.maximum = editor::Vector(-1000000000, -1000000000, -1000000000);
@@ -195,7 +194,34 @@ namespace panel {
                 geometry.added_brushes.insertLast(panel_box_brush(input, minimum, maximum));
             }
         // Expose the liner and authored cap without making them coplanar with the remaining terrain.
-        result.cutouts.insertLast(panel_pocket_cutout(input, back_depth));
+        result.cutouts.insertLast(panel_pocket_cutout(input, back_depth,
+                                                     half_extent + PANEL_POCKET_LINER_EXPOSURE_UNITS));
+    }
+
+    void panel_append_flip_pocket(const editor::FinalTileInput &in input,
+                                  editor::FinalTileGeometryEdit &inout geometry,
+                                  editor::FinalTileEdits &inout result) {
+        const int extent = PANEL_HALF_TILE_UNITS;
+        const int back = -PANEL_POCKET_BACK_DEPTH_UNITS;
+        const int seal_depth = extent - PANEL_POCKET_BACK_HALF_UNITS;
+        // The instance supplies the visible frame. Keep the liner behind it and inside the tile.
+        for (int axis = 0; axis < 2; ++axis)
+            for (int sign = -1; sign <= 1; sign += 2) {
+                int span = axis == 0 ? extent : extent - 1;
+                editor::Vector minimum(-span, -span, back);
+                editor::Vector maximum(span, span, -extent - 2);
+                panel_set_component(minimum, axis, sign > 0 ? extent - 1 : -extent);
+                panel_set_component(maximum, axis, sign > 0 ? extent : -extent + 1);
+                geometry.added_brushes.insertLast(panel_box_brush(input, minimum, maximum));
+
+                span = axis == 0 ? extent : PANEL_POCKET_BACK_HALF_UNITS;
+                minimum = editor::Vector(-span, -span, back - seal_depth);
+                maximum = editor::Vector(span, span, back);
+                panel_set_component(minimum, axis, sign > 0 ? PANEL_POCKET_BACK_HALF_UNITS : -extent);
+                panel_set_component(maximum, axis, sign > 0 ? extent : -PANEL_POCKET_BACK_HALF_UNITS);
+                geometry.added_brushes.insertLast(panel_box_brush(input, minimum, maximum));
+            }
+        result.cutouts.insertLast(panel_pocket_cutout(input, PANEL_POCKET_BACK_DEPTH_UNITS, extent));
     }
 
     editor::FinalTileEdits panel_finish_glass_backing(const editor::FinalTileInput &in input) {
@@ -1174,10 +1200,8 @@ namespace panel {
             array<string> back_kinds(PANEL_TILE_PROBES);
             bool starts_reversed = input.item.property("StartReversed", "0") == "1";
             for (uint index = 0; index < tiles.length(); ++index) {
-                front_kinds[index] = starts_reversed ? source_kinds[index] :
-                                                       panel_flip_back_kind(source_kinds[index], false);
-                back_kinds[index] = starts_reversed ? panel_flip_back_kind(source_kinds[index], true) :
-                                                     source_kinds[index];
+                front_kinds[index] = source_kinds[index];
+                back_kinds[index] = panel_flip_back_kind(source_kinds[index], starts_reversed);
             }
             front_rectangles = panel_tile_rectangles(front_kinds, panel_normal.z == 0);
             back_rectangles = panel_tile_rectangles(back_kinds, panel_normal.z == 0);
@@ -1253,7 +1277,7 @@ namespace panel {
                     return result;
                 }
             }
-            panel_append_pocket(input, PANEL_POCKET_BACK_DEPTH_UNITS, geometry, result);
+            panel_append_flip_pocket(input, geometry, result);
         } else if (flat_static) {
             // Selected Clean FlatSurface (angled_pan/vbsp_config.cfg) uses an
             // eight-unit offset/thickness and a four-unit NODRAW backing seal.

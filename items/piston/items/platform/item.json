@@ -29,6 +29,7 @@
     "related_policy": "editor::RelatedPlan piston::related_policy(const editor::ItemInput &in)",
     "placement_walk_queries": "editor::SurfaceWalkQueries piston::placement_walks(const editor::PlacementInput &in)",
     "placed": "editor::EditPlan piston::placed(const editor::PlacementInput &in)",
+    "restored": "editor::EditPlan piston::restored(const editor::RelatedInput &in)",
     "removing": "editor::EditPlan piston::removing(const editor::RelatedInput &in)",
     "changed_pose": "editor::EditPlan piston::changed_pose(const editor::PoseChangeInput &in)",
     "property_changed": "editor::EditPlan piston::property_changed(const editor::PropertyInput &in)",

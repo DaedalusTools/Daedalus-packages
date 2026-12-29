@@ -22,6 +22,7 @@
     "placement_trace": "editor::TraceRequest laser::placement_trace(const editor::TraceInput &in)",
     "grid_placement": "editor::GridPlan laser::grid_placement(const editor::ItemInput &in)",
     "occupancy": "editor::OccupancyPlan laser::occupancy(const editor::ItemInput &in)",
+    "embedded_regions": "editor::EmbeddedRegionsPlan laser::embedded_regions(const editor::OccupancyInput &in)",
     "subdivision_footprint": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
     "terrain_clearance": "editor::OccupancyPlan laser::subdivision_footprint(const editor::ItemInput &in)",
     "handles": "editor::HandlePlan laser::handles(const editor::HandleInput &in)",

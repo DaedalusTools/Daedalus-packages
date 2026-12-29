@@ -51,6 +51,24 @@ namespace door {
         }
     }
 
+    string door_input(const editor::ExportInput &in input, bool active) {
+        if (input.item.child == "coop_exit" && input.content.style == "BEE2_CLEAN")
+            return active ? "instance:io_on;Trigger" : "instance:io_off;Trigger";
+        return active ? "instance:io;TurnOn" : "instance:io;TurnOff";
+    }
+
+    void append_input_counter(EntityBuilder@ builder, const editor::ExportInput &in input) {
+        if (!is_exit(input.item) || input.incoming_channels.length() <= 1) return;
+        EntityDraft@ counter = builder.create("math_counter", input.target + "-input_counter",
+                                              input.origin.x, input.origin.y, input.origin.z);
+        counter.keyvalue("min", "0");
+        counter.keyvalue("max", "" + input.incoming_channels.length());
+        counter.keyvalue("startvalue", "0");
+        counter.keyvalue("StartDisabled", "0");
+        counter.output("OnHitMax", input.target, door_input(input, true), "", 0, -1);
+        counter.output("OnChangedFromMax", input.target, door_input(input, false), "", 0, -1);
+    }
+
     editor::ExportPlan export_plan(const editor::ExportInput &in input) {
         editor::ExportPlan result;
         int selected = saved_variant(input);
@@ -102,6 +120,7 @@ namespace door {
         if (!input.item.enabled()) return;
         if (input.content.style != "") {
             export_clean_entities(builder, input);
+            append_input_counter(builder, input);
             return;
         }
         int selected = saved_variant(input);
@@ -116,6 +135,7 @@ namespace door {
             primary.input_port("io", "TurnOn");
             primary.input_port("io", "TurnOff");
         }
+        append_input_counter(builder, input);
         append_frame(builder, input);
 
         int count = int(input.item.source_instances.length());
@@ -131,12 +151,12 @@ namespace door {
 
     void export_signals(SignalBuilder@ builder, const editor::ExportInput &in input) {
         if (!is_exit(input.item)) return;
-        if (input.item.child == "coop_exit" && input.content.style == "BEE2_CLEAN") {
-            builder.bind_input("CONNECTION_STANDARD", true, input.target, "instance:io_on;Trigger");
-            builder.bind_input("CONNECTION_STANDARD", false, input.target, "instance:io_off;Trigger");
+        if (input.incoming_channels.length() > 1) {
+            builder.bind_input("CONNECTION_STANDARD", true, input.target + "-input_counter", "Add", "1");
+            builder.bind_input("CONNECTION_STANDARD", false, input.target + "-input_counter", "Subtract", "1");
             return;
         }
-        builder.bind_input("CONNECTION_STANDARD", true, input.target, "instance:io;TurnOn");
-        builder.bind_input("CONNECTION_STANDARD", false, input.target, "instance:io;TurnOff");
+        builder.bind_input("CONNECTION_STANDARD", true, input.target, door_input(input, true));
+        builder.bind_input("CONNECTION_STANDARD", false, input.target, door_input(input, false));
     }
 }

@@ -40,6 +40,32 @@ namespace laser {
         return result;
     }
 
+    editor::EmbeddedRegionsPlan embedded_regions(const editor::OccupancyInput &in input) {
+        editor::EmbeddedRegionsPlan result;
+        if (input.item.hidden)
+            return result;
+        editor::Vector normal = input.item.pose.normal;
+        editor::Vector shift = input.item.child.findFirst("_offset") >= 0
+            ? input.item.pose.forward * -1 : editor::Vector();
+        editor::Vector origin = input.item.pose.cell * 4 + shift;
+        editor::Region support;
+        support.minimum = origin;
+        support.maximum = origin + editor::Vector(4, 4, 4);
+        if (normal.x > 0) { support.minimum.x -= 2; support.maximum.x -= 4; }
+        else if (normal.x < 0) { support.minimum.x += 4; support.maximum.x += 2; }
+        else if (normal.y > 0) { support.minimum.y -= 2; support.maximum.y -= 4; }
+        else if (normal.y < 0) { support.minimum.y += 4; support.maximum.y += 2; }
+        else if (normal.z > 0) { support.minimum.z -= 2; support.maximum.z -= 4; }
+        else { support.minimum.z += 4; support.maximum.z += 2; }
+        result.terrain_support_regions.insertLast(support);
+        editor::Region recess = support;
+        if (normal.x == 0) { recess.minimum.x += 1; recess.maximum.x -= 1; }
+        if (normal.y == 0) { recess.minimum.y += 1; recess.maximum.y -= 1; }
+        if (normal.z == 0) { recess.minimum.z += 1; recess.maximum.z -= 1; }
+        result.regions.insertLast(recess);
+        return result;
+    }
+
     editor::OccupancyPlan occupancy(const editor::ItemInput &in input) {
         editor::OccupancyPlan result;
         result.visible = !input.item.hidden;
@@ -105,22 +131,6 @@ namespace laser {
                 result.voxels.insertLast(mounted);
             if (recess.surfaces.length() != 0)
                 result.voxels.insertLast(recess);
-            editor::OccupiedVoxel embedded;
-            embedded.position = input.item.pose.cell + block - normal;
-            embedded.embedded = true;
-            embedded.anchor = false;
-            embedded.collide_type = embedded.collide_against = 0xffffffff;
-            if (normal.x > 0) minimum.x = 2;
-            else if (normal.x < 0) maximum.x = 2;
-            if (normal.y > 0) minimum.y = 2;
-            else if (normal.y < 0) maximum.y = 2;
-            if (normal.z > 0) minimum.z = 2;
-            else if (normal.z < 0) maximum.z = 2;
-            editor::Region region;
-            region.minimum = minimum;
-            region.maximum = maximum;
-            embedded.sample_regions.insertLast(region);
-            result.voxels.insertLast(embedded);
         }
         return result;
     }

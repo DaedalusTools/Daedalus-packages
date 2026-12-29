@@ -106,6 +106,18 @@ namespace piston {
         return result;
     }
 
+    editor::EditPlan restored(const editor::RelatedInput &in input) {
+        editor::EditPlan result;
+        for (int slot = 0; slot < 2; ++slot) {
+            editor::Item child = extent(input.related, slot);
+            if (child.identity != 0) {
+                double distance = (child.pose.cell - input.item.pose.cell).dot(input.item.pose.normal);
+                result.state(input.item.identity, "ExtentOffset" + slot, "" + int(distance));
+            }
+        }
+        return result;
+    }
+
     editor::EditPlan connection_changed(const editor::ConnectionInput &in input) {
         editor::EditPlan result;
         if (input.restoring || input.relationship != "CONNECTION_BARRIER_ANCHOR_TO_EXTENT") return result;
